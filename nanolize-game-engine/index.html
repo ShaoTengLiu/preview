@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;white-space:nowrap}
 .brand canvas{width:26px;height:26px;display:block}
-.brand .ge{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:3px 7px;border:1px solid var(--line);border-radius:6px;margin-left:2px}
+.brand .ge{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding:6px 9px 5px;border:1px solid rgba(139,226,52,.42);background:rgba(139,226,52,.1);border-radius:7px;margin-left:3px;box-shadow:0 0 22px rgba(139,226,52,.12);text-shadow:0 0 12px rgba(139,226,52,.35)}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{font-size:13.5px;color:var(--ink-2);padding:7px 11px;border-radius:8px;transition:color .2s,background-color .2s}
 .links a:hover{color:var(--ink);background:var(--line-2)}
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn[disabled]{opacity:.45;pointer-events:none}
 .chip{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .cap-a .chip .name{text-transform:none;letter-spacing:0;font-size:13.5px}
+.cap-a .chip .ge{color:var(--green);font-weight:600}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font:500 11px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
 .tag.K{color:var(--green);border-color:rgba(139,226,52,.35);background:var(--green-dd)}
@@ -116,6 +117,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hstats li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line-2)}
 .hstats b{font:500 15px/1 var(--mono);color:var(--ink);white-space:nowrap}
 .hstats span{font-size:13px;color:var(--ink-3);line-height:1.45}
+/* wide screens: while the device is open, its caption is a band below it (heading left, numbers right). The callouts
+   already name the three parts there, so the legend is left to phones. */
+@media (min-width:901px){
+  .cap-b{top:auto;bottom:max(24px,4.2vh);margin-top:0;left:max(28px,calc((100vw - 1184px)/2));right:max(28px,calc((100vw - 1184px)/2));width:auto;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(32px,4.5vw,72px);align-items:end}
+  .cap-b h2{font-size:clamp(1.7rem,2.35vw,2.3rem)}
+  .cap-b .cap-body>p{margin:0;max-width:36em;font-size:15.5px}
+  .cap-b .hstats{margin:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+  .cap-b .hstats li{grid-template-columns:1fr;gap:7px}
+  .cap-b .legend3{display:none}
+}
 .legend3{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
 .legend3 li{display:grid;grid-template-columns:10px 84px 1fr;gap:10px;align-items:center;font-size:13.5px}
 .legend3 i{width:10px;height:10px;border-radius:3px}
@@ -137,7 +149,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .finish small{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
 .finish button{width:20px;height:20px;border-radius:50%;background:var(--c);border:1px solid var(--line-3);cursor:pointer;padding:0}
 .finish button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px rgba(255,255,255,.6)}
-.rail{position:absolute;right:max(20px,calc((100vw - 1184px)/2 - 40px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.rail{position:absolute;right:max(18px,calc((100vw - 1760px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
 .rail button{display:flex;align-items:center;justify-content:flex-start;gap:10px;background:none;border:0;padding:2px;cursor:pointer;color:var(--ink-3);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;flex-direction:row-reverse}
 .rail button i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-3);transition:all .3s}
 .rail button span{opacity:0;transform:translateX(6px);transition:all .3s}
@@ -149,9 +161,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .hprog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.04)}
 .hprog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--violet));transform-origin:left;transform:scaleX(0)}
-.hero3.nogl{height:auto}.hero3.nogl .pin{position:relative;height:auto;padding:120px 0 60px}.hero3.nogl .cap{position:relative;visibility:visible;opacity:1!important;left:auto;top:auto;margin:0 auto 30px;width:min(980px,92vw)}.hero3.nogl #console-cv,.hero3.nogl .rail,.hero3.nogl .scrollcue{display:none}
+.hero3.nogl{height:auto}.hero3.nogl .pin{position:relative;height:auto;padding:120px 0 60px}.hero3.nogl .cap{position:relative;visibility:visible;opacity:1!important;left:auto;right:auto;top:auto;bottom:auto;margin:0 auto 30px;width:min(980px,92vw)}.hero3.nogl #console-cv,.hero3.nogl .rail,.hero3.nogl .scrollcue{display:none}
 .snd{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;margin-left:6px}
 .snd svg{width:16px;height:16px}.snd .w1,.snd .w2{display:none}.snd.on{color:var(--green);border-color:rgba(139,226,52,.4)}.snd.on .w1,.snd.on .w2{display:block}.snd.on .x{display:none}
+/* sound is on but the browser is still waiting for a click: the speaker pings and asks, while the hero is in view */
+.snd{position:relative}
+.snd.wait{color:var(--green);border-color:rgba(139,226,52,.4)}.snd.wait .w1,.snd.wait .w2{display:block}.snd.wait .x{display:none}
+.snd.wait::after{content:"";position:absolute;inset:-1px;border-radius:9px;border:1px solid var(--green);animation:sndping 1.8s var(--ease) infinite;pointer-events:none}
+.snd .tip{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%);display:none;white-space:nowrap;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:rgba(8,10,12,.94);border:1px solid rgba(139,226,52,.42);padding:7px 10px;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.snd .tip::before{content:"";position:absolute;bottom:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom-color:rgba(139,226,52,.42)}
+.snd.wait .tip{display:block;animation:tipbob 2.4s ease-in-out infinite}.snd.wait.far .tip{display:none}
+@keyframes sndping{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes tipbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,3px)}}
+@media (prefers-reduced-motion:reduce){.snd.wait::after,.snd.wait .tip{animation:none}}
 .band{padding:40px 0 0}
 .band .figs{margin-top:0}
 @media (max-width:900px){
@@ -617,7 +639,7 @@ section.s.tight{padding-top:56px}
       <a href="#renderer">Renderer</a>
       <a href="#evidence">Evidence</a>
     </nav>
-    <button class="snd" id="snd" aria-pressed="false" title="Sound for the console"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor" stroke="none"/><path class="w1" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8"/><path class="w2" d="M12.4 3.9a5.8 5.8 0 0 1 0 8.2"/><path class="x" d="M10.5 6l3.4 4M13.9 6l-3.4 4"/></svg></button>
+    <button class="snd" id="snd" aria-pressed="false" title="Sound for the console"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor" stroke="none"/><path class="w1" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8"/><path class="w2" d="M12.4 3.9a5.8 5.8 0 0 1 0 8.2"/><path class="x" d="M10.5 6l3.4 4M13.9 6l-3.4 4"/></svg><span class="tip">Click for sound</span></button>
     <a class="btn sm" href="#studio">Play the kernel</a>
   </div>
 </header>
@@ -634,33 +656,33 @@ section.s.tight{padding-top:56px}
     <div class="flash" id="flash" aria-hidden="true"></div>
 
     <div class="cap cap-a" data-a="-1" data-b="0.075">
-      <div class="chip"><i></i><span class="name">nanolize</span> game engine &nbsp;·&nbsp; technical report, 2026</div>
+      <div class="chip"><i></i><span class="name">nanolize</span> <span class="ge">game engine</span> &nbsp;·&nbsp; technical report, 2026</div>
       <h1><b>Rules</b> in code. <em>Pixels</em> by diffusion.</h1>
       <p class="sub">An agent rebuilds a game as a light kernel that holds only what decides who wins. Diffusion paints everything you see, from a coarse whitebox.</p>
     </div>
-    <div class="cap cap-l" data-a="0.085" data-b="0.205">
-      <div class="eyebrow">Inside</div>
-      <h2>Every game is a machine.</h2>
-      <p>Turn it round, open it up, and look at how games are built today.</p>
+    <div class="cap cap-l cap-b" data-a="0.085" data-b="0.205">
+      <div class="cap-h"><div class="eyebrow">Inside</div>
+      <h2>Every game is a machine.</h2></div>
+      <div class="cap-body"><p>Turn it round, open it up, and look at how games are built today.</p></div>
     </div>
-    <div class="cap cap-l" data-a="0.225" data-b="0.447">
-      <div class="eyebrow amber">Today</div>
-      <h2>Everything computed. <span>Everything made by hand.</span></h2>
-      <ul class="hstats">
+    <div class="cap cap-l cap-b" data-a="0.225" data-b="0.447">
+      <div class="cap-h"><div class="eyebrow amber">Today</div>
+      <h2>Everything computed. <span>Everything made by hand.</span></h2></div>
+      <div class="cap-body"><ul class="hstats">
         <li><b>178 s</b><span>to play again after changing one rule in Unreal: compile 35 s, restart 143 s</span></li>
         <li><b>319 s</b><span>after changing one number in a data table</span></li>
         <li><b>58 min · $33.5</b><span>to restyle a game by editing its code</span></li>
-      </ul>
+      </ul></div>
     </div>
-    <div class="cap cap-l" data-a="0.447" data-b="0.567">
-      <div class="eyebrow">The split</div>
-      <h2>Keep only what <span>decides who wins.</span></h2>
-      <p>Rules, and the physics that changes outcomes, go into a light kernel. Everything you only see goes to diffusion.</p>
+    <div class="cap cap-l cap-b" data-a="0.447" data-b="0.567">
+      <div class="cap-h"><div class="eyebrow">The split</div>
+      <h2>Keep only what <span>decides who wins.</span></h2></div>
+      <div class="cap-body"><p>Rules, and the physics that changes outcomes, go into a light kernel. Everything you only see goes to diffusion.</p></div>
     </div>
-    <div class="cap cap-l" data-a="0.567" data-b="0.747">
-      <div class="eyebrow">One job each</div>
-      <h2>The same frame, <span>three ways.</span></h2>
-      <ul class="legend3">
+    <div class="cap cap-l cap-b" data-a="0.567" data-b="0.747">
+      <div class="cap-h"><div class="eyebrow">One job each</div>
+      <h2>The same frame, <span>three ways.</span></h2></div>
+      <div class="cap-body"><ul class="legend3">
         <li class="k"><i></i><b>Kernel</b><span>the rules as code: deterministic, 20 Hz</span></li>
         <li class="w"><i></i><b>Contract</b><span>whitebox video and labels, one way only</span></li>
         <li class="d"><i></i><b>Diffusion</b><span>paints what the player sees</span></li>
@@ -668,7 +690,7 @@ section.s.tight{padding-top:56px}
       <ul class="hstats">
         <li><b>≈5 s</b><span>from a rule change to playing again</span></li>
         <li><b>4.7 min · $1.9</b><span>to restyle by prompt instead of by code</span></li>
-      </ul>
+      </ul></div>
     </div>
     <div class="cap cap-l cap-play" data-a="0.87" data-b="9">
       <div class="eyebrow">Play</div>
@@ -2950,7 +2972,7 @@ section.s.tight{padding-top:56px}
       // the scan line
       const glowT = tex(64, 256); { const gg = glowT.g, gr = gg.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.86, 'rgba(255,255,255,.55)'); gr.addColorStop(.94, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); gg.fillStyle = gr; gg.fillRect(0, 0, 64, 256); glowT.t.needsUpdate = true; }
       const scan = new T.Mesh(new T.PlaneGeometry(PW * 1.02, 0.26), new T.MeshBasicMaterial({ map: glowT.t, color: new T.Color(nspec.tint).multiplyScalar(2), transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }));
-      scan.position.z = 0.06; scan.visible = false; g.add(scan);
+      scan.position.z = 0.06; scan.visible = false; scan.userData.noBounds = true; g.add(scan);
       g.userData = { lay, chips, caps, fresh, clipOld, clipNew, pOld, pNew, pcb, scan, fade };
     }
     makeBoard('art'); makeBoard('motion'); makeBoard('code');
@@ -3004,13 +3026,17 @@ section.s.tight{padding-top:56px}
       g.textAlign = 'left'; g.font = '500 15px "Geist Mono",monospace'; g.fillText('NG-01', X(-0.43), Y(-0.76));
       P.t.needsUpdate = true;
       const w = L.wordmark, wg = w.g, ww = w.c.width, wh = w.c.height; wg.clearRect(0, 0, ww, wh);
-      wg.textAlign = 'center'; wg.fillStyle = '#E9ECF0'; wg.font = 'italic 400 74px "Source Serif 4",serif'; const tw = wg.measureText('nanolize').width;
-      wg.fillText('nanolize', ww / 2 - 92, wh * .66); wg.font = '600 26px "Geist Mono",monospace'; wg.fillStyle = '#8BE234'; wg.textAlign = 'left'; wg.fillText('GAME ENGINE', ww / 2 - 92 + tw / 2 + 22, wh * .62);
+      wg.textAlign = 'left'; wg.font = 'italic 400 72px "Source Serif 4",serif'; const tw = wg.measureText('nanolize').width;
+      wg.font = '600 34px "Geist Mono",monospace'; wg.letterSpacing = '4px'; const gw = wg.measureText('GAME ENGINE').width, gap = 26, px = 16, x0 = (ww - (tw + gap + gw + 2 * px)) / 2;
+      wg.fillStyle = '#E9ECF0'; wg.font = 'italic 400 72px "Source Serif 4",serif'; wg.letterSpacing = '0px'; wg.fillText('nanolize', x0, wh * .68);
+      const cx = x0 + tw + gap, cy = wh * .68 - 38; wg.beginPath(); wg.roundRect(cx, cy, gw + 2 * px, 52, 9); wg.fillStyle = 'rgba(139,226,52,.14)'; wg.fill(); wg.lineWidth = 2.5; wg.strokeStyle = 'rgba(139,226,52,.6)'; wg.stroke();
+      wg.font = '600 34px "Geist Mono",monospace'; wg.letterSpacing = '4px'; wg.fillStyle = '#9BF04A'; wg.fillText('GAME ENGINE', cx + px, cy + 38); wg.letterSpacing = '0px';
       w.t.needsUpdate = true;
       const b = L.backLabel, bg = b.g, bw = b.c.width, bh = b.c.height; bg.clearRect(0, 0, bw, bh);
       bg.fillStyle = finish === 'porcelain' ? '#ECEDE8' : '#121417'; bg.beginPath(); bg.roundRect(4, 4, bw - 8, bh - 8, 22); bg.fill();
       bg.fillStyle = finish === 'porcelain' ? '#1D2024' : '#E9ECF0'; bg.font = 'italic 400 46px "Source Serif 4",serif'; bg.textAlign = 'left'; bg.fillText('nanolize', 36, 84);
-      bg.font = '600 18px "Geist Mono",monospace'; bg.fillStyle = '#8BE234'; bg.fillText('GAME ENGINE · NG-01', 36, 116);
+      bg.font = '700 26px "Geist Mono",monospace'; bg.fillStyle = '#8BE234'; bg.fillText('GAME ENGINE', 36, 124); const gx = 36 + bg.measureText('GAME ENGINE').width;
+      bg.font = '500 17px "Geist Mono",monospace'; bg.fillStyle = finish === 'porcelain' ? '#6B717A' : '#7A8292'; bg.fillText('  ·  NG-01', gx, 123);
       const lines = [['RULES', 'a light kernel, written by an agent'], ['', 'deterministic · 20 Hz · seeded · snapshots'], ['PIXELS', 'diffusion from a coarse whitebox'], ['', 'MiniMax-H3 Ref2VA + LongLive-Plug'], ['LOOP', 'about 5 s from a change to play']];
       bg.font = '500 17px "Geist Mono",monospace'; lines.forEach(([k, v], i) => { bg.fillStyle = k === 'PIXELS' ? '#B69CFF' : k ? '#8BE234' : 'transparent'; bg.fillText(k, 36, 186 + i * 40); bg.fillStyle = finish === 'porcelain' ? '#4A5160' : '#A9B1BE'; bg.fillText(v, 130, 186 + i * 40); });
       bg.strokeStyle = finish === 'porcelain' ? 'rgba(0,0,0,.15)' : 'rgba(255,255,255,.12)'; bg.beginPath(); bg.moveTo(36, 420); bg.lineTo(bw - 36, 420); bg.stroke();
@@ -3029,10 +3055,10 @@ section.s.tight{padding-top:56px}
     print();
 
     /* ---------- state ---------- */
-    const SLOT = { front: 1.15, screen: 0.70, art: 0.25, motion: -0.2, wb: -0.2, code: -0.65, back: -1.1 };
+    const SLOT = { front: 1.15, screen: 0.70, art: 0.25, motion: -0.2, wb: -0.2, code: -0.65, back: -1.1 };   // × S.spread
     const HOME = { front: 0, screen: DEPTH - 0.012, art: 0.02, motion: 0.0, wb: 0.0, code: -0.02, back: 0 };
     const tmpV = new T.Vector3(), tmpN = new T.Vector3(), tmpQ = new T.Quaternion(), o3 = new T.Object3D();
-    const S = { rotY: 0, rotX: 0, px: 0, py: 0, explode: 0, fan: 0, sweep: 0, wbIn: 0, motionOut: 0, flow: 0, screenOn: 1, glow: 0, cartLift: 0, t: 0, dist: 6.2, aspect: 1, float: 1, press: {} };
+    const S = { rotY: 0, rotX: 0, px: 0, py: 0, explode: 0, spread: 1, fan: 0, sweep: 0, wbIn: 0, motionOut: 0, flow: 0, screenOn: 1, glow: 0, cartLift: 0, t: 0, dist: 6.2, aspect: 1, float: 1, press: {} };
 
     function setBoard(id, sweep) {
       const b = L[id], u = b.userData, yS = 0.82 - 1.64 * sweep;
@@ -3047,11 +3073,15 @@ section.s.tight{padding-top:56px}
       u.scan.visible = sweep > 0.001 && sweep < 0.999; u.scan.position.y = yS + 0.11;
     }
 
-    function apply() {
-      device.rotation.set(S.rotX, S.rotY, 0); device.position.set(S.px, S.py + Math.sin(S.t * 1.2) * 0.012 * S.float, 0);
-      for (const id of ['front', 'screen', 'art', 'motion', 'wb', 'code', 'back']) {
-        const g = L[id]; g.position.z = HOME[id] + S.explode * SLOT[id]; g.rotation.y = -0.42 * S.fan * (id === 'front' || id === 'back' ? 0.85 : 1);
+    const IDS = ['front', 'screen', 'art', 'motion', 'wb', 'code', 'back'];
+    function place(ex, bob) {
+      device.rotation.set(S.rotX, S.rotY, 0); device.position.set(S.px, S.py + bob, 0);
+      for (const id of IDS) {
+        const g = L[id]; g.position.z = HOME[id] + ex * SLOT[id] * S.spread; g.rotation.y = -0.54 * S.fan * (id === 'front' || id === 'back' ? 0.85 : 1);
       }
+    }
+    function apply() {
+      place(S.explode, Math.sin(S.t * 1.2) * 0.012 * S.float);
       // the motion board leaves, the contract frame arrives
       const mo = 1 - S.motionOut; L.motion.scale.setScalar(0.94 + 0.06 * mo);
       L.motion.traverse(o => { if (o.material && o.material.transparent && !o.isSprite && o.material !== M.chip && o.material !== M.metal) o.material.opacity = mo; });
@@ -3080,7 +3110,7 @@ section.s.tight{padding-top:56px}
       const cols = [C.green, 0xe6e9ee, C.violet];
       pulses.forEach((s, i) => {
         if (!pts.length) { s.visible = false; return; }
-        const ph = ((S.t * 0.42 + i / pulses.length) % 1), seg = Math.min(2, Math.floor(ph * 3)), f = ph * 3 - seg;
+        const ph = (((S.t * 0.42 + i / pulses.length) % 1) + 1) % 1, seg = Math.min(2, Math.floor(ph * 3)), f = ph * 3 - seg;
         s.position.copy(pts[seg]).lerp(pts[seg + 1], f); s.material.color.setHex(cols[seg]); s.material.opacity = S.flow * Math.sin(f * Math.PI) ; s.visible = true;
         s.scale.setScalar(0.06 + 0.05 * Math.sin(f * Math.PI));
       });
@@ -3103,10 +3133,38 @@ section.s.tight{padding-top:56px}
       if (name === 'dpad') name = Math.abs(loc.x) > Math.abs(loc.y) ? (loc.x > 0 ? 'right' : 'left') : (loc.y > 0 ? 'up' : 'down');
       return name;
     }
+    /* What is on screen, measured: the screen box of the layers that show, for an explode of ex (the caller passes it
+       without the snap's overshoot, so the camera does not chase it). In world units on the plane z = 0, relative to
+       the device's centre, so the caller can frame it exactly. Each layer's box at rest is taken once. */
+    const LB = {}, cn = new T.Vector3(), TAN = Math.tan(camera.fov / 2 * Math.PI / 180);
+    function extent(ex) {
+      if (!LB.front) {
+        device.position.set(0, 0, 0); device.rotation.set(0, 0, 0);
+        for (const id of IDS) { L[id].position.set(0, 0, 0); L[id].rotation.set(0, 0, 0); L[id].scale.setScalar(1); }
+        scene.updateMatrixWorld(true);
+        // plain meshes only: instanced chips report a unit cube, and the scan strip parks off the board
+        const tb = new T.Box3();
+        for (const id of IDS) { const box = LB[id] = new T.Box3(); L[id].traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.userData.noBounds) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.union(tb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); }); }
+      }
+      place(ex, 0); device.updateMatrixWorld(true);
+      camera.position.set(0, 0.12, S.dist); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+      const open = ex > 0.02; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const id of IDS) {
+        if (!open && (id === 'art' || id === 'motion' || id === 'wb' || id === 'code')) continue;
+        if ((id === 'motion' && S.motionOut > 0.99) || (id === 'wb' && S.wbIn < 0.01)) continue;
+        const b = LB[id], m = L[id].matrixWorld;
+        for (let i = 0; i < 8; i++) {
+          cn.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m).project(camera);
+          x0 = Math.min(x0, cn.x); x1 = Math.max(x1, cn.x); y0 = Math.min(y0, cn.y); y1 = Math.max(y1, cn.y);
+        }
+      }
+      const kx = S.dist * TAN * S.aspect, ky = S.dist * TAN;
+      return { l: x0 * kx - S.px, r: x1 * kx - S.px, b: y0 * ky - S.py, t: y1 * ky - S.py };
+    }
     function project(id, x, y, z) { tmpV.set(x, y, z || 0).applyMatrix4(L[id].matrixWorld).project(camera); const r = canvas.getBoundingClientRect(); return { x: (tmpV.x + 1) / 2 * r.width, y: (1 - tmpV.y) / 2 * r.height, front: tmpV.z < 1 }; }
 
     return {
-      S, render, resize, pick, project, repaint, setCart,
+      S, render, resize, pick, project, extent, repaint, setCart,
       canvases: { lcd, kernel: kcan, wb: wcan },
       setFinish(name) { if (!FINISH[name]) return; finish = name; const f = FINISH[name]; M.shell.color.setHex(f.body); M.shell.envMapIntensity = f.env; M.well.color.setHex(f.well); M.dpad.color.setHex(f.dpad); M.pill.color.setHex(f.pill); print(); },
       press(btn) { S.press[btn === 'left' || btn === 'right' || btn === 'up' || btn === 'down' ? 'dpad' : btn] = S.t + 0.14; },
@@ -3255,17 +3313,31 @@ section.s.tight{padding-top:56px}
   const back = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // ease out with a small overshoot: the snap
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- sound: off until asked for ---------------- */
+  /* ---------------- sound: on unless the visitor turned it off before. Browsers let audio start only after a
+     click, tap or key (scrolling does not count), so until one happens the speaker waits and asks for a click; the
+     first click anywhere unlocks it. Sounds before that are skipped, not queued to burst out later. */
   const Sound = (() => {
-    let ac = null; const S = { on: false };
+    let ac = null; const S = { on: true, heard: false, onchange: null };
+    try { S.on = localStorage.getItem('ng-sound') !== 'off'; } catch (e) {}
     const ctx = () => ac || (ac = new (window.AudioContext || window.webkitAudioContext)());
-    const tone = (f, t0, dur, type, vol, f2) => { const a = ctx(), o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, a.currentTime + t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, a.currentTime + t0 + dur); g.gain.setValueAtTime(0, a.currentTime + t0); g.gain.linearRampToValueAtTime(vol, a.currentTime + t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur); o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05); };
-    const noise = (t0, dur, vol, freq) => { const a = ctx(), n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + t0); };
+    const live = () => ac && ac.state === 'running';
+    const changed = () => { if (S.onchange) S.onchange(); };
+    const wake = () => { try { return ctx().resume().then(() => { if (live() && !S.heard) { S.heard = true; changed(); } }, () => {}); } catch (e) { return Promise.resolve(); } };
+    const unlock = e => { if (!S.on || S.heard || (e.target && e.target.closest && e.target.closest('#snd'))) return; wake(); };   // the speaker handles its own click
+    ['pointerdown', 'keydown', 'touchend'].forEach(k => addEventListener(k, unlock, true));
+    try { if (S.on && navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'allowed') wake(); } catch (e) {}   // a browser that already allows it
+    const tone = (f, t0, dur, type, vol, f2) => { if (!live()) return; const a = ctx(), o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, a.currentTime + t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, a.currentTime + t0 + dur); g.gain.setValueAtTime(0, a.currentTime + t0); g.gain.linearRampToValueAtTime(vol, a.currentTime + t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur); o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05); };
+    const noise = (t0, dur, vol, freq) => { if (!live()) return; const a = ctx(), n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + t0); };
     S.snap = () => { if (!S.on) return; noise(0, 0.05, 0.5, 2600); tone(95, 0, 0.12, 'sine', 0.35, 60); noise(0.07, 0.04, 0.3, 3400); };
     S.chime = () => { if (!S.on) return; tone(659.3, 0, 1.4, 'sine', 0.16); tone(987.8, 0.06, 1.3, 'sine', 0.12); tone(1975.5, 0.1, 0.9, 'sine', 0.035); };
     S.click = () => { if (!S.on) return; noise(0, 0.025, 0.35, 4200); tone(1800, 0, 0.03, 'square', 0.03); };
     S.close = () => { if (!S.on) return; noise(0, 0.06, 0.45, 1800); tone(70, 0, 0.14, 'sine', 0.3, 50); };
-    S.toggle = () => { S.on = !S.on; if (S.on) { ctx().resume(); tone(880, 0, 0.12, 'sine', 0.08); } return S.on; };
+    S.waiting = () => S.on && !S.heard;
+    S.press = () => {   // the speaker: while it waits, a click unlocks sound and keeps it on; after that it toggles
+      if (!S.waiting()) { S.on = !S.on; try { localStorage.setItem('ng-sound', S.on ? 'on' : 'off'); } catch (e) {} }
+      if (S.on) wake().then(() => tone(880, 0, 0.12, 'sine', 0.08));
+      changed();
+    };
     return S;
   })();
   window.Sound = Sound;
@@ -3333,12 +3405,13 @@ section.s.tight{padding-top:56px}
     sec.querySelectorAll('.finish button').forEach(b => b.addEventListener('click', () => setFinish(b.dataset.f)));
     sec.querySelectorAll('.pad [data-btn]').forEach(b => b.addEventListener('click', () => act(b.dataset.btn)));
     const sndBtn = $('#snd');
-    if (sndBtn) sndBtn.addEventListener('click', () => { const on = Sound.toggle(); sndBtn.classList.toggle('on', on); sndBtn.setAttribute('aria-pressed', on); });
+    const paintSnd = () => { const w = Sound.waiting(); sndBtn.classList.toggle('on', Sound.on && !w); sndBtn.classList.toggle('wait', w); sndBtn.setAttribute('aria-pressed', Sound.on); sndBtn.title = w ? 'Click for sound' : Sound.on ? 'Sound on' : 'Sound off'; };
+    if (sndBtn) { Sound.onchange = paintSnd; paintSnd(); sndBtn.addEventListener('click', () => Sound.press()); }
 
     /* ---------------- the clock ---------------- */
     const measure = () => { const top = sec.getBoundingClientRect().top, len = sec.offsetHeight - innerHeight; target = Math.max(0, Math.min(1, -top / Math.max(1, len))); };
     addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure(); P = lastP = target;
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(sec);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (sndBtn) sndBtn.classList.toggle('far', !vis); }, { rootMargin: '80px' }).observe(sec);
     if (document.fonts) document.fonts.ready.then(() => { dev.repaint(); dev.setCart(games[gi], CART[gi % CART.length]); regions(); });
 
     const flashEl = $('#flash'), cue = sec.querySelector('.scrollcue');
@@ -3348,24 +3421,24 @@ section.s.tight{padding-top:56px}
       if (prev < 0.79 && now >= 0.79) Sound.close();
     }
 
-    /* Where the device may sit, in screen pixels, measured from the layout: below the headline at the start; between
-       the captions and the rail while it is open; beside the controls in play. On phones the captions sit below. */
+    /* Where the device may sit, in screen pixels, measured from the layout: below the headline at the start; while it
+       is open, centred between a row of callouts above and the band of captions below, clear of the rail; beside the
+       controls in play. On phones the captions are a card at the bottom and the layers spread less. */
     let R = null;
     function regions() {
-      const W = pin.clientWidth, H = pin.clientHeight, wide = W / H > 1.2 && W > 900;
-      const a = sec.querySelector('.cap-a'), aB = a.offsetTop + a.offsetHeight;
-      const l = sec.querySelector('.cap-l'), lR = l.offsetLeft + l.offsetWidth, rl = rail.offsetWidth ? rail.offsetLeft : W;
-      const capTop = H - Math.max(...[...sec.querySelectorAll('.cap-l')].map(c => c.offsetHeight)) - 22;
-      R = wide ? {
-        intro: [W * 0.2, aB + 18, W * 0.8, H - 100],
-        side: [lR + 28, 210, rl - 24, H - 150],
-        play: [lR + 40, 84, rl - 40, H - 40],
-      } : {
-        intro: [16, aB + 14, W - 16, H - 104],
-        side: [12, 150, W - 12, capTop - 90],
-        play: [16, 76, W - 16, capTop - 16],
-      };
-      R.W = W; R.H = H;
+      const W = pin.clientWidth, H = pin.clientHeight, wide = W > 900;
+      const a = sec.querySelector('.cap-a'), aB = a.offsetTop + a.offsetHeight, rl = rail.offsetWidth ? rail.offsetLeft : W;
+      if (wide) {
+        const band = Math.min(...[...sec.querySelectorAll('.cap-b')].map(c => c.offsetTop));
+        const coH = Math.max(56, ...CO.map(c => c.el.offsetHeight)), x1 = rl - 16;
+        const pl = sec.querySelector('.cap-play'), pR = pl.offsetLeft + pl.offsetWidth;
+        R = { intro: [W * 0.2, aB + 18, W * 0.8, H - 100], side: [W - x1, 76 + coH + 24, x1, band - 22], play: [pR + 40, 84, rl - 40, H - 40], coTop: 76 + coH };
+      } else {
+        const capTop = H - Math.max(...[...sec.querySelectorAll('.cap-l')].map(c => c.offsetHeight)) - 22;
+        R = { intro: [16, aB + 14, W - 16, H - 104], side: [12, 150, W - 12, capTop - 90], play: [16, 76, W - 16, capTop - 16] };
+      }
+      R.wide = wide; R.W = W; R.H = H;
+      S.spread = wide ? 1.75 : 1.1;
     }
     addEventListener('resize', regions); regions();
     const T15 = Math.tan(15 * Math.PI / 180);
@@ -3374,6 +3447,12 @@ section.s.tight{padding-top:56px}
       const hw = Math.max(0.05, (r[2] - r[0]) / R.W), hh = Math.max(0.05, (r[3] - r[1]) / R.H);
       const d = Math.max(halfW / (hw * T15 * S.aspect), halfH / (hh * T15));
       return { d, x: cx * d * T15 * S.aspect, y: cy * d * T15 };
+    }
+    function fitBox(r, e) {   // the same for a measured screen box e (l, r, b, t), which need not be centred on the device
+      const cx = ((r[0] + r[2]) / 2) / R.W * 2 - 1, cy = 1 - ((r[1] + r[3]) / 2) / R.H * 2;
+      const hw = Math.max(0.05, (r[2] - r[0]) / R.W), hh = Math.max(0.05, (r[3] - r[1]) / R.H);
+      const d = Math.max((e.r - e.l) / 2 / (hw * T15 * S.aspect), (e.t - e.b) / 2 / (hh * T15));
+      return { d, x: cx * d * T15 * S.aspect - (e.l + e.r) / 2, y: cy * d * T15 - (e.b + e.t) / 2 };
     }
 
     function state(p, t) {
@@ -3388,13 +3467,13 @@ section.s.tight{padding-top:56px}
       S.flow = ss(0.566, 0.6, p) * (1 - ss(0.73, 0.76, p));
       S.glow = Math.max(0, 1 - Math.abs(p - 0.452) / 0.02);
       S.float = calm ? 0 : 1 - S.explode;
-      // half extents of what is on screen: the closed device (with its cartridge), or the spread of layers
-      const e = Math.max(0, S.explode), halfW = 0.56 + 0.1 * turn + 0.92 * e * (1 - 0.15 * S.fan), halfH = 1.0 + 0.04 * e;
+      // facing us, the closed device has fixed half extents; turned and opened, what is on screen is measured
       const wI = 1 - ss(0.05, 0.15, p), wP = ss(0.83, 0.9, p), wS = Math.max(0, 1 - wI - wP);
-      const a = fit(R.intro, 0.6, 1.0), b = fit(R.side, halfW, halfH), c = fit(R.play, 0.6, 1.0);
+      const a = fit(R.intro, 0.6, 1.0), c = fit(R.play, 0.6, 1.0);
+      const b = wS > 0.001 ? fitBox(R.side, dev.extent(Math.min(1, Math.max(0, S.explode)))) : { d: a.d, x: a.x, y: a.y - 0.1 };
       S.dist = a.d * wI + b.d * wS + c.d * wP;
-      S.px = a.x * wI + (b.x - 0.1 * e) * wS + c.x * wP;
-      S.py = (a.y * wI + b.y * wS + c.y * wP) - 0.1;
+      S.px = a.x * wI + b.x * wS + c.x * wP;
+      S.py = (a.y - 0.1) * wI + b.y * wS + (c.y - 0.1) * wP;
       S.cartLift = swap ? (swap.t < .5 ? ss(0, .5, swap.t) : 1 - ss(.5, 1, swap.t)) : 0;
     }
 
@@ -3418,15 +3497,17 @@ section.s.tight{padding-top:56px}
       for (const c of CO) {
         const o = ss(c.a, c.a + 0.02, p) * (1 - ss(c.b - 0.02, c.b, p));
         if (o < 0.01) { c.el.style.visibility = 'hidden'; c.ln.style.opacity = 0; c.dot.style.opacity = 0; continue; }
-        const yy = c.y ? (c.side === 'top' ? c.y[1] : c.y[0]) : (c.side === 'top' ? PH / 2 : -PH / 2);
+        const sd = R && R.wide ? 'top' : c.side;   // wide: all above, since the captions are below
+        if (c.sd !== sd) { c.sd = sd; c.el.classList.toggle('top', sd === 'top'); c.el.classList.toggle('bot', sd === 'bot'); }
+        const yy = c.y ? (sd === 'top' ? c.y[1] : c.y[0]) : (sd === 'top' ? PH / 2 : -PH / 2);
         c.o = o; c.at = dev.project(c.id, 0, yy, 0.01); c.w = c.el.offsetWidth || 212; c.lx = c.at.x;
-        c.ly = c.side === 'top' ? Math.max(76 + c.el.offsetHeight, c.at.y - 56) : Math.min(r.height - 20 - c.el.offsetHeight, c.at.y + 48);
+        c.ly = R && R.wide ? Math.min(R.coTop, c.at.y - 20) : sd === 'top' ? Math.max(76 + c.el.offsetHeight, c.at.y - 56) : Math.min(r.height - 20 - c.el.offsetHeight, Math.max(c.at.y + 48, R.side[3] + 10));   // phones: the lower row sits under the device
         shown.push(c);
       }
       // keep the labels on one side from covering each other, and inside the space beside the captions
       const x0 = R ? R.side[0] - 30 : 0, x1 = R ? R.side[2] + 10 : r.width;
       for (const side of ['top', 'bot']) {
-        const grp = shown.filter(c => c.side === side).sort((m, n) => m.lx - n.lx);
+        const grp = shown.filter(c => c.sd === side).sort((m, n) => m.lx - n.lx);
         grp.forEach((c, i) => { c.lx = Math.max(c.lx, x0 + c.w / 2); if (i) c.lx = Math.max(c.lx, grp[i - 1].lx + (grp[i - 1].w + c.w) / 2 + 12); });
         for (let i = grp.length - 1; i >= 0; i--) { const lim = i === grp.length - 1 ? x1 - grp[i].w / 2 : grp[i + 1].lx - (grp[i + 1].w + grp[i].w) / 2 - 12; if (grp[i].lx > lim) grp[i].lx = lim; }
       }
@@ -3434,7 +3515,7 @@ section.s.tight{padding-top:56px}
         const a = c.at, o = c.o, lx = c.lx, ly = c.ly;
         c.el.style.visibility = 'visible'; c.el.style.opacity = o; c.el.style.left = lx + 'px'; c.el.style.top = ly + 'px';
         const ex = Math.max(lx - c.w / 2 + 14, Math.min(lx + c.w / 2 - 14, a.x));
-        c.ln.setAttribute('d', 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + (c.side === 'top' ? ly : ly).toFixed(1)); c.ln.style.opacity = o;
+        c.ln.setAttribute('d', 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ly.toFixed(1)); c.ln.style.opacity = o;
         c.dot.setAttribute('cx', a.x.toFixed(1)); c.dot.setAttribute('cy', a.y.toFixed(1)); c.dot.style.opacity = o;
       }
       const ri = RAIL.reduce((k, r2, i) => p >= r2[1] - 0.06 ? i : k, 0);
@@ -3445,7 +3526,7 @@ section.s.tight{padding-top:56px}
     }
 
     const loop = now => {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // the first frame's stamp can precede setup
       if (vis) {
         P += (target - P) * (calm ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(target - P) < 1e-4) P = target;
         cross(lastP, P); lastP = P;
@@ -3727,7 +3808,7 @@ section.s.tight{padding-top:56px}
     const hudHash = $('#st-hud-hash'), tEl = $('#st-t'), capEl = $('#st-cap'), scoreEl = $('#st-score');
     let lastU = 0;
     const loop = now => {
-      const dt = Math.min(.1, (now - last) / 1000); last = now;
+      const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now;
       if (vis || S.control) {
         run.input = input();
         const a = run.advance(dt), st = run.st;
@@ -3976,7 +4057,7 @@ section.s.tight{padding-top:56px}
     /* ---------- frame and first run ---------- */
     let vis = false, last = performance.now(), started = false;
     new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !started) { started = true; setTimeout(() => protocol(), 700); } }, { threshold: 0.25 }).observe($('#lab-app'));
-    const loop = now => { const dt = Math.min(.1, (now - last) / 1000); last = now; if (vis) { const a = stepTwin(dt); drawTwin(a); } requestAnimationFrame(loop); };
+    const loop = now => { const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; if (vis) { const a = stepTwin(dt); drawTwin(a); } requestAnimationFrame(loop); };
     paintLadder(); paintPol(); paintMatrix(); cellChanged(); chart(null, B.delta);
     $('#lab-hash').textContent = '· ' + (worker ? 'in a worker' : 'on the page');
     ensureUses();
@@ -4012,7 +4093,7 @@ section.s.tight{padding-top:56px}
     ms.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { auto = false; ms.classList.remove('auto'); show(+b.dataset.i); } });
     new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .3 }).observe(ms);
     ms.classList.add('auto'); show(0);
-    const step = now => { const dt = (now - last) / 1000; last = now; if (auto && vis) { t += dt; if (t > (MS[cur].gate ? 4.2 : 3)) { t = 0; show((cur + 1) % MS.length); } } ms.style.setProperty('--k', auto ? Math.min(1, t / (MS[cur].gate ? 4.2 : 3)) : 0); requestAnimationFrame(step); };
+    const step = now => { const dt = Math.max(0, (now - last) / 1000); last = now; if (auto && vis) { t += dt; if (t > (MS[cur].gate ? 4.2 : 3)) { t = 0; show((cur + 1) % MS.length); } } ms.style.setProperty('--k', auto ? Math.min(1, t / (MS[cur].gate ? 4.2 : 3)) : 0); requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
 
@@ -4205,7 +4286,7 @@ section.s.tight{padding-top:56px}
     const total = DUR.reduce((a, b) => a + b, 0) + REST;
 
     function frame(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
       if (vis) {
         t = (t + dt) % total;
         let s = 0, kk = DUR.length, local = 0; for (let i = 0; i < DUR.length; i++) { if (t < s + DUR[i]) { kk = i; local = t - s; break; } s += DUR[i]; }
