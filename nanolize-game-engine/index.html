@@ -3521,6 +3521,7 @@ section.s.tight{padding-top:56px}
       const ri = RAIL.reduce((k, r2, i) => p >= r2[1] - 0.06 ? i : k, 0);
       rail.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === ri));
       sec.classList.toggle('playing', p > 0.865);
+      if (sndBtn) sndBtn.classList.toggle('far', p > 0.25);   // the hint shows before the callouts come; the ping stays
       cue.style.opacity = 1 - ss(0.008, 0.04, p); cue.style.pointerEvents = p < 0.03 ? 'auto' : 'none';
       $('#hero-prog').style.transform = 'scaleX(' + p.toFixed(4) + ')';
     }
