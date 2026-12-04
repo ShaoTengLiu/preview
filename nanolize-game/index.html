@@ -742,8 +742,8 @@ section.s.tight{padding-top:56px}
     <nav class="rail" id="rail" aria-label="Story"></nav>
     <div class="player" id="player">
       <button class="pp" id="pp" type="button" aria-label="Pause"></button>
-      <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Story timeline" aria-valuemin="0" aria-valuemax="58"><div class="tr"><i id="hero-prog"></i></div><span class="knob"></span><span class="tip"></span></div>
-      <span class="tm" id="tm">0:00 / 0:58</span>
+      <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Story timeline" aria-valuemin="0" aria-valuemax="34"><div class="tr"><i id="hero-prog"></i></div><span class="knob"></span><span class="tip"></span></div>
+      <span class="tm" id="tm">0:00 / 0:34</span>
       <button class="skip" id="skip" type="button" aria-label="Skip to the playable handheld">Skip<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.2v9.6L8.6 8zM8.4 3.2v9.6L14.5 8z"/></svg></button>
     </div>
   </div>
@@ -4024,13 +4024,13 @@ section.s.tight{padding-top:56px}
       c.dot = document.createElementNS(NS, 'circle'); c.dot.setAttribute('r', 3); c.dot.setAttribute('class', 'ldd ' + c.c); svg.appendChild(c.dot);
     });
     /* ---------------- the clock: the story plays by itself, like a video ----------------
-       KEYS maps seconds to the story's mark P. The pace follows the reading: the headline and each caption hold for
-       about 4-7 s, the transform runs about 3.5 s, moves between beats take a second or two. Between keys P runs on a
+       KEYS maps seconds to the story's mark P. About 34 s in all (the user wants 30-40 s): the headline is a short
+       opening (~2.5 s), each later caption holds about 3-4 s, the transform runs about 2.4 s, moves take under a second. Between keys P runs on a
        smooth monotone curve, so it never stops dead or runs backwards. RATE scales the whole thing. */
     const RATE = 1;
-    const KEYS = [[0, 0], [5.2, 0.05], [6.4, 0.10], [7.4, 0.135], [13.6, 0.21], [14.5, 0.255], [18.0, 0.345], [19.3, 0.368], [21.1, 0.41],
-      [22.7, 0.46], [24.5, 0.495], [28.9, 0.51], [29.7, 0.535], [30.7, 0.555], [34.5, 0.585], [36.3, 0.60], [37.3, 0.62], [38.5, 0.645],
-      [43.0, 0.672], [44.4, 0.69], [45.4, 0.71], [51.2, 0.765], [53.8, 0.795], [56.6, 0.88], [58.0, 1]].map(([t, p]) => [t / RATE, p]);
+    const KEYS = [[0, 0], [1.8, 0.04], [2.5, 0.10], [3.0, 0.13], [6.8, 0.21], [7.4, 0.255], [9.8, 0.345], [10.6, 0.368], [11.8, 0.41],
+      [12.8, 0.46], [14.0, 0.495], [16.6, 0.51], [17.1, 0.535], [17.7, 0.555], [19.9, 0.585], [21.0, 0.60], [21.6, 0.62], [22.3, 0.645],
+      [24.9, 0.672], [25.7, 0.69], [26.3, 0.71], [29.6, 0.765], [31.0, 0.795], [33.0, 0.88], [34.0, 1]].map(([t, p]) => [t / RATE, p]);
     const DUR = KEYS[KEYS.length - 1][0];
     const slope = (() => {   // Fritsch-Carlson: tangents that keep the curve monotone; zero at both ends (it eases in and out)
       const n = KEYS.length, d = [], m = new Array(n).fill(0);
@@ -4085,7 +4085,7 @@ section.s.tight{padding-top:56px}
     const endDrag = () => { if (!drag) return; drag = false; tl.classList.remove('drag'); if (!ended) play(true); };
     tl.addEventListener('pointerup', endDrag); tl.addEventListener('pointercancel', endDrag);
     tl.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5, Home: -1e9, End: 1e9 }[e.key]; if (d != null) { seek(T + d); e.preventDefault(); } });
-    paintPlayer();
+    tl.setAttribute('aria-valuemax', Math.round(DUR)); paintPlayer();
 
     /* ---------------- controls ---------------- */
     let P = PofT(T), vis = true, last = performance.now(), lastP = P, finish = 'graphite';
