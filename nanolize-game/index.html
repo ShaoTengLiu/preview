@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .co.amber{border-color:rgba(255,181,71,.25)}.co.green{border-color:rgba(139,226,52,.3)}.co.violet{border-color:rgba(182,156,255,.32)}
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 60% 50%,rgba(220,255,170,.55),rgba(139,226,52,.12) 45%,transparent 75%);mix-blend-mode:screen}
 .flash.go{animation:flash 1.1s cubic-bezier(.2,.7,.2,1)}
+.flash.hit{background:radial-gradient(55% 55% at 58% 42%,rgba(255,255,255,.75),rgba(255,236,200,.22) 40%,transparent 75%)}
 @keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
 
 .cap{position:absolute;visibility:hidden;will-change:opacity,transform}
@@ -3013,7 +3014,7 @@ section.s.tight{padding-top:56px}
   // the old computer's screen: today's code, crawling up, and a build that never quite finishes
   const ALL = [];
   for (let i = 0; i < 30; i++) for (const L of [RULES, ENGINE, RENDER]) if (L[i]) ALL.push(L[i]);
-  function crt(g, W, H, t, prog) {
+  function crt(g, W, H, t, prog, fail) {   // fail 0..1: the build failed (the smash story)
     const k = W / 512;
     g.fillStyle = '#0B0905'; g.fillRect(0, 0, W, H);
     const lh = 17 * k, top = 16 * k, rows = Math.floor((H - 74 * k) / lh), off = t * 0.9;   // a line every second or so
@@ -3027,13 +3028,20 @@ section.s.tight{padding-top:56px}
     }
     // status
     const sy = H - 44 * k;
-    g.fillStyle = 'rgba(255,181,71,.12)'; g.fillRect(0, sy - 8 * k, W, 52 * k);
-    g.font = '600 ' + (13 * k).toFixed(1) + 'px "Geist Mono",monospace'; g.fillStyle = '#FFB547';
+    const bad = fail > 0.5, ink = bad ? '#FF6B57' : '#FFB547';
+    g.fillStyle = bad ? 'rgba(255,107,87,.16)' : 'rgba(255,181,71,.12)'; g.fillRect(0, sy - 8 * k, W, 52 * k);
+    g.font = '600 ' + (13 * k).toFixed(1) + 'px "Geist Mono",monospace'; g.fillStyle = ink;
     const dots = '.'.repeat(1 + Math.floor(t * 2) % 3);
-    g.fillText('BUILDING' + dots, 14 * k, sy + 12 * k);
-    g.textAlign = 'right'; g.fillText(Math.floor(prog * 100) + '%', W - 14 * k, sy + 12 * k); g.textAlign = 'left';
-    g.fillStyle = 'rgba(255,181,71,.18)'; g.fillRect(14 * k, sy + 22 * k, W - 28 * k, 9 * k);
-    g.fillStyle = '#FFB547'; g.fillRect(14 * k, sy + 22 * k, (W - 28 * k) * prog, 9 * k);
+    g.fillText(bad ? 'BUILD FAILED' : 'BUILDING' + dots, 14 * k, sy + 12 * k);
+    g.textAlign = 'right'; g.fillText(bad ? '412 errors' : Math.floor(prog * 100) + '%', W - 14 * k, sy + 12 * k); g.textAlign = 'left';
+    g.fillStyle = bad ? 'rgba(255,107,87,.2)' : 'rgba(255,181,71,.18)'; g.fillRect(14 * k, sy + 22 * k, W - 28 * k, 9 * k);
+    g.fillStyle = ink; g.fillRect(14 * k, sy + 22 * k, (W - 28 * k) * (bad ? 0.04 : prog), 9 * k);
+    if (bad && Math.sin(t * 9) > -0.4) {   // the error box, blinking
+      const bw = 330 * k, bh = 92 * k, bx = (W - bw) / 2, by = H * 0.3;
+      g.fillStyle = '#2A0C08'; g.fillRect(bx, by, bw, bh); g.strokeStyle = '#FF6B57'; g.lineWidth = 3 * k; g.strokeRect(bx, by, bw, bh);
+      g.textAlign = 'center'; g.fillStyle = '#FF6B57'; g.font = '700 ' + (30 * k).toFixed(1) + 'px "Geist Mono",monospace'; g.fillText('BUILD FAILED', W / 2, by + 44 * k);
+      g.font = '500 ' + (13 * k).toFixed(1) + 'px "Geist Mono",monospace'; g.fillStyle = '#FFB0A3'; g.fillText('restart editor? (143 s)', W / 2, by + 72 * k); g.textAlign = 'left';
+    }
     // phosphor: scanlines and a soft vignette
     g.fillStyle = 'rgba(0,0,0,.28)'; for (let y = 0; y < H; y += 3 * k) g.fillRect(0, y, W, 1.2 * k);
     const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.65)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
@@ -3053,6 +3061,12 @@ section.s.tight{padding-top:56px}
                 which is printed top down as they land (the device's matrixWorld gives where they go)
      st.cheer   0..1, after the transform he turns round and throws his arms up
      st.fade    0..1, the room goes as the camera leaves for the handheld
+   The smash story (dev.smash, the page's second cut) changes only how the machine goes. Instead of the scan:
+     st.fret    0..1, he fights the machine: types, clutches his head, types hard, the build fails, he pounds the desk
+     st.fail    0..1, the CRT shows BUILD FAILED
+     st.rage    0..1, he stands, grabs the keyboard, lifts it and leaps; at 1 it hits the CRT
+     st.burst   0..1, the machine breaks into voxels that fly out and hang in the air; he is thrown back to his feet
+     st.xf      then pulls the pieces into the handheld, as in the first cut
    Voxel units inside; the group is scaled to world units. */
 (function () {
   'use strict';
@@ -3061,6 +3075,7 @@ section.s.tight{padding-top:56px}
   const cl = x => Math.max(0, Math.min(1, x));
 
   window.Workshop = function (T, scene, dev) {
+    const SMASH = !!dev.smash;
     const V = 0.08;                                        // world units per voxel
     const root = new T.Group(); scene.add(root);           // placed and turned by the caller
     const g = new T.Group(); g.scale.setScalar(V); root.add(g);
@@ -3091,8 +3106,9 @@ section.s.tight{padding-top:56px}
           return B;
         },
         cut(x, y, z, w, h, d) { for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) for (let k = 0; k < d; k++) map.delete(key(x + i + 0.5, y + j + 0.5, z + k + 0.5)); return B; },
+        id() { return F.id; },
         at(lx, ly, lz) { return new T.Vector3(F.x + lx * F.c + lz * F.s, F.y + ly, F.z - lx * F.s + lz * F.c); },   // a point in the current frame
-        list() { return [...map.values()].map(v => { const f = v.F; return { x: f.x + v.lx * f.c + v.lz * f.s, y: f.y + v.ly, z: f.z - v.lx * f.s + v.lz * f.c, yaw: f.yaw, color: v.color }; }); },
+        list() { return [...map.values()].map(v => { const f = v.F; return { x: f.x + v.lx * f.c + v.lz * f.s, y: f.y + v.ly, z: f.z - v.lx * f.s + v.lz * f.c, yaw: f.yaw, color: v.color, fid: f.id, lx: v.lx, ly: v.ly, lz: v.lz }; }); },
       };
       return B;
     }
@@ -3111,8 +3127,16 @@ section.s.tight{padding-top:56px}
       .box(9, 0, -11, 12, 16, 16, (x, y, z) => (y === 5 || y === 10 ? WOOD2 : WOOD)).box(14, 7, 5, 2, 1, 1, '#C9A04A', true).box(14, 12, 5, 2, 1, 1, '#C9A04A', true).box(14, 2, 5, 2, 1, 1, '#C9A04A', true);
     // the stool he sits on
     const BOY = { x: -13, y: 0, z: 12, yaw: 2.05 };
-    st.frame(BOY.x, 0, BOY.z, BOY.yaw).box(-1, 0, -1, 2, 8, 2, '#3A3F47', true).box(-4, 0, -1, 8, 1, 2, '#3A3F47', true).box(-1, 0, -4, 2, 1, 8, '#3A3F47', true).box(-4, 8, -4, 8, 2, 8, '#3B6E8F');
+    const stool = b => b.box(-1, 0, -1, 2, 8, 2, '#3A3F47', true).box(-4, 0, -1, 8, 1, 2, '#3A3F47', true).box(-1, 0, -4, 2, 1, 8, '#3A3F47', true).box(-4, 8, -4, 8, 2, 8, '#3B6E8F');
+    if (!SMASH) stool(st.frame(BOY.x, 0, BOY.z, BOY.yaw));
     const stat = mesh(st.list(), vmat(), 1); g.add(stat);
+    // the smash story: the stool is its own piece, so it can go over when he jumps up (it tips about its back edge)
+    let stoolG = null, stoolP = null;
+    if (SMASH) {
+      stoolG = new T.Group(); stoolG.position.set(BOY.x, 0, BOY.z); stoolG.rotation.y = BOY.yaw; g.add(stoolG);
+      stoolP = new T.Group(); stoolP.position.z = -4; stoolG.add(stoolP);
+      const sb = Build(); stool(sb.frame(0, 0, 4)); stoolP.add(mesh(sb.list(), stat.material, 6));
+    }
 
     const junk = Build(), LEDS = [], A = {};
     // the CRT, turned toward him, covered in sticky notes
@@ -3124,7 +3148,7 @@ section.s.tight{padding-top:56px}
       .box(-12, 22, -4, 24, 1, 7, (x, y, z) => (x % 2 ? SLOT : BEIGE2))
       .box(8, 3, 3, 2, 1, 1, '#3D3A33', true)
       .box(-11, 15, 4, 2, 2, 1, '#F2D857', true).box(-11, 9, 4, 2, 2, 1, '#F29BB0', true).box(9, 17, 4, 3, 3, 1, '#F2D857', true).box(-3, 21, 4, 3, 2, 1, '#9BD4F2', true);
-    A.crt = junk.at(0, 24, 0); A.screen = { p: junk.at(0, 13, 3.05), yaw: -0.38 };
+    A.crt = junk.at(0, 24, 0); A.hit = junk.at(0, 19, 6); A.screen = { p: junk.at(0, 13, 3.05), yaw: -0.38 };
     LEDS.push({ p: junk.at(10.5, 3.5, 4.1), c: 0x8BE234 });
     // the tower, on the floor
     junk.frame(27, 0, -8, -0.12)
@@ -3140,6 +3164,7 @@ section.s.tight{padding-top:56px}
     // keyboard and mouse
     junk.frame(-5, 18, 5, -0.5).box(-10, 0, -3, 20, 1, 7, BEIGE3);
     for (let i = 0; i < 18; i++) for (let j = 0; j < 5; j++) junk.box(-9 + i, 1, -2 + j, 1, 1, 1, (i + j) % 3 ? '#E9E1CB' : '#B4A98D', true);
+    const KBF = junk.id();   // the keyboard's voxels: in the smash story he picks it up
     junk.frame(8, 18, 6, -0.3).box(0, 0, 0, 2, 1, 3, BEIGE);
     // manuals and a mug
     junk.frame(-20, 18, -9, 0.22)
@@ -3177,11 +3202,20 @@ section.s.tight{padding-top:56px}
     const boy = new T.Group(); boy.position.set(BOY.x, 10, BOY.z); boy.rotation.y = BOY.yaw; g.add(boy);
     const bmat = vmat();
     const part = (fill, seed) => { const b = Build(); fill(b); return mesh(b.list(), bmat, seed); };
-    boy.add(part(b => b
+    if (!SMASH) boy.add(part(b => b
       .box(-4, 0, -1, 3, 3, 8, PANTS).box(1, 0, -1, 3, 3, 8, PANTS)
       .box(-4, -8, 5, 3, 8, 3, PANTS).box(1, -8, 5, 3, 8, 3, PANTS)
       .box(-4, -10, 5, 3, 2, 4, '#EDEDED').box(1, -10, 5, 3, 2, 4, '#EDEDED')
       .box(-4, 2, -2, 8, 9, 5, HOOD).box(-3, 9, -3, 6, 2, 2, HOOD2).box(-1, 4, 3, 2, 1, 1, '#F4F0E6', true), 3));
+    // the smash story needs him on his feet: the same body, with a hip and a knee in each leg (seated, it looks the same)
+    const legs = SMASH ? [-4, 1].map((xl, i) => {
+      const th = new T.Group(); th.position.set(0, 1.5, 0.5); boy.add(th);
+      th.add(part(b => b.box(xl, -1.5, -1.5, 3, 3, 8, PANTS), 30 + i));
+      const sh = new T.Group(); sh.position.set(0, 0, 6); th.add(sh);
+      sh.add(part(b => b.box(xl, -9.5, -1.5, 3, 8, 3, PANTS).box(xl, -11.5, -1.5, 3, 2, 4, '#EDEDED'), 32 + i));
+      return { th, sh };
+    }) : null;
+    if (SMASH) { boy.rotation.order = 'YXZ'; boy.add(part(b => b.box(-4, 2, -2, 8, 9, 5, HOOD).box(-3, 9, -3, 6, 2, 2, HOOD2).box(-1, 4, 3, 2, 1, 1, '#F4F0E6', true), 3)); }
     const head = new T.Group(); head.position.set(0, 11, 0.5); boy.add(head);
     head.add(part(b => b
       .box(-4, 0, -4, 9, 8, 9, SKIN).box(-5, 3, 0, 1, 2, 2, SKIN).box(5, 3, 0, 1, 2, 2, SKIN)
@@ -3200,7 +3234,20 @@ section.s.tight{padding-top:56px}
       // round glasses
       for (const ox of [2, 10]) { p(ox, 5, '#1E1E22', 6, 1); p(ox, 9, '#1E1E22', 6, 1); p(ox, 5, '#1E1E22', 1, 5); p(ox + 5, 5, '#1E1E22', 1, 5); p(ox + 1, 6, 'rgba(255,255,255,.22)', 4, 3); }
       p(8, 6, '#1E1E22', 2, 1);
-      if (m === 'tired') {
+      const B = '#1E1E22', M = '#6B2A22';
+      const brows = d => { if (d === 1) { p(2, 3, B, 3, 1); p(5, 4, B, 2, 1); p(13, 3, B, 3, 1); p(11, 4, B, 2, 1); } else { p(2, 2, B, 2, 1); p(4, 3, B, 2, 1); p(6, 4, B, 2, 1); p(14, 2, B, 2, 1); p(12, 3, B, 2, 1); p(10, 4, B, 2, 1); } };
+      if (m === 'annoyed') {
+        brows(1); p(3, 7, B, 4, 1); p(11, 7, B, 4, 1); p(4, 8, B, 2, 1); p(12, 8, B, 2, 1);
+        p(6, 12, M, 6, 1); p(5, 13, M); p(12, 13, M);
+      } else if (m === 'angry' || m === 'yell') {
+        brows(2); p(4, 7, B, 2, 2); p(12, 7, B, 2, 2);
+        p(0, 10, 'rgba(255,60,50,.65)', 3, 2); p(15, 10, 'rgba(255,60,50,.65)', 3, 2);
+        if (m === 'angry') { p(5, 11, M, 8, 1); p(5, 14, M, 8, 1); p(5, 12, M, 1, 2); p(12, 12, M, 1, 2); p(6, 12, '#F4F0E6', 6, 2); p(8, 12, '#A89C8A', 1, 2); p(10, 12, '#A89C8A', 1, 2); }
+        else { p(6, 11, '#3A1510', 6, 4); p(6, 11, '#F4F0E6', 6, 1); p(7, 13, '#E0605A', 4, 2); }
+      } else if (m === 'shock') {
+        p(3, 3, B, 4, 1); p(11, 3, B, 4, 1); p(4, 6, B, 2, 3); p(12, 6, B, 2, 3);
+        p(8, 11, M, 2, 1); p(7, 12, M, 1, 2); p(10, 12, M, 1, 2); p(8, 14, M, 2, 1); p(8, 12, '#3A1510', 2, 2);
+      } else if (m === 'tired') {
         p(3, 7, '#1E1E22', 4, 1); p(11, 7, '#1E1E22', 4, 1);
         p(3, 10, 'rgba(120,80,120,.45)', 4, 1); p(11, 10, 'rgba(120,80,120,.45)', 4, 1);
         p(6, 13, '#6B3A2A', 2, 1); p(8, 12, '#6B3A2A', 2, 1); p(10, 13, '#6B3A2A', 2, 1);
@@ -3239,7 +3286,7 @@ section.s.tight{padding-top:56px}
     /* ---------- the transform ---------- */
     const N = jv.length, HOME = new Float32Array(N * 3), TGT = new Float32Array(N * 3), DEL = new Float32Array(N), SW = new Float32Array(N * 2);
     let y0 = 1e9, y1 = -1e9; for (const v of jv) { y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    const box = new T.Box3(); for (const v of jv.concat(st.list())) box.expandByPoint(new T.Vector3(v.x, v.y, v.z)); box.expandByPoint(new T.Vector3(BOY.x, 42, BOY.z));
+    const box = new T.Box3(); for (const v of jv.concat(st.list())) box.expandByPoint(new T.Vector3(v.x, v.y, v.z)); box.expandByPoint(new T.Vector3(BOY.x, 42, BOY.z)); if (SMASH) box.expandByPoint(new T.Vector3(BOY.x - 4, 0, BOY.z + 4));
     const jr = rng(11);
     jv.forEach((v, i) => { HOME[i * 3] = v.x; HOME[i * 3 + 1] = v.y; HOME[i * 3 + 2] = v.z; DEL[i] = (1 - (v.y - y0) / (y1 - y0)) * 0.45 + jr() * 0.08; SW[i * 2] = jr() * Math.PI * 2; SW[i * 2 + 1] = 0.25 + jr() * 0.6; });
     // where each one lands on the handheld: the outline first, then the face; top voxels to the top (it prints top down)
@@ -3286,6 +3333,229 @@ section.s.tight{padding-top:56px}
     floor.material.userData.base = floor.material.opacity;
     let lastXf = -1, lastFade = -1;
 
+    /* ---------- the smash story: he loses his temper, smashes the machine with the keyboard, the pieces become the handheld ---------- */
+    const SM = SMASH ? (() => {
+      const PI2 = Math.PI / 2, mix = (a, b, k) => a + (b - a) * k;
+      const bump = (a, b, c, x) => ss(a, b, x) * (1 - ss(b, c, x));
+      const fwd = y => new T.Vector3(Math.sin(y), 0, Math.cos(y));
+      const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+      // legs: the thigh turns at the hip, the shin hangs from the knee at shW from straight down (+ swings the foot back)
+      const TH = 6, SH = 11.5, HIP = 1.5;
+      const setLegs = (thR, shW) => legs.forEach(l => { l.th.rotation.x = thR; l.sh.rotation.x = -thR + shW; });
+      const footY = (thR, shW) => TH * Math.sin(thR) + SH * Math.cos(shW) - HIP;   // the hip height that puts his feet on the floor
+      const STAND_Y = footY(PI2, 0);
+      const STAND = new T.Vector3(BOY.x, 0, BOY.z).addScaledVector(fwd(BOY.yaw), 5);   // just in front of the stool
+      const YAW_I = Math.atan2(A.hit.x - STAND.x, A.hit.z - STAND.z);                  // facing the CRT
+      const TUCK = [PI2 - 0.2, 0.55], PITCH_I = 0.1, ARM_I = -1.2, ARM_UP = -3.0;          // the pose as the keyboard lands: a hop, feet kicked back
+      const CROUCH = 0.55, crouchSh = a => Math.asin(Math.min(1, TH * Math.sin(a) / SH));
+      // the keyboard: on the desk, or in his hands (both hands hold its near edge; it reaches out along his forearms)
+      const KB_DESK = new T.Matrix4().makeRotationY(-0.5).setPosition(-5, 18, 5);
+      const GRIP = new T.Matrix4().makeRotationY(Math.PI).setPosition(-4.75, -5.5, 11);
+      const held = out => { boy.updateMatrix(); arms[1].updateMatrix(); return out.multiplyMatrices(boy.matrix, arms[1].matrix).multiply(GRIP); };
+      // where he must be when it lands, so that it lands on the CRT: pose him there at the origin and measure
+      boy.position.set(0, 0, 0); boy.rotation.set(PITCH_I, YAW_I, 0); setLegs(TUCK[0], TUCK[1]); arms.forEach(a => a.rotation.set(ARM_I, 0, 0));
+      const KB_HIT = held(new T.Matrix4());
+      const B_IMP = A.hit.clone().sub(new T.Vector3(0, 1, 0.5).applyMatrix4(KB_HIT));
+      KB_HIT.premultiply(new T.Matrix4().makeTranslation(B_IMP.x, B_IMP.y, B_IMP.z));
+      const P0 = new T.Vector3(STAND.x, footY(PI2 - CROUCH, crouchSh(CROUCH)), STAND.z);
+      const P1 = P0.clone().lerp(B_IMP, 0.5); P1.y = Math.max(P0.y, B_IMP.y) + 5;
+      const Q1 = B_IMP.clone().addScaledVector(fwd(YAW_I), -2); Q1.y += 5;
+      const LAND = new T.Vector3(STAND.x, STAND_Y, STAND.z);
+      const bez = (a, b, c, q, out) => out.set(0, 0, 0).addScaledVector(a, (1 - q) * (1 - q)).addScaledVector(b, 2 * q * (1 - q)).addScaledVector(c, q * q);
+      // the slams on the desk, at these points of st.fret
+      const SL = [0.845, 0.965];
+
+      // the keyboard he holds: its own copy of the keyboard voxels, in the keyboard's frame; the room's copy shows only once it breaks
+      const KBI = []; jv.forEach((v, i) => { if (v.fid === KBF) KBI.push(i); });
+      const kbm = new T.InstancedMesh(cube, jm.material, KBI.length), cc = new T.Color(), zero = new T.Matrix4().makeScale(1e-4, 1e-4, 1e-4);
+      KBI.forEach((vi, k) => { const v = jv[vi]; kbm.setMatrixAt(k, new T.Matrix4().makeTranslation(v.lx, v.ly, v.lz)); jm.getColorAt(vi, cc); kbm.setColorAt(k, cc); });
+      kbm.matrixAutoUpdate = false; kbm.frustumCulled = false; g.add(kbm);
+      const isKB = new Uint8Array(N); KBI.forEach(i => { isKB[i] = 1; jm.setMatrixAt(i, zero); }); jm.instanceMatrix.needsUpdate = true;
+
+      // anger: steam off the top of his head and a vein mark beside it
+      const stMat = new T.MeshBasicMaterial({ color: 0xE9EDF0 }), steam = [];
+      for (let i = 0; i < 12; i++) { const m = new T.Mesh(cube, stMat); m.visible = false; head.add(m); steam.push(m); }
+      const vc = document.createElement('canvas'); vc.width = vc.height = 18; { const x = vc.getContext('2d'); x.fillStyle = '#FF3B30'; [[1, 0], [1, 1], [2, 1], [2, 2], [7, 0], [7, 1], [6, 1], [6, 2], [1, 8], [1, 7], [2, 7], [2, 6], [7, 8], [7, 7], [6, 7], [6, 6]].forEach(([a, b]) => x.fillRect(a * 2, b * 2, 2, 2)); }
+      const vt = new T.CanvasTexture(vc); vt.magFilter = vt.minFilter = T.NearestFilter; vt.generateMipmaps = false; vt.encoding = T.sRGBEncoding;
+      const vein = new T.Sprite(new T.SpriteMaterial({ map: vt, transparent: true, toneMapped: false })); vein.position.set(-6.5, 9, 1); vein.visible = false; head.add(vein);
+
+      // the break: the machine (and the keyboard, where it is when it lands) in chunks of about 4 voxels that fly out from the
+      // hit, tumble, crumble a little and hang in the air; the nearer the hit, the sooner and the farther
+      const HM = new Float32Array(N * 16), m4 = new T.Matrix4(), q4 = new T.Quaternion(), yAx = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), pv = new T.Vector3();
+      jv.forEach((v, i) => {
+        if (isKB[i]) m4.makeTranslation(v.lx, v.ly, v.lz).premultiply(KB_HIT);
+        else m4.compose(pv.set(v.x, v.y, v.z), q4.setFromAxisAngle(yAx, v.yaw), one);
+        m4.toArray(HM, i * 16);
+      });
+      const ck = new Map(), CH = new Int32Array(N), cs = [];
+      for (let i = 0; i < N; i++) {
+        const k = jv[i].fid + ':' + Math.floor(HM[i * 16 + 12] / 4) + ',' + Math.floor(HM[i * 16 + 13] / 4) + ',' + Math.floor(HM[i * 16 + 14] / 4);
+        if (!ck.has(k)) { ck.set(k, cs.length); cs.push({ c: new T.Vector3(), n: 0 }); }
+        const c = ck.get(k); CH[i] = c; cs[c].c.x += HM[i * 16 + 12]; cs[c].c.y += HM[i * 16 + 13]; cs[c].c.z += HM[i * 16 + 14]; cs[c].n++;
+      }
+      const br = rng(41);
+      cs.forEach(c => {
+        c.c.divideScalar(c.n);
+        const d = c.c.clone().sub(A.hit), dist = d.length();
+        c.dir = d.normalize().add(new T.Vector3((br() - 0.5) * 0.8, 0.55 + br() * 0.7, (br() - 0.5) * 0.8)).normalize();
+        c.D = (12 + br() * 16) / (1 + dist / 22); c.tau = Math.min(0.4, dist / 110);
+        c.ax = new T.Vector3(br() - 0.5, br() - 0.5, br() - 0.5).normalize(); c.spin = (1.5 + br() * 3.5) / (1 + dist / 40); c.ph = br() * 6.28;
+        c.m = new T.Matrix4();
+      });
+      const JIT = new Float32Array(N * 3); { const jr2 = rng(43); for (let i = 0; i < N * 3; i++) JIT[i] = (jr2() - 0.5) * 3; }
+      const mA = new T.Matrix4(), mB = new T.Matrix4(), mS = new T.Matrix4(), pc = new T.Vector3();
+      function chunks(b, t) {   // each chunk's matrix for this frame
+        for (const c of cs) {
+          const u = cl((b - c.tau) / (1 - c.tau)), f = 1 - Math.pow(1 - u, 3); c.f = f;
+          if (f <= 0) { c.m.identity(); continue; }
+          pc.copy(c.c).addScaledVector(c.dir, c.D * f); pc.y += Math.sin(t * 1.3 + c.ph) * 0.35 * f;
+          c.m.makeTranslation(pc.x, pc.y, pc.z).multiply(mA.makeRotationAxis(c.ax, c.spin * f + 0.12 * Math.sin(t * 0.7 + c.ph) * f)).multiply(mB.makeTranslation(-c.c.x, -c.c.y, -c.c.z));
+        }
+      }
+      function piece(i, out) {   // where voxel i is now, in the break
+        out.fromArray(HM, i * 16); const c = cs[CH[i]];
+        if (c.f > 0) { out.premultiply(c.m); const e = out.elements; e[12] += JIT[i * 3] * c.f; e[13] += JIT[i * 3 + 1] * c.f; e[14] += JIT[i * 3 + 2] * c.f; }
+        return out;
+      }
+
+      const tv = new T.Vector3(), ta = new T.Vector3(), mk = new T.Matrix4(), pD = new T.Vector3(), pH = new T.Vector3(), qD = new T.Quaternion(), qH = new T.Quaternion(), sD = new T.Vector3(), sH = new T.Vector3();
+      let jmState = '', lastJolt = -1;
+
+      function pose(s) {
+        const t = s.t, f = s.fret, r = s.rage, b = s.burst, c = ss(0, 1, s.cheer);
+        let stoolT = b > 0 ? 1 : 0, yaw = BOY.yaw, pitch = 0, thR = 0, shW = 0, arm = [-0.62, -0.62], armZ = 0, hx = 0.12, hy = 0, hz = 0, mood = 'tired', kbK = 0, anger = 0, jolt = 0;
+        if (b <= 0 && r <= 0) {
+          // seated, fighting the machine
+          tv.set(BOY.x, footY(0, 0), BOY.z);
+          const hands = ss(0.24, 0.3, f) * (1 - ss(0.43, 0.48, f));            // clutching his head
+          const fury = ss(0.48, 0.52, f) * (1 - ss(0.65, 0.68, f));            // typing hard, nose to the screen
+          const amp = 0.07 + 0.11 * fury, spd = 17 + 15 * fury;
+          for (let i = 0; i < 2; i++) {
+            let a = -0.62 + Math.sin(t * spd + i * 2.1) * amp + Math.sin(t * 5.3 + i) * 0.03;
+            a = mix(a, -2.2, hands);
+            for (const m of SL) { const up = ss(m - 0.075, m - 0.02, f), dn = ss(m - 0.02, m, f), back = ss(m + 0.005, m + 0.04, f); a = mix(mix(mix(a, -2.0, up), -0.22, dn), a, back); }
+            arm[i] = a;
+          }
+          armZ = 0.15 * hands;
+          yaw = BOY.yaw - 1.0 * hands;   // he swivels round on the stool to us, so we see his face
+          hx = 0.12 + 0.22 * fury - 0.1 * hands - 0.25 * bump(0.67, 0.69, 0.76, f) + Math.sin(t * 1.3) * 0.03;
+          hy = hands * (-0.6 + Math.sin(t * 8) * 0.3); hz = Math.sin(t * 0.7) * 0.05 * (1 - hands);
+          for (const m of SL) jolt = Math.max(jolt, ss(m - 0.006, m, f) * (1 - ss(m, m + 0.035, f)));
+          mood = f < 0.24 ? 'tired' : f < 0.7 ? 'annoyed' : 'angry';
+          anger = ss(0.68, 0.8, f);
+        } else if (b <= 0) {
+          // he snaps: stands, grabs the keyboard, lifts it, leaps, brings it down
+          const kS = ss(0, 0.22, r), kU = ss(0.27, 0.48, r), kC = ss(0.34, 0.53, r), s2 = cl((r - 0.55) / 0.45);
+          yaw = turnTo(BOY.yaw, YAW_I, ss(0.05, 0.45, r));
+          stoolT = ss(0.02, 0.2, r);
+          if (s2 <= 0) {
+            const a = CROUCH * kC; thR = kS * (PI2 - a); shW = crouchSh(a) * kS;
+            tv.set(mix(BOY.x, STAND.x, kS), footY(thR, shW), mix(BOY.z, STAND.z, kS));
+          } else {
+            const e = ss(0.1, 0.45, s2); thR = mix(PI2, TUCK[0], e); shW = mix(0, TUCK[1], e);
+            bez(P0, P1, B_IMP, s2, tv);
+          }
+          const sw = Math.pow(cl((s2 - 0.5) / 0.5), 2);
+          const a = mix(mix(-0.62, -0.05, ss(0.04, 0.16, r)), ARM_UP, kU);
+          arm[0] = arm[1] = mix(a, ARM_I, sw);
+          pitch = mix(-0.16 * kU, PITCH_I, sw);
+          kbK = ss(0.13, 0.25, r);
+          hx = mix(0.15, -0.25, kU) + 0.4 * sw;
+          mood = r < 0.27 ? 'angry' : 'yell'; anger = 1;
+        } else {
+          // thrown back by the blow; on his feet, he watches the pieces
+          yaw = YAW_I;
+          const q = cl(b / 0.5), land = ss(0.7, 1, q);
+          if (q < 1) { bez(B_IMP, Q1, LAND, q, tv); thR = mix(TUCK[0], PI2, land); shW = mix(TUCK[1], 0, land); }
+          else { const a = 0.45 * bump(0.5, 0.56, 0.75, b); thR = PI2 - a; shW = crouchSh(a); tv.set(LAND.x, footY(thR, shW), LAND.z); }
+          const flail = Math.sin(t * 15) * 0.3 * (1 - ss(0.35, 0.55, b));
+          arm[0] = mix(mix(ARM_I, -2.5, ss(0, 0.18, b)), -0.45, ss(0.45, 0.85, b)) + flail; arm[1] = arm[0] - 2 * flail;
+          armZ = 0.3 * (1 - ss(0.45, 0.85, b));
+          pitch = mix(mix(PITCH_I, -0.4, ss(0, 0.16, b)), 0, ss(0.3, 0.6, b));
+          hx = -0.3 + Math.sin(t * 1.3) * 0.03;
+          mood = 'shock';
+          // the cheer, as in the first cut: he turns round to us and jumps
+          if (c > 0) {
+            const turn = Math.atan2(Math.sin(-root.rotation.y - yaw), Math.cos(-root.rotation.y - yaw));
+            yaw += turn * c; tv.y += Math.abs(Math.sin(c * Math.PI * 2)) * 3 * c * (1 - ss(0.85, 1, s.cheer));
+            arm[0] = mix(arm[0], -2.7 + Math.sin(t * 9) * 0.12, c); arm[1] = mix(arm[1], -2.7 + Math.sin(t * 9 + 1) * 0.12, c); armZ = mix(armZ, 0.25, c); hx = mix(hx, 0, c);
+            if (s.cheer > 0.25) mood = 'happy';
+          }
+        }
+        boy.position.copy(tv); boy.rotation.set(pitch, yaw, 0); setLegs(thR, shW);
+        // the stool: shoved back as he jumps up, and over
+        stoolG.position.set(BOY.x, 0, BOY.z).addScaledVector(fwd(BOY.yaw), -3 * stoolT); stoolP.rotation.x = -1.32 * stoolT * stoolT;
+        arms.forEach((a, i) => { a.rotation.set(arm[i], 0, (i ? -1 : 1) * armZ); });
+        head.rotation.set(hx, hy, hz);
+        face(mood);
+        // the keyboard: on the desk (it jumps when he pounds the desk), in his hands, or, once it lands, part of the break
+        kbm.visible = b <= 0;
+        if (kbm.visible) {
+          mk.copy(KB_DESK); mk.elements[13] += jolt * 0.8;
+          if (kbK > 0) { held(mB); mk.decompose(pD, qD, sD); mB.decompose(pH, qH, sH); pD.lerp(pH, kbK); qD.slerp(qH, kbK); mk.compose(pD, qD, one); }
+          kbm.matrix.copy(mk); kbm.matrixWorldNeedsUpdate = true;
+        }
+        // anger
+        const sv = anger > 0.02 && b <= 0;
+        steam.forEach((m, i) => {
+          m.visible = sv; if (!sv) return;
+          const k = ((t * 1.4 + i / steam.length) % 1), sd = i % 2 ? 1 : -1;
+          m.position.set(sd * (4 + k * 6), 7 + k * 12, Math.sin(i * 2.3) * 2); m.scale.setScalar(Math.max(1e-3, (0.8 + 2.2 * Math.sin(k * Math.PI)) * anger));
+        });
+        vein.visible = sv; vein.scale.setScalar(6 * anger * (1 + 0.18 * Math.sin(t * 13)));
+        return { anger, jolt };
+      }
+
+      function update(s, mw, dm) {
+        const t = s.t, xf = s.xf, b = s.burst;
+        const { anger, jolt } = pose(s);
+        // the yarn: it grows and turns over faster as he gets angry; the blow undoes it
+        const unk = ss(0.05, 0.6, b);
+        knot(unk);
+        const ys = (0.85 + 0.45 * s.stress + 0.2 * anger) * (1 + 0.08 * Math.sin(t * 11) * anger) * (1 - ss(0.4, 0.85, b));
+        yarn.visible = ys > 0.01; yarn.scale.setScalar(Math.max(1e-3, ys)); yarn.rotation.set(Math.sin(t * 0.8) * 0.2 * (1 - unk), t * (0.6 + 2.2 * anger) * (1 - unk), 0);
+        yarn.material.emissive.setRGB(0.23 + 0.35 * anger, 0.05, 0.03);
+        // the CRT: the build crawls, fails; the picture dies with the blow
+        const on = b <= 0;
+        crt.visible = on; jm.position.y = jolt * 0.8; crt.position.y = A.screen.p.y + jolt * 0.8;
+        if (on) { window.CodePanels.crt(crtG, 512, 400, t, s.prog, s.fail); crtT.needsUpdate = true; crt.material.opacity = 1; }
+        glowL.intensity = on ? 0.9 * (0.92 + 0.08 * Math.sin(t * 50)) * (s.fail > 0 ? 0.8 : 1) : 0;
+        glowL.color.setHex(s.fail > 0.5 && on ? 0xFF6B57 : 0xFFB062);
+        LEDS.forEach((l, i) => { ledMeshes[i].visible = on; ledMeshes[i].position.y = l.p.y + jolt * 0.8; if (l.blink) ledMeshes[i].material.color.setHex(Math.sin(t * 23) * Math.sin(t * 7) > 0.1 ? l.c : 0x221a0c).multiplyScalar(2); });
+        scan.visible = false;
+        // the voxels
+        jm.visible = xf < 1; glow.visible = xf > 0 && xf < 1;
+        if (b <= 0) {
+          if (jmState !== 'home') { jmState = 'home'; for (let i = 0; i < N; i++) jm.setMatrixAt(i, isKB[i] ? zero : m4.fromArray(HM, i * 16)); jm.instanceMatrix.needsUpdate = true; }
+          return;
+        }
+        if (xf >= 1) { jmState = 'gone'; return; }
+        jmState = 'break';
+        chunks(b, t);
+        vC.setFromMatrixPosition(mw);
+        for (let i = 0; i < N; i++) {
+          piece(i, m4);
+          const u = xf > 0 ? cl((xf - DEL[i]) / 0.44) : 0;
+          if (u <= 0) { jm.setMatrixAt(i, m4); if (xf > 0) glow.setMatrixAt(i, zero); continue; }
+          vH.setFromMatrixPosition(m4);
+          jm.setMatrixAt(i, mS.makeScale(1 - ss(0, 0.06, u) + 1e-4, 1 - ss(0, 0.06, u) + 1e-4, 1 - ss(0, 0.06, u) + 1e-4).premultiply(m4));
+          if (u >= 1) { glow.setMatrixAt(i, zero); continue; }
+          const e = u * u * (3 - 2 * u);
+          vH.applyMatrix4(mw); vT.set(TGT[i * 3], TGT[i * 3 + 1], TGT[i * 3 + 2]).applyMatrix4(dm);
+          const a = SW[i * 2], rr = SW[i * 2 + 1];
+          b1.copy(vH).sub(vC).multiplyScalar(0.12).add(vH).addScaledVector(up, 0.4 + rr * 0.5);
+          b2.set(Math.cos(a) * rr * 1.6, Math.sin(a * 1.7) * rr * 0.8, Math.sin(a) * rr * 1.6).add(vT);
+          const q = 1 - e; o3.position.set(0, 0, 0).addScaledVector(vH, q * q * q).addScaledVector(b1, 3 * q * q * e).addScaledVector(b2, 3 * q * e * e).addScaledVector(vT, e * e * e);
+          o3.rotation.set(u * 6 + a, u * 4, a);
+          o3.scale.setScalar(Math.max(1e-4, (V * 0.8 - (V * 0.8 - 0.014) * e) * (1 - ss(0.9, 1, u)) * ss(0, 0.05, u)));
+          o3.updateMatrix(); glow.setMatrixAt(i, o3.matrix);
+        }
+        jm.instanceMatrix.needsUpdate = true; glow.instanceMatrix.needsUpdate = true;
+      }
+      if (dev.debug) console.log('[smash] impact pose at', B_IMP.toArray().map(v => v.toFixed(1)).join(','), 'stand', STAND_Y.toFixed(1), 'yaw', YAW_I.toFixed(2));
+      return { update, B_IMP };
+    })() : null;
+
     function update(s) {
       const t = s.t, xf = s.xf, fade = s.fade, cheer = s.cheer;
       root.visible = fade < 0.999;
@@ -3293,6 +3563,7 @@ section.s.tight{padding-top:56px}
       if (!root.visible) { glow.visible = false; glowL.intensity = 0; return; }
       // the room fades as the camera leaves
       if (fade !== lastFade) { lastFade = fade; DIS.value = fade; floor.material.opacity = floor.material.userData.base * (1 - fade); crt.material.opacity = 1 - fade; }
+      if (SM) { root.updateMatrixWorld(true); SM.update(s, g.matrixWorld, s.device.matrixWorld); return; }
       // the boy: typing, tired; after the transform he turns round and cheers
       const typing = 1 - ss(0.05, 0.3, xf), c = ss(0, 1, cheer);
       face(cheer > 0.25 ? 'happy' : 'tired');
@@ -3346,7 +3617,7 @@ section.s.tight{padding-top:56px}
     // the CRT's screen in the world, and which way it faces: the handheld is born there
     const screenWorld = () => ({ p: crt.getWorldPosition(new T.Vector3()), yaw: root.rotation.y + A.screen.yaw, w: 17.4 * V });
 
-    return { root, group: g, anchors, box, V, update, screenWorld };
+    return { root, group: g, anchors, box, V, update, screenWorld, smash: SM };
   };
 })();
 
@@ -3403,7 +3674,8 @@ section.s.tight{padding-top:56px}
   function ringGeo(x, y, w, h, c, t) { const s = chamf(new T.Shape(), x, y, w, h, c); s.holes.push(chamf(new T.Path(), x, y, w - 2 * t, h - 2 * t, inset(c, t))); return new T.ShapeGeometry(s); }
   const OUTLINE = (() => { const l = -DW / 2, r = DW / 2, b = -DH / 2, t = DH / 2, c = CH; return [[l + c[3], b], [r - c[2], b], [r, b + c[2]], [r, t - c[1]], [r - c[1], t], [l + c[0], t], [l, t - c[0]], [l, b + c[3]]]; })();
 
-  window.Console3D = function (canvas) {
+  window.Console3D = function (canvas, opts) {
+    opts = opts || {};
     if (T.ColorManagement) T.ColorManagement.legacyMode = false;   // hex colours are sRGB, as written
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -3584,19 +3856,20 @@ section.s.tight{padding-top:56px}
     const pulses = []; for (let i = 0; i < 14; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: dotT.t, color: 0xffffff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false })); s.scale.setScalar(0.09); s.visible = false; scene.add(s); pulses.push(s); }
 
     /* ---------- the room ---------- */
-    const W = window.Workshop(T, scene, { dims: { DW, DH, DEPTH, outline: OUTLINE } });
+    const W = window.Workshop(T, scene, { dims: { DW, DH, DEPTH, outline: OUTLINE }, smash: !!opts.smash });
     Object.assign(L, W.anchors);
 
-    /* ---------- glitch: the frame through a pass that splits colour and slices rows, only while it is needed ---------- */
+    /* ---------- glitch: the frame through a pass that splits colour and slices rows, only while it is needed; mos > 1 also
+       turns it to a mosaic of blocks that many pixels wide (the smash) ---------- */
     const post = { rt: null, scene: new T.Scene(), cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), size: new T.Vector2() };
     post.mat = new T.ShaderMaterial({
-      uniforms: { tD: { value: null }, amt: { value: 0 }, time: { value: 0 } }, depthTest: false, depthWrite: false, blending: T.NoBlending, toneMapped: false,
+      uniforms: { tD: { value: null }, amt: { value: 0 }, time: { value: 0 }, mos: { value: 0 }, res: { value: new T.Vector2(1, 1) } }, depthTest: false, depthWrite: false, blending: T.NoBlending, toneMapped: false,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'uniform sampler2D tD; uniform float amt, time; varying vec2 vUv;\n' +
+      fragmentShader: 'uniform sampler2D tD; uniform float amt, time, mos; uniform vec2 res; varying vec2 vUv;\n' +
         'float h(float n){ return fract(sin(n) * 43758.5453); }\n' +
-        'void main(){ vec2 uv = vUv; float band = floor(uv.y * 26.0 + floor(time * 11.0) * 3.0); float r = h(band + floor(time * 17.0));\n' +
+        'void main(){ vec2 uv = vUv; if (mos > 1.0) uv = (floor(uv * res / mos) + 0.5) * mos / res; float band = floor(uv.y * 26.0 + floor(time * 11.0) * 3.0); float r = h(band + floor(time * 17.0));\n' +
         ' uv.x += (r > 0.78 ? (r - 0.78) * 0.5 : 0.0) * amt * (h(band * 1.7) - 0.5) * 2.0;\n' +
-        ' float ca = 0.007 * amt; vec4 cR = texture2D(tD, uv + vec2(ca, 0.0)), cG = texture2D(tD, uv), cB = texture2D(tD, uv - vec2(ca, 0.0));\n' +
+        ' float ca = mos > 1.0 ? 0.0 : 0.007 * amt; vec4 cR = texture2D(tD, uv + vec2(ca, 0.0)), cG = texture2D(tD, uv), cB = texture2D(tD, uv - vec2(ca, 0.0));\n' +
         ' vec4 c = vec4(cR.r, cG.g, cB.b, max(max(cR.a, cG.a), cB.a)); c.rgb *= mix(1.0, 0.9 + 0.1 * sin(vUv.y * 1100.0), amt);\n' +
         ' gl_FragColor = c;\n}',   // the frame in the target is already tone-mapped and encoded: pass it through
     });
@@ -3672,7 +3945,7 @@ section.s.tight{padding-top:56px}
     const S = {
       rotY: 0, rotX: 0, px: 0, py: 0, pz: 0, scale: 1, show: 1, reveal: 1, wire: 0, glitch: 0, grid: 0,
       explode: 0, spread: 1, fan: 0, gap: 0, uEng: 0, uRen: 0, uRul: 0, engineOut: 0, flow: 0, screenOn: 1, cartLift: 0,
-      wx: 0, wy: 0, wrx: 0.2, wry: -0.3, xf: 0, stress: 0, prog: 0, cheer: 0, wfade: 0,
+      wx: 0, wy: 0, wrx: 0.2, wry: -0.3, xf: 0, stress: 0, prog: 0, cheer: 0, wfade: 0, fret: 0, fail: 0, rage: 0, burst: 0, mos: 0,
       t: 0, dist: 6.2, aspect: 1, float: 1, press: {},
     };
 
@@ -3728,7 +4001,7 @@ section.s.tight{padding-top:56px}
       });
       // the room
       placeRoom();
-      W.update({ t: S.t, stress: S.stress, prog: S.prog, xf: S.xf, cheer: S.cheer, fade: S.wfade, device });
+      W.update({ t: S.t, stress: S.stress, prog: S.prog, xf: S.xf, cheer: S.cheer, fade: S.wfade, device, fret: S.fret, fail: S.fail, rage: S.rage, burst: S.burst });
     }
 
     function resize() {
@@ -3739,7 +4012,7 @@ section.s.tight{padding-top:56px}
       resize();
       camera.position.set(0, 0.12, S.dist); camera.lookAt(0, 0, 0);
       apply();
-      if (S.glitch > 0.002) {
+      if (S.glitch > 0.002 || S.mos > 1) {
         renderer.getDrawingBufferSize(post.size);
         if (!post.rt || post.rt.width !== post.size.x || post.rt.height !== post.size.y) { if (post.rt) post.rt.dispose(); post.rt = new T.WebGLRenderTarget(post.size.x, post.size.y, { type: T.HalfFloatType, samples: renderer.capabilities.isWebGL2 ? 4 : 0 });
           // render into it exactly as onto the screen (sRGB out, tone-mapped), so every material keeps the program it already has:
@@ -3747,6 +4020,7 @@ section.s.tight{padding-top:56px}
           post.rt.texture.encoding = T.sRGBEncoding; post.rt.isXRRenderTarget = true; }
         renderer.setRenderTarget(post.rt); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
         post.mat.uniforms.tD.value = post.rt.texture; post.mat.uniforms.amt.value = S.glitch; post.mat.uniforms.time.value = S.t;
+        post.mat.uniforms.mos.value = S.mos * renderer.getPixelRatio(); post.mat.uniforms.res.value.copy(post.size);
         renderer.render(post.scene, post.cam);
       } else renderer.render(scene, camera);
     }
@@ -3807,7 +4081,7 @@ section.s.tight{padding-top:56px}
       canvases: { lcd, kernel: kcan, wb: wcan },
       setFinish(name) { if (!FINISH[name]) return; finish = name; const f = FINISH[name]; M.shell.color.setHex(f.body); M.shell.envMapIntensity = f.env; M.well.color.setHex(f.well); M.pad.color.setHex(f.pad); print(); },
       press(btn) { S.press[btn === 'left' || btn === 'right' || btn === 'up' || btn === 'down' ? 'dpad' : btn] = S.t + 0.14; },
-      dims: { DH, PH, SLOT, DW, DEPTH },
+      dims: { DH, PH, SLOT, DW, DEPTH }, work: W,
     };
   };
 })();
@@ -3940,6 +4214,9 @@ section.s.tight{padding-top:56px}
      B  0.085  today: what the machine holds, and the wait for every build
      C  0.255  nanolize kicks in: a glitch, a scan runs down the machine, its voxels stream into a small handheld
         0.345  it is printed; the boy turns round and cheers
+     The smash cut (smash/, or ?story=smash) changes only A to C: he fights the machine (B, 0.10 to 0.205), loses his
+     temper, grabs the keyboard and leaps (0.205 to 0.262), smashes the CRT; the machine breaks into voxels that hang in
+     the air (to 0.30), and those pull into the handheld (0.287 to 0.345). From 0.345 on, both cuts are the same.
      D  0.350  the camera leaves the room for the handheld; it turns to its side
      E  0.455  snap: it opens into three layers of today's code
      F1 0.530  no engine: every line struck out; the layer breaks up and the stack closes
@@ -3955,6 +4232,7 @@ section.s.tight{padding-top:56px}
   const bump = (a, b, c, x) => ss(a, b, x) * (1 - ss(b, c, x));
   const back = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };   // ease out with a small overshoot: the snap
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SMASH = document.documentElement.dataset.story === 'smash' || /[?&]story=smash\b/.test(location.search);
 
   /* ---------------- sound: on unless the visitor turned it off before. Browsers let audio start only after a
      click, tap or key (scrolling does not count), so until one happens the speaker waits and asks for a click; the
@@ -3979,6 +4257,15 @@ section.s.tight{padding-top:56px}
     S.whoosh = () => { if (!S.on) return; noise(0, 0.5, 0.35, 700, 0.7); tone(520, 0, 0.35, 'sine', 0.06, 180); };
     S.chime = () => { if (!S.on) return; tone(659.3, 0, 1.4, 'sine', 0.16); tone(987.8, 0.06, 1.3, 'sine', 0.12); tone(1975.5, 0.1, 0.9, 'sine', 0.035); };
     S.click = () => { if (!S.on) return; noise(0, 0.025, 0.35, 4200); tone(1800, 0, 0.03, 'square', 0.03); };
+    S.fail = () => { if (!S.on) return; tone(196, 0, 0.16, 'square', 0.05); tone(147, 0.18, 0.3, 'square', 0.05); };
+    S.thud = () => { if (!S.on) return; tone(90, 0, 0.18, 'sine', 0.45, 48); noise(0, 0.07, 0.4, 700, 0.9); noise(0.03, 0.05, 0.12, 3000, 3); };
+    S.jump = () => { if (!S.on) return; noise(0, 0.3, 0.22, 900, 0.7); tone(240, 0, 0.25, 'sine', 0.05, 520); };
+    S.smash = () => {
+      if (!S.on) return;
+      tone(58, 0, 0.6, 'sine', 0.6, 30); noise(0, 0.45, 0.6, 1400, 0.6); noise(0, 0.12, 0.5, 300, 0.8);
+      for (let i = 0; i < 14; i++) tone(1800 + Math.random() * 3600, 0.04 + Math.random() * 0.5, 0.06 + Math.random() * 0.1, 'triangle', 0.03 + Math.random() * 0.03);   // glass
+      for (let i = 0; i < 6; i++) tone(220 * (1 + (i % 3)), 0.02 + i * 0.05, 0.04, 'square', 0.025);   // the picture breaking into blocks
+    };
     S.close = () => { if (!S.on) return; noise(0, 0.06, 0.45, 1800); tone(70, 0, 0.14, 'sine', 0.3, 50); };
     S.waiting = () => S.on && !S.heard;
     S.press = () => {   // the speaker: while it waits, a click unlocks sound and keeps it on; after that it toggles
@@ -3993,7 +4280,7 @@ section.s.tight{padding-top:56px}
   window.Hero = function () {
     const sec = $('#hero'), pin = sec.querySelector('.pin'), cv = $('#console-cv');
     let dev;
-    try { dev = window.Console3D(cv); }
+    try { dev = window.Console3D(cv, { smash: SMASH }); }
     catch (e) { console.error('[console] no WebGL', e); sec.classList.add('nogl'); return; }
     const S = dev.S, SC = window.Screen;
 
@@ -4017,6 +4304,7 @@ section.s.tight{padding-top:56px}
       { a: 0.64, b: 0.69, id: 'screen', side: 'bot', y: [0.09, 0.71], t: 'What you see', d: 'painted by diffusion (placeholder art here until the renders are in)', c: 'violet' },
       { a: 0.705, b: 0.80, id: 'rules', side: 'top', t: 'Rules, nanolized', d: 'rewritten into fewer tokens; the original tests still decide', c: 'green' },
     ];
+    if (SMASH) CO.forEach(c => { if (c.b === 0.245) c.b = 0.205; });   // the smash cut: gone before he snaps
     const coBox = $('#callouts'), svg = $('#leaders'), NS = 'http://www.w3.org/2000/svg';
     CO.forEach(c => {
       c.el = document.createElement('div'); c.el.className = 'co ' + c.c + ' ' + (c.side || 'top'); c.el.innerHTML = '<b>' + c.t + '</b><span>' + c.d + '</span>'; coBox.appendChild(c.el);
@@ -4028,9 +4316,16 @@ section.s.tight{padding-top:56px}
        opening (~2.5 s), each later caption holds about 3-4 s, the transform runs about 2.4 s, moves take under a second. Between keys P runs on a
        smooth monotone curve, so it never stops dead or runs backwards. RATE scales the whole thing. */
     const RATE = 1;
-    const KEYS = [[0, 0], [1.8, 0.04], [2.5, 0.10], [3.0, 0.13], [6.8, 0.21], [7.4, 0.255], [9.8, 0.345], [10.6, 0.368], [11.8, 0.41],
+    const LATE = [[9.8, 0.345], [10.6, 0.368], [11.8, 0.41],
       [12.8, 0.46], [14.0, 0.495], [16.6, 0.51], [17.1, 0.535], [17.7, 0.555], [19.9, 0.585], [21.0, 0.60], [21.6, 0.62], [22.3, 0.645],
-      [24.9, 0.672], [25.7, 0.69], [26.3, 0.71], [29.6, 0.765], [31.0, 0.795], [33.0, 0.88], [34.0, 1]].map(([t, p]) => [t / RATE, p]);
+      [24.9, 0.672], [25.7, 0.69], [26.3, 0.71], [29.6, 0.765], [31.0, 0.795], [33.0, 0.88], [34.0, 1]];
+    // the smash cut: about a second longer. The fight in beats of about a second (type, clutch his head, type hard, the
+    // build fails, pound the desk), then the snap in under a second and a half, the pieces hang for about a second
+    const EARLY = SMASH
+      ? [[0, 0], [1.8, 0.04], [2.5, 0.10], [3.3, 0.125], [4.4, 0.15], [5.2, 0.17], [5.7, 0.18], [6.8, 0.205], [7.2, 0.22], [7.7, 0.235], [8.2, 0.262], [9.1, 0.29]]
+      : [[0, 0], [1.8, 0.04], [2.5, 0.10], [3.0, 0.13], [6.8, 0.21], [7.4, 0.255]];
+    const SHIFT = SMASH ? 1.0 : 0;
+    const KEYS = EARLY.concat(LATE.map(([t, p]) => [t + SHIFT, p])).map(([t, p]) => [t / RATE, p]);
     const DUR = KEYS[KEYS.length - 1][0];
     const slope = (() => {   // Fritsch-Carlson: tangents that keep the curve monotone; zero at both ends (it eases in and out)
       const n = KEYS.length, d = [], m = new Array(n).fill(0);
@@ -4122,10 +4417,16 @@ section.s.tight{padding-top:56px}
     if (document.fonts) document.fonts.ready.then(() => { dev.repaint(); dev.setCart(games[gi], CART[gi % CART.length]); regions(); });
 
     const flashEl = $('#flash');
-    const flash = () => { flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); };
+    const flash = k => { flashEl.classList.remove('go'); flashEl.classList.toggle('hit', k === 'hit'); void flashEl.offsetWidth; flashEl.classList.add('go'); };
     function cross(prev, now) {   // things that happen once, as the clock passes a mark going forward
       const at = m => prev < m && now >= m;
-      if (at(0.257)) Sound.charge();
+      if (SMASH) {
+        if (at(0.1704)) Sound.fail();
+        if (at(0.1887) || at(0.2013)) Sound.thud();
+        if (at(0.2364)) Sound.jump();
+        if (at(0.262)) { Sound.smash(); flash('hit'); }
+        if (at(0.287)) Sound.charge();
+      } else if (at(0.257)) Sound.charge();
       if (at(0.345)) { Sound.form(); flash(); }
       if (at(0.462)) Sound.snap();
       if (at(0.586)) Sound.zap();
@@ -4172,15 +4473,26 @@ section.s.tight{padding-top:56px}
       if (!roomFits) { const d0 = S.dist; S.dist = 14; roomFits = { intro: roomFit(R.intro), room: roomFit(R.room) }; S.dist = d0; }
       // the room
       const kR = ss(0.05, 0.11, p), rf = { d: mix(roomFits.intro.d, roomFits.room.d, kR), x: mix(roomFits.intro.x, roomFits.room.x, kR), y: mix(roomFits.intro.y, roomFits.room.y, kR) };
-      const xf = lin(0.255, 0.345, p), go = ss(0.366, 0.432, p);
-      S.wx = rf.x; S.wy = rf.y - 2.2 * ss(0.366, 0.405, p);
-      S.xf = xf; S.stress = ss(0.02, 0.25, p); S.prog = 0.18 + 0.79 * lin(0, 0.255, p);
+      const go = ss(0.366, 0.432, p);
+      let xf, shake = 0;
+      if (SMASH) {
+        xf = lin(0.287, 0.345, p);
+        S.fret = lin(0.10, 0.205, p); S.rage = lin(0.205, 0.262, p); S.burst = lin(0.262, 0.30, p);
+        S.stress = ss(0.02, 0.2, p); S.prog = 0.35 + 0.62 * lin(0, 0.17, p); S.fail = ss(0.169, 0.172, p);
+        shake = calm ? 0 : 0.1 * bump(0.2618, 0.2622, 0.279, p) + 0.025 * (bump(0.1884, 0.1887, 0.192, p) + bump(0.201, 0.2013, 0.2045, p));
+        S.mos = calm ? 0 : 24 * bump(0.2619, 0.2623, 0.284, p);
+      } else {
+        xf = lin(0.255, 0.345, p);
+        S.stress = ss(0.02, 0.25, p); S.prog = 0.18 + 0.79 * lin(0, 0.255, p);
+      }
+      S.wx = rf.x + shake * Math.sin(t * 93); S.wy = rf.y - 2.2 * ss(0.366, 0.405, p) + shake * Math.sin(t * 71 + 1);
+      S.xf = xf;
       S.cheer = lin(0.33, 0.375, p); S.wfade = ss(0.37, 0.398, p);
       // the device: born at the CRT's screen, printed top down while the voxels land
       S.show = xf > 0 ? 1 : 0;
       S.reveal = ss(0.4, 0.97, xf);
       S.wire = ss(0.25, 0.5, xf) * (1 - ss(0.345, 0.38, p));
-      S.glitch = calm ? 0 : Math.max(bump(0.252, 0.262, 0.29, p), 0.8 * bump(0.334, 0.345, 0.36, p), 0.45 * bump(0.58, 0.588, 0.6, p));
+      S.glitch = calm ? 0 : Math.max(SMASH ? 0.9 * bump(0.2618, 0.2626, 0.276, p) : bump(0.252, 0.262, 0.29, p), 0.8 * bump(0.334, 0.345, 0.36, p), 0.45 * bump(0.58, 0.588, 0.6, p));
       S.grid = 0.5 * ss(0.345, 0.41, p) * (1 - ss(0.8, 0.86, p));
       // turned, opened, lightened, closed
       const turn = ss(0.41, 0.46, p) * (1 - ss(0.82, 0.875, p)), idle = p > PLAY ? 1 : (p > 0.345 && p < 0.41 ? 0.6 : 0);
@@ -4278,7 +4590,7 @@ section.s.tight{padding-top:56px}
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
-    window.__hero = { dev, get P() { return P; }, get T() { return T; }, DUR, setP(p) { playing = false; seek(TofP(p)); P = lastP = PofT(T); paintPlayer(); }, play: () => play(true) };   // for testing
+    window.__hero = { dev, SMASH, get P() { return P; }, get T() { return T; }, DUR, setP(p) { playing = false; seek(TofP(p)); P = lastP = PofT(T); paintPlayer(); }, play: () => play(true) };   // for testing
   };
 })();
 
