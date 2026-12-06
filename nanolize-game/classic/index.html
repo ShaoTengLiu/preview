@@ -141,6 +141,53 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .legend3 .k i{background:var(--green);box-shadow:0 0 10px rgba(139,226,52,.6)}.legend3 .k b{color:var(--green)}
 .legend3 .w i{background:#C8CDD4}.legend3 .w b{color:#E6E9EE}
 .legend3 .d i{background:var(--violet);box-shadow:0 0 10px rgba(182,156,255,.6)}.legend3 .d b{color:var(--violet)}
+/* play: every control of the handheld named by a bent line, like a product sheet; a click on a name works it */
+.tags{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:3}
+.tags.live .ptag{pointer-events:auto}
+.ptag{position:absolute;left:0;top:0;display:block;margin:0;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;width:var(--rw,150px);cursor:default}
+.ptag.L{text-align:right;width:var(--lw,150px)}
+button.ptag{cursor:pointer}
+.ptag b{display:flex;align-items:center;gap:8px;height:24px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:color .2s}
+.ptag.L b{justify-content:flex-end}
+.ptag>span{display:block;margin-top:1px;font-size:12.5px;line-height:1.42;color:var(--ink-3)}
+.ptag>span em{font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--green)}
+.ptag kbd{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 11px/1 var(--mono);letter-spacing:0}
+.ptag kbd.a{background:var(--green);color:#0a1404}.ptag kbd.b{background:var(--violet);color:#120d24}
+.ptag>span button[data-btn]{width:24px;height:22px;margin-left:4px;border-radius:6px;border:1px solid var(--line-3);background:var(--bg-2);color:var(--ink);font:600 10px var(--mono);cursor:pointer;vertical-align:middle;transition:border-color .2s,transform .12s}
+.ptag>span button[data-btn]:hover{border-color:var(--green)}.ptag>span button[data-btn]:active{transform:scale(.92)}
+.ptag .finish{display:inline-flex;gap:6px;margin:0 0 0 6px;vertical-align:middle}
+.ptag .finish button{width:15px;height:15px}
+.ptag.hot b,button.ptag:hover b{color:var(--green-2)}
+.ptag.on b::after{content:"on";padding:3px 6px;border-radius:4px;background:rgba(139,226,52,.16);color:var(--green);font-size:9.5px;letter-spacing:.08em}
+.ptag[data-id=start].on b::after{content:"paused"}
+.pln{fill:none;stroke:rgba(230,233,238,.4);stroke-width:1;transition:stroke .2s}
+.pln.hot{stroke:var(--green)}
+.pld{fill:#E6E9EE;filter:drop-shadow(0 0 4px rgba(255,255,255,.7));transition:fill .2s}.pld.hot{fill:var(--green)}
+.play-note{position:absolute;left:max(24px,min(72px,calc((100vw - 1320px)/2 + 24px)));bottom:60px;max-width:290px;margin:0;font-size:11.5px;line-height:1.45;color:var(--ink-3);visibility:hidden;pointer-events:none}
+/* play: the way into the run page, its replay running in a frame */
+.cap-run{right:max(84px,calc((100vw - 1320px)/2 + 64px));top:86px;bottom:66px;width:min(452px,34vw);display:flex;flex-direction:column;justify-content:center}
+.cap-run .eyebrow{color:var(--green)}.cap-run .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+.cap-run .eyebrow .name{text-transform:none;letter-spacing:0;font-size:15px}
+.cap-run h2{font-family:var(--serif);font-weight:420;font-size:clamp(1.8rem,2.6vw,2.5rem);line-height:1.06;letter-spacing:-.02em;margin:14px 0 0}
+.cap-run h2 span{font-style:italic;color:var(--ink-2)}
+.cap-run>p{margin:12px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.58}
+.rc-frame{position:relative;display:block;flex:none;margin-top:20px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid rgba(139,226,52,.38);
+  background:radial-gradient(60% 60% at 50% 45%,rgba(139,226,52,.09),transparent 70%),#06080a;
+  box-shadow:0 0 0 4px rgba(139,226,52,.05),0 24px 60px rgba(0,0,0,.55),0 0 46px rgba(139,226,52,.1);transition:transform .25s,box-shadow .25s,border-color .25s}
+.rc-frame:hover,.rc-frame:focus-visible{transform:translateY(-3px);border-color:var(--green);box-shadow:0 0 0 4px rgba(139,226,52,.12),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(139,226,52,.2)}
+.rc-frame iframe{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none;background:transparent}
+.rc-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(5,6,7,.7));pointer-events:none}
+.rc-badge{position:absolute;left:12px;bottom:20px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(5,6,7,.78);border:1px solid var(--line-3);font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.rc-badge i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue);animation:rcb 1.6s ease-in-out infinite}
+@keyframes rcb{50%{opacity:.3}}
+.rc-go{position:absolute;right:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 17px;border-radius:999px;background:var(--green);color:#0A1203;font-size:13.5px;font-weight:600;box-shadow:0 6px 24px rgba(139,226,52,.3);transition:background-color .2s}
+.rc-go svg{width:13px;height:13px}.rc-frame:hover .rc-go{background:var(--green-2)}
+.rc-cmd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:16px}
+.rc-cmd code{font:500 12.5px var(--mono);color:var(--ink);padding:7px 11px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);white-space:nowrap}
+.rc-cmd code b{color:var(--green);font-weight:600;margin-right:4px}
+.rc-cmd span{font-size:12px;color:var(--ink-3)}
+.cap-run .note{margin:10px 0 0;font-size:12px;color:var(--ink-3)}
+.hero3.nogl .rc-frame iframe,.hero3.nogl .play-note{display:none}
 .pad{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px}
 .pad .grp{display:inline-flex;align-items:center;gap:6px}
 .pad small{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:2px}
@@ -198,7 +245,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:900px){
   .cap-l{left:20px;right:20px;width:auto;top:auto;bottom:58px;margin-top:0;padding:16px;border-radius:14px;background:rgba(5,6,7,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .cap-l h2{font-size:1.6rem}.cap-l p{font-size:14px}.cap-b .cap-body .note{display:none}.hstats li+li,.legend3+.hstats{display:none}.hstats{margin-top:12px}
-  .cap-play .note,.cap-play .finish{display:none}
+  .cap-run{left:20px;right:20px;width:auto;top:auto;bottom:58px;display:block;padding:14px 16px;border-radius:14px;background:rgba(5,6,7,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .cap-run h2{font-size:1.35rem;margin-top:8px}.cap-run>p,.cap-run .note,.rc-cmd{display:none}
+  .rc-frame{aspect-ratio:auto;margin-top:12px;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}.rc-frame:hover{transform:none;box-shadow:none}
+  .rc-frame iframe,.rc-frame::after,.rc-badge{display:none}
+  .rc-go{position:static;height:36px}
+  .ptag,.ptag.L{width:auto;max-width:28vw}.ptag>span{display:none}.ptag b{height:20px;gap:5px;font-size:10px;letter-spacing:.06em}.ptag kbd{width:16px;height:16px;font-size:9.5px}
+  .ptag.on b::after{display:none}
+  .play-note{display:none}
   .rail{display:none}.co{width:170px}.co span{display:none}
   .player{left:20px;right:20px;bottom:10px;gap:10px}.player .tm{min-width:0;font-size:10px}
 }
@@ -727,17 +781,20 @@ section.s.tight{padding-top:56px}
       </ul>
       <p class="note">In progress: the kernels are being nanolized now. The code in the layers is illustrative.</p></div>
     </div>
-    <div class="cap cap-l cap-play" data-a="0.885" data-b="9">
-      <div class="eyebrow">Play</div>
-      <h2>Close it. <span>Play.</span></h2>
-      <p>Small enough to change while you play. Any game the agent rebuilds runs on the same handheld: change the game, then look through it.</p>
-      <div class="pad">
-        <span class="grp"><button data-btn="left" aria-label="Previous game">◀</button><button data-btn="right" aria-label="Next game">▶</button><small>game</small></span>
-        <span class="grp"><button data-btn="A" class="a">A</button><small>rules</small></span>
-        <span class="grp"><button data-btn="B" class="b">B</button><small>pixels off</small></span>
-      </div>
-      <div class="finish"><small>finish</small><button data-f="graphite" class="on" style="--c:#15181D" aria-label="Graphite"></button><button data-f="porcelain" style="--c:#D9DCE1" aria-label="Porcelain"></button><button data-f="violet" style="--c:#2c2449" aria-label="Violet"></button></div>
-      <p class="note">BEACON runs on this page’s kernel. The other games, and every “pixels” picture, are placeholders until the demos are in.</p>
+    <!-- play: the handheld on the left, each control named by a line; on the right, the way into the run page -->
+    <div class="tags" id="tags" aria-label="The handheld's controls"></div>
+    <p class="play-note" id="play-note">BEACON runs on this page’s kernel. The other games, and every “pixels” picture, are placeholders until the demos are in.</p>
+    <div class="cap cap-run" data-a="0.885" data-b="9">
+      <div class="eyebrow"><span class="name">nanogame</span> · the run page</div>
+      <h2>Watch the agent <span>build it.</span></h2>
+      <p>Start nanogame and this page opens by itself. The handheld opens, and inside, the game’s code is the parts: files written, checked and made lighter while you watch.</p>
+      <a class="rc-frame" id="rc-frame" href="run/" target="_blank" rel="noopener" aria-label="Open the run page: a replay">
+        <iframe id="run-frame" title="A replay of the run page" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="rc-badge"><i></i>Replay</span>
+        <span class="rc-go">Open the run page <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      </a>
+      <div class="rc-cmd"><code><b>$</b> nanogame-run --agent claude design.md</code><span>the live page opens at 127.0.0.1</span></div>
+      <p class="note">The replay is a scripted dry run in the run page’s own format, not a real run.</p>
     </div>
 
     <nav class="rail" id="rail" aria-label="Story"></nav>
@@ -3716,15 +3773,16 @@ section.s.tight{padding-top:56px}
 
     const device = new T.Group(); scene.add(device);
     const L = {};   // layers, and named points for the callouts
-    const buttons = [];
+    const buttons = [], occluders = [];   // what a click can press, and what stands in front of the card
+    let shellF = null, cartBody = null;
 
     /* ---------- front shell ---------- */
     {
       const g = new T.Group(); L.front = g; device.add(g);
-      g.add(new T.Mesh(slab((s, b) => chamf(s, 0, 0, DW - 2 * b, DH - 2 * b, inset(CH, b)), DEPTH, 0.012, [(p) => chamf(p, 0, SY, LW + 0.012, LH + 0.012, [0.02, 0.06, 0.02, 0.06])]), M.shell));
+      g.add(shellF = new T.Mesh(slab((s, b) => chamf(s, 0, 0, DW - 2 * b, DH - 2 * b, inset(CH, b)), DEPTH, 0.012, [(p) => chamf(p, 0, SY, LW + 0.012, LH + 0.012, [0.02, 0.06, 0.02, 0.06])]), M.shell));
       // the glass over the screen and the wordmark
       const bez = new T.Mesh(slab((s, b) => chamf(s, 0, 0.335, 0.92 - 2 * b, 0.94 - 2 * b, inset([0.035, 0.12, 0.035, 0.12], b)), 0.006, 0.002, [(p) => chamf(p, 0, SY, LW + 0.004, LH + 0.004, [0.018, 0.058, 0.018, 0.058])]), M.glass);
-      bez.position.z = DEPTH - 0.002; g.add(bez);
+      bez.position.z = DEPTH - 0.002; g.add(bez); occluders.push(shellF, bez);
       const fr = new T.Mesh(ringGeo(0, SY, LW + 0.026, LH + 0.026, [0.026, 0.07, 0.026, 0.07], 0.005), M.frame); fr.position.z = DEPTH + 0.0045; g.add(fr);
       // the seam of light all round, between the two shells
       const seamS = chamf(new T.Shape(), 0, 0, DW + 0.008, DH + 0.008, inset(CH, -0.004)); seamS.holes.push(chamf(new T.Path(), 0, 0, DW - 0.03, DH - 0.03, inset(CH, 0.015)));
@@ -3814,7 +3872,7 @@ section.s.tight{padding-top:56px}
       const lp = new T.Mesh(new T.PlaneGeometry(0.66, 0.825), new T.MeshStandardMaterial({ map: lab.t, transparent: true, roughness: 0.5 })); lp.rotation.y = Math.PI; lp.position.set(0, -0.12, -DEPTH - 0.0009); g.add(lp);
       const strip = new T.Mesh(new T.PlaneGeometry(0.006, 0.5), M.seam); strip.rotation.y = Math.PI; strip.position.set(0.41, 0.35, -DEPTH - 0.001); g.add(strip);
       const c = new T.Group(); g.add(c); L.cart = c;
-      const body = new T.Mesh(slab((s, b) => chamf(s, 0, 0, 0.62 - 2 * b, 0.5 - 2 * b, inset([0.02, 0.06, 0.02, 0.06], b)), 0.05, 0.006), new T.MeshPhysicalMaterial({ color: 0x0E1116, roughness: 0.25, metalness: 0.3, clearcoat: 1 })); body.position.z = -0.025; c.add(body);
+      const body = new T.Mesh(slab((s, b) => chamf(s, 0, 0, 0.62 - 2 * b, 0.5 - 2 * b, inset([0.02, 0.06, 0.02, 0.06], b)), 0.05, 0.006), new T.MeshPhysicalMaterial({ color: 0x0E1116, roughness: 0.25, metalness: 0.3, clearcoat: 1 })); body.position.z = -0.025; body.userData = { btn: 'cart' }; c.add(body); cartBody = body;
       const cl = new T.Mesh(new T.PlaneGeometry(0.56, 0.175), new T.MeshBasicMaterial({ map: cart.t, toneMapped: false })); cl.position.set(0, 0.155, 0.0255); c.add(cl);
       const cb = cl.clone(); cb.rotation.y = Math.PI; cb.position.z = -0.0255; c.add(cb);
       c.position.set(0, DH / 2 - 0.25 + 0.14, -0.034);
@@ -4038,7 +4096,8 @@ section.s.tight{padding-top:56px}
     function pick(clientX, clientY) {
       if (!device.visible || S.reveal < 1) return null;
       const r = canvas.getBoundingClientRect(); nd.set((clientX - r.left) / r.width * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
-      ray.setFromCamera(nd, camera); const hit = ray.intersectObjects(buttons, false)[0]; if (!hit) return null;
+      ray.setFromCamera(nd, camera); const hit = ray.intersectObjects(buttons.concat(occluders, [cartBody]), false)[0];   // the card: only the part out of the shell
+      if (!hit || !hit.object.userData.btn) return null;
       const loc = hit.object.worldToLocal(hit.point.clone()); let name = hit.object.userData.btn;
       if (name === 'dpad') name = Math.abs(loc.x) > Math.abs(loc.y) ? (loc.x > 0 ? 'right' : 'left') : (loc.y > 0 ? 'up' : 'down');
       return name;
@@ -4091,7 +4150,7 @@ section.s.tight{padding-top:56px}
       canvases: { lcd, kernel: kcan, wb: wcan },
       setFinish(name) { if (!FINISH[name]) return; finish = name; const f = FINISH[name]; M.shell.color.setHex(f.body); M.shell.envMapIntensity = f.env; M.well.color.setHex(f.well); M.pad.color.setHex(f.pad); print(); },
       press(btn) { S.press[btn === 'left' || btn === 'right' || btn === 'up' || btn === 'down' ? 'dpad' : btn] = S.t + 0.14; },
-      dims: { DH, PH, PW, SLOT, DW, DEPTH }, work: W,
+      dims: { DH, PH, PW, SLOT, DW, DEPTH, LW, LH, SY }, work: W,
     };
   };
 })();
@@ -4234,7 +4293,8 @@ section.s.tight{padding-top:56px}
      F2 0.612  no renderer: one call to diffusion
      F3 0.690  the rules, nanolized; data flows rules → renderer → screen
      G  0.800  it closes and turns back
-     H  0.880  play: arrows change the game (the data card swaps), A shows the rules, B the whitebox */
+     H  0.880  play: the handheld on the left, every control named by a line like a product sheet (the game card or
+               the arrows swap the game, A shows the rules, B the whitebox); on the right, the way into the run page */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
@@ -4323,6 +4383,59 @@ section.s.tight{padding-top:56px}
       c.ln = document.createElementNS(NS, 'path'); c.ln.setAttribute('class', 'ld ' + c.c); svg.appendChild(c.ln);
       c.dot = document.createElementNS(NS, 'circle'); c.dot.setAttribute('r', 3); c.dot.setAttribute('class', 'ldd ' + c.c); svg.appendChild(c.dot);
     });
+    /* ---------------- play: each control named by a line, like a product sheet; a click on a name works it ---------------- */
+    const D = dev.dims, tagBox = $('#tags'), playNote = $('#play-note');
+    const swatches = '<span class="finish">' + [['graphite', '#15181D'], ['porcelain', '#D9DCE1'], ['violet', '#2c2449']].map(([f, c], i) => '<button type="button" data-f="' + f + '"' + (i ? '' : ' class="on"') + ' style="--c:' + c + '" aria-label="' + f[0].toUpperCase() + f.slice(1) + ' finish"></button>').join('') + '</span>';
+    const TAGS = [   // where each name points, in its layer's own frame (the front shell's face is at z = DEPTH)
+      { id: 'cart', side: 'L', at: ['cart', -0.2, 0.19, 0.03], btn: 'cart', h: 'Game card', d: '' },
+      { id: 'screen', side: 'L', at: ['front', -D.LW / 2 + 0.03, D.SY + 0.14, D.DEPTH + 0.008], h: 'Screen', d: 'the kernel plays it, diffusion paints it' },
+      { id: 'pad', side: 'L', at: ['front', -0.406, -0.37, D.DEPTH + 0.01], h: 'Pad', d: '<button type="button" data-btn="left" aria-label="Previous game">◀</button><button type="button" data-btn="right" aria-label="Next game">▶</button> another game' },
+      { id: 'select', side: 'L', at: ['front', -0.14, -0.6, D.DEPTH + 0.01], h: 'Select', d: 'the finish ' + swatches },
+      { id: 'A', side: 'R', at: ['front', 0.384, -0.31, D.DEPTH + 0.02], btn: 'A', h: '<kbd class="a">A</kbd>Rules', d: 'the state the rules keep' },
+      { id: 'B', side: 'R', at: ['front', 0.224, -0.42, D.DEPTH + 0.02], btn: 'B', h: '<kbd class="b">B</kbd>Pixels off', d: 'the whitebox under the paint' },
+      { id: 'start', side: 'R', at: ['front', 0.14, -0.6, D.DEPTH + 0.01], btn: 'start', h: 'Start', d: 'pause the game' },
+    ];
+    let hotId = null;
+    const hot = id => { if (id === hotId) return; hotId = id; for (const g of TAGS) { const h = g.id === id; g.el.classList.toggle('hot', h); g.ln.classList.toggle('hot', h); g.dot.classList.toggle('hot', h); } };
+    TAGS.forEach(g => {
+      g.el = document.createElement(g.btn ? 'button' : 'div'); g.el.className = 'ptag ' + g.side; g.el.dataset.id = g.id;
+      if (g.btn) { g.el.type = 'button'; g.el.dataset.btn = g.btn; }
+      g.el.innerHTML = '<b>' + g.h + '</b><span>' + g.d + '</span>'; tagBox.appendChild(g.el);
+      g.ln = document.createElementNS(NS, 'path'); g.ln.setAttribute('class', 'pln'); svg.appendChild(g.ln);
+      g.dot = document.createElementNS(NS, 'circle'); g.dot.setAttribute('r', 3.2); g.dot.setAttribute('class', 'pld'); svg.appendChild(g.dot);
+      g.el.addEventListener('pointerenter', () => hot(g.id)); g.el.addEventListener('pointerleave', () => hot(null));
+    });
+    function layoutTags(o) {   // each side's names in a column beside the device, kept apart, each joined to its control by a bent line
+      const show = o > 0.001;
+      for (const el of [tagBox, playNote]) { el.style.opacity = o; el.style.visibility = show ? 'visible' : 'hidden'; }
+      tagBox.classList.toggle('live', o > 0.5);   // only the names take clicks: the device under them stays live
+      if (!show) { for (const g of TAGS) { g.ln.style.opacity = 0; g.dot.style.opacity = 0; } return; }
+      const fl = dev.project('front', -D.DW / 2, 0, D.DEPTH), fr = dev.project('front', D.DW / 2, 0, D.DEPTH);
+      const gap = R.wide ? 44 : 14, top = R.wide ? 92 : 70, bot = R.wide ? R.H - 70 : R.play[3];
+      for (const side of ['L', 'R']) {
+        const grp = TAGS.filter(g => g.side === side);
+        for (const g of grp) { g.a = dev.project(g.at[0], g.at[1], g.at[2], g.at[3]); g.hh = g.el.offsetHeight; g.w = g.el.offsetWidth; }
+        grp.sort((m, n) => m.a.y - n.a.y);
+        grp.forEach((g, i) => { g.y = Math.max(top, g.a.y - 12); if (i) g.y = Math.max(g.y, grp[i - 1].y + grp[i - 1].hh + 12); });
+        for (let i = grp.length - 1; i >= 0; i--) { const lim = i === grp.length - 1 ? bot - grp[i].hh : grp[i + 1].y - grp[i].hh - 12; if (grp[i].y > lim) grp[i].y = lim; }
+        const edge = side === 'L' ? Math.min(fl.x, fr.x) - gap : Math.max(fl.x, fr.x) + gap, dir = side === 'L' ? -1 : 1;
+        for (const g of grp) {
+          g.el.style.transform = 'translate(' + (side === 'L' ? edge - g.w : edge).toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)';
+          const ty = g.y + (R.wide ? 12 : 10), kx = g.a.x + dir * Math.max(0, Math.min(Math.abs(ty - g.a.y), Math.abs(edge - g.a.x) - 20));
+          g.ln.setAttribute('d', 'M' + g.a.x.toFixed(1) + ' ' + g.a.y.toFixed(1) + 'L' + kx.toFixed(1) + ' ' + ty.toFixed(1) + 'L' + (edge - dir * 7).toFixed(1) + ' ' + ty.toFixed(1));
+          g.dot.setAttribute('cx', g.a.x.toFixed(1)); g.dot.setAttribute('cy', g.a.y.toFixed(1)); g.ln.style.opacity = o; g.dot.style.opacity = o;
+        }
+      }
+    }
+    // the run page, replayed in a frame on the right: loaded when play is on screen, let go a while after it leaves
+    const RUN = document.documentElement.dataset.story === 'scan' ? '../run/' : 'run/', runFrame = $('#run-frame');
+    $('#rc-frame').href = RUN;
+    let frameOn = false, frameOff = 0;
+    function runFrameTick(want) {
+      if (want) { frameOff = 0; if (!frameOn) { frameOn = true; runFrame.src = RUN + '?embed=1&speed=3'; } }
+      else if (frameOn) { const n = performance.now(); if (!frameOff) frameOff = n; else if (n - frameOff > 6000) { frameOn = false; runFrame.src = 'about:blank'; } }
+    }
+
     /* ---------------- the clock: the story plays by itself, like a video ----------------
        KEYS maps seconds to the story's mark P. About 34 s in all (the user wants 30-40 s): the headline is a short
        opening (~2.5 s), each later caption holds about 3-4 s, the transform runs about 2.4 s, moves take under a second. Between keys P runs on a
@@ -4401,10 +4514,14 @@ section.s.tight{padding-top:56px}
     let P = PofT(T), vis = true, last = performance.now(), lastP = P, finish = 'graphite';
     const PLAY = 0.88, inPlay = () => P > PLAY && vis;
     const setFinish = f => { finish = f; dev.setFinish(f); sec.querySelectorAll('.finish button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); };
-    const paintControls = () => sec.querySelectorAll('.pad [data-btn]').forEach(b => b.classList.toggle('on', (b.dataset.btn === 'A' && look === 'rules') || (b.dataset.btn === 'B' && look === 'whitebox')));
+    const paintControls = () => {
+      for (const g of TAGS) g.el.classList.toggle('on', (g.id === 'A' && look === 'rules') || (g.id === 'B' && look === 'whitebox') || (g.id === 'start' && paused));
+      const cardTxt = 'Now <em>' + games[(swap && swap.next != null) ? swap.next : gi].name + '</em> · click the card to swap it';
+      if (TAGS[0].txt !== cardTxt) { TAGS[0].txt = cardTxt; TAGS[0].el.lastChild.innerHTML = cardTxt; }
+    };
     const act = btn => {
       dev.press(btn); Sound.click();
-      if (btn === 'left') change(-1); else if (btn === 'right') change(1);
+      if (btn === 'left') change(-1); else if (btn === 'right' || btn === 'cart') change(1);
       else if (btn === 'A') look = look === 'rules' ? 'pixels' : 'rules';
       else if (btn === 'B') look = look === 'whitebox' ? 'pixels' : 'whitebox';
       else if (btn === 'start') paused = !paused;
@@ -4413,14 +4530,20 @@ section.s.tight{padding-top:56px}
     };
     cv.addEventListener('pointerdown', e => { const b = dev.pick(e.clientX, e.clientY); if (b) { act(b); e.preventDefault(); } });
     let hoverT = 0;
-    cv.addEventListener('pointermove', e => { const now = performance.now(); if (now - hoverT < 60) return; hoverT = now; cv.style.cursor = dev.pick(e.clientX, e.clientY) ? 'pointer' : ''; });
+    cv.addEventListener('pointermove', e => {
+      const now = performance.now(); if (now - hoverT < 60) return; hoverT = now;
+      const b = dev.pick(e.clientX, e.clientY); cv.style.cursor = b ? 'pointer' : '';
+      if (inPlay()) hot(b ? ({ left: 'pad', right: 'pad', up: 'pad', down: 'pad' }[b] || b) : null);   // the control under the pointer lights its name
+    });
+    cv.addEventListener('pointerleave', () => hot(null));
     addEventListener('keydown', e => {
       if (!inPlay() || (e.target.closest && e.target.closest('input,textarea'))) return;
       const k = { ArrowLeft: 'left', ArrowRight: 'right', KeyZ: 'A', KeyA: 'A', KeyX: 'B', KeyB: 'B', Enter: 'start' }[e.code];
       if (k) { act(k); e.preventDefault(); }
     });
     sec.querySelectorAll('.finish button').forEach(b => b.addEventListener('click', () => setFinish(b.dataset.f)));
-    sec.querySelectorAll('.pad [data-btn]').forEach(b => b.addEventListener('click', () => act(b.dataset.btn)));
+    tagBox.addEventListener('click', e => { const b = e.target.closest('[data-btn]'); if (b) act(b.dataset.btn); });
+    paintControls();
     const sndBtn = $('#snd');
     const paintSnd = () => { const w = Sound.waiting(); sndBtn.classList.toggle('on', Sound.on && !w); sndBtn.classList.toggle('wait', w); sndBtn.setAttribute('aria-pressed', Sound.on); sndBtn.title = w ? 'Click for sound' : Sound.on ? 'Sound on' : 'Sound off'; };
     if (sndBtn) { Sound.onchange = paintSnd; paintSnd(); sndBtn.addEventListener('click', () => Sound.press()); }
@@ -4460,11 +4583,15 @@ section.s.tight{padding-top:56px}
       if (wide) {
         const band = Math.min(...[...sec.querySelectorAll('.cap-b')].map(c => c.offsetTop));
         const coH = Math.max(56, ...CO.map(c => c.el.offsetHeight)), x1 = rl - 16;
-        const pl = sec.querySelector('.cap-play'), pR = pl.offsetLeft + pl.offsetWidth;
-        R = { intro: [W * 0.1, aB + 12, W * 0.9, H - 84], room: [W - x1, 76 + coH + 26, x1, band - 18], side: [W - x1, 76 + coH + 24, x1, band - 22], play: [pR + 40, 84, rl - 40, H - 40], coTop: 76 + coH };
+        // play: the names' columns either side of the device, and the run page's card on the right
+        const run = sec.querySelector('.cap-run'), lw = W >= 1360 ? 196 : 150, rw = W >= 1360 ? 172 : 136, m = Math.max(24, Math.min(72, (W - 1320) / 2 + 24));
+        tagBox.style.setProperty('--lw', lw + 'px'); tagBox.style.setProperty('--rw', rw + 'px');
+        R = { intro: [W * 0.1, aB + 12, W * 0.9, H - 84], room: [W - x1, 76 + coH + 26, x1, band - 18], side: [W - x1, 76 + coH + 24, x1, band - 22], play: [m + lw + 44, 104, run.offsetLeft - rw - 72, H - 84], coTop: 76 + coH };
       } else {
         const capTop = H - Math.max(...[...sec.querySelectorAll('.cap-l')].map(c => c.offsetHeight)) - 58;
-        R = { intro: [12, aB + 10, W - 12, H - 70], room: [12, 150, W - 12, capTop - 16], side: [12, 150, W - 12, capTop - 90], play: [16, 76, W - 16, capTop - 16] };
+        const runTop = H - sec.querySelector('.cap-run').offsetHeight - 58;
+        tagBox.style.removeProperty('--lw'); tagBox.style.removeProperty('--rw');
+        R = { intro: [12, aB + 10, W - 12, H - 70], room: [12, 150, W - 12, capTop - 16], side: [12, 150, W - 12, capTop - 90], play: [W * 0.25, 84, W * 0.75, runTop - 16] };
       }
       R.wide = wide; R.W = W; R.H = H;
       {   // the pulled-out code layer: as tall as fits between the callouts (phones: the nav) and the captions
@@ -4595,6 +4722,7 @@ section.s.tight{padding-top:56px}
       const ri = RAIL.reduce((k, r2, i) => p >= r2[1] - 1e-3 ? i : k, 0);
       rail.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === ri));
       sec.classList.toggle('playing', p > PLAY);
+      layoutTags(R ? ss(PLAY + 0.006, PLAY + 0.03, p) : 0);
       if (sndBtn) sndBtn.classList.toggle('far', p > 0.08);   // the hint shows before the callouts come; the ping stays
       const f = T / DUR; $('#hero-prog').style.transform = 'scaleX(' + f.toFixed(4) + ')'; knob.style.left = (f * 100) + '%';
       const ts = fmt(T) + ' / ' + fmt(DUR); if (tm.textContent !== ts) tm.textContent = ts;
@@ -4609,9 +4737,10 @@ section.s.tight{padding-top:56px}
         P = PofT(T);
         if (Math.abs(P - lastP) > 0.03) lastP = P;   // a jump (seek, skip): no sounds for the marks it passes over
         cross(lastP, P); lastP = P;
-        if (swap) { swap.t += dt * 1.6; if (swap.t >= .5 && swap.next != null) { gi = swap.next; swap.next = null; dev.setCart(games[gi], CART[gi % CART.length]); } if (swap.t >= 1) swap = null; }
+        if (swap) { swap.t += dt * 1.6; if (swap.t >= .5 && swap.next != null) { gi = swap.next; swap.next = null; dev.setCart(games[gi], CART[gi % CART.length]); } if (swap.t >= 1) swap = null; paintControls(); }
         S.t += dt; state(P, S.t); screens(P, dt); dev.render(); overlay(P);
       }
+      runFrameTick(vis && P > PLAY && R && R.wide);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
