@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>nanogame · run page</title>
-<meta name="description" content="A nanogame run as it happens: the game's code as parts inside the handheld, every file, every gate and check.">
+<meta name="description" content="A nanogame run as it happens: the game's five layers inside the handheld (cartridge, rules, kernel, screen, renderer), every file, every gate and check.">
 <meta name="theme-color" content="#050607">
 <style>
 /* The run page: the project page's family (the dark ground, the green, violet for what diffusion paints, Source
@@ -93,23 +93,24 @@ html.live .rbar,html.embed .rbar{display:none}
 
 /* ---------- files ---------- */
 .v-files{overflow:auto;padding:14px 28px 18px}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(222px,1fr));gap:12px;align-items:start}
 .fcol{border:1px solid var(--line);border-radius:12px;background:rgba(11,13,16,.72);overflow:hidden;transition:border-color .4s,box-shadow .4s}
 .fcol.hot{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 0 24px color-mix(in srgb,var(--c) 10%,transparent)}
 .fcol header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;padding:11px 13px 9px;border-bottom:1px solid var(--line-2);cursor:pointer}
 .fcol header i{width:9px;height:9px;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c)}
-.fcol header b{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.fcol header b{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}.fcol header b em{font-style:normal;font-weight:500;color:var(--ink-3);margin-right:2px}
 .fcol header small{display:block;font:400 11.5px var(--mono);color:var(--ink-3)}
 .fcol .n{grid-column:2/4;font:500 11.5px var(--mono);color:var(--ink-2)}
 .fcol .st{grid-row:1;grid-column:3;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:5px}
 .fcol .st.changed{color:#BFE6FF;border:1px solid rgba(92,200,255,.5)}
-.fcol .st.frozen{color:var(--ink);border:1px solid rgba(242,244,247,.45)}
+.fcol .st.frozen{color:var(--ink);border:1px solid rgba(242,244,247,.45)}.fcol .st.sealed{color:var(--green);border:1px solid rgba(139,226,52,.5)}
+.fcol .note{margin:0;padding:9px 13px 0;font-size:12.5px;line-height:1.45;color:#CFC3FF}
 .fcol .st:empty{display:none}
 .fcol.folded .rows,.fcol.folded .empty{display:none}
 .rows{display:flex;flex-direction:column;padding:6px 0 8px}
 .empty{margin:0;padding:10px 13px 14px;font-size:12.5px;color:var(--mute)}.empty:empty{display:none}
-.dir{padding:7px 13px 2px;font:500 11px var(--mono);color:var(--mute);letter-spacing:.02em}
-.frow{display:grid;grid-template-columns:minmax(0,1fr) 54px 46px 40px;align-items:center;gap:8px;padding:3px 13px;font:500 12.5px var(--mono);color:var(--ink-2);cursor:default;transition:background-color .6s,color .6s}
+.dir{padding:7px 13px 2px;font:500 11px var(--mono);color:var(--mute);letter-spacing:.02em}.dir.fold{cursor:pointer}.dir.fold:hover{color:var(--ink-2)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 28px 40px 34px;align-items:center;gap:6px;padding:3px 11px;font:500 12.5px var(--mono);color:var(--ink-2);cursor:default;transition:background-color .6s,color .6s}
 .frow:hover{background:rgba(255,255,255,.04);color:var(--ink)}
 html.live .frow{cursor:pointer}
 .frow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -152,7 +153,7 @@ html.live .frow{cursor:pointer}
 .legend{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;font:500 12px var(--mono);color:var(--ink-3)}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.legend b{color:var(--ink);font-weight:600}.legend b.k{color:var(--green)}.legend b.d{color:var(--violet)}.legend b.u{color:var(--amber)}.legend em{font-style:normal;color:var(--blue)}
 .legend i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
-.legend i.c-kernel{background:var(--green)}.legend i.c-rules{background:var(--amber)}.legend i.c-el{background:var(--violet)}.legend i.c-files{background:var(--ink-2)}.legend i.c-roles{background:var(--mute)}.legend i.c-roles.on{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.legend i.c-kernel{background:var(--green)}.legend i.c-rules{background:var(--green-2)}.legend i.c-el{background:var(--violet)}.legend i.c-files{background:var(--ink-2)}.legend i.c-roles{background:var(--mute)}.legend i.c-roles.on{background:var(--blue);box-shadow:0 0 8px var(--blue)}
 .pct{font:400 30px/1 var(--serif);min-width:64px;text-align:right}
 .bar{display:flex;gap:4px}
 .bar .seg{min-width:0}
@@ -214,7 +215,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
 
 <main class="stage" id="stage">
   <section class="v-visual" id="v-visual">
-    <canvas id="cv" aria-label="The handheld, opened: the run's code as parts"></canvas>
+    <canvas id="cv" aria-label="The handheld, opened: the game's layers, cartridge, rules, kernel, screen and renderer, made of the run's code"></canvas>
     <svg class="lead" id="lead" aria-hidden="true"><path d=""/><circle r="3.5" cx="0" cy="0"/></svg>
     <div class="co" id="co" aria-live="polite"></div>
   </section>
@@ -228,7 +229,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   <div class="bar" id="bar"></div>
 </footer>
 
-<script>window.NG_RECORD={"schema":1,"kind":"nanogame-run","illustrative":true,"live":false,"note":"A dry run: a scripted nanogame run in the reader's own format. No nanogame run produced it.","milestones":[{"id":"s01","name":"Stage 01","title":"Choose the game","weight":2},{"id":"r0","name":"R0","title":"Environment","weight":4},{"id":"r1","name":"R1","title":"Research","weight":12},{"id":"r2","name":"R2","title":"Reference kernel","weight":13},{"id":"r3","name":"R3","title":"Web white-box","weight":8},{"id":"r4","name":"R4","title":"Verify","weight":26},{"id":"r5","name":"R5","title":"Boundary","weight":30},{"id":"r6","name":"R6","title":"Deliver","weight":5}],"run":{"dir":"beacon","game":"BEACON v1, 3v3 against the computer","source":"doc","agent":"claude","model":"claude-fable-5-2","unattended":true,"phase":"done","lang":"en","freeze_globs":["src/kernel/**","data/**"],"game_html":1},"t0":1764838800,"now":104460,"events":[{"t":0,"type":"commit","sha":"52e6b43","subject":"nanogame: initialize run for BEACON v1, 3v3 against the computer (source=doc)","files":{"ENV.md":24,"spec/beacon-design.md":186,"harness/HARNESS.md":560,"harness/source-C.md":94,"harness/checklists/common.md":128,"harness/checklists/boundary.md":86,"docs/STATUS.md":1,"docs/DECISIONS.md":6,"docs/PROGRESS.md":6,"docs/SOURCES.md":6,"docs/VERIFY.md":6,"docs/HANDOFF.md":8},"add":1111,"del":0},{"t":30,"type":"status","word":"RUNNING","ms":"stage01","text":"Stage 01: reading the design document"},{"t":360,"type":"commit","sha":"b6a3a45","subject":"Stage 01: task card, clean-room rules; source C (design document), version v1, 3v3","files":{"DEV_SPEC.md":148,"docs/DECISIONS.md":20,"docs/STATUS.md":1},"add":163,"del":1},{"t":380,"type":"status","word":"RUNNING","ms":"r0","text":"R0: repository, tests and build"},{"t":720,"type":"commit","sha":"1c5c7fd","subject":"R0: skeleton, test runner, build","files":{"package.json":28,"test/run.js":64,"build.js":52,"src/kernel/index.js":14,"src/web/index.html":22,"README.md":18},"add":198,"del":0},{"t":1140,"type":"commit","sha":"5d9dc9f","subject":"R0: commands declared; headless run of an empty match","files":{"src/kernel/index.js":32,"test/kernel/smoke.test.js":26,"docs/PROGRESS.md":15},"add":53,"del":0},{"t":1260,"type":"gate","gate":"r0","ok":true,"fails":[],"nfails":0},{"t":1264,"type":"tag","name":"r0"},{"t":1320,"type":"status","word":"RUNNING","ms":"r1","text":"R1: rule cards from the design document"},{"t":1860,"type":"commit","sha":"f8e25d9","subject":"R1: rule cards for units, combat, movement","files":{"rules/units.md":84,"rules/combat.md":122,"rules/movement.md":72,"docs/SOURCES.md":24},"add":296,"del":0},{"t":2520,"type":"commit","sha":"91e74ef","subject":"R1: rule cards for beacons, vision, the win, the computer","files":{"rules/beacons.md":96,"rules/vision.md":64,"rules/win.md":34,"rules/ai.md":76,"rules/unknowns.md":22,"docs/OPEN_QUESTIONS.md":31},"add":323,"del":0},{"t":3300,"type":"commit","sha":"36f675c","subject":"R1: 11 elements and their level ladders","files":{"boundary/elements.md":146,"boundary/LEVELS.md":62},"add":208,"del":0},{"t":3780,"type":"commit","sha":"7b0d549","subject":"R1: version locked (v1 of the design document); open questions answered from the document","files":{"DEV_SPEC.md":154,"docs/OPEN_QUESTIONS.md":43,"docs/DECISIONS.md":29},"add":28,"del":1},{"t":3960,"type":"gate","gate":"r1","ok":true,"fails":[],"nfails":0},{"t":3964,"type":"tag","name":"r1"},{"t":4020,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the reference kernel, every rule at its reference level"},{"t":4680,"type":"commit","sha":"11e20b8","subject":"R2: state, seeded random, units","files":{"src/kernel/state.js":168,"src/kernel/rng.js":41,"src/kernel/units.js":212,"data/units.json":96},"add":517,"del":0},{"t":5400,"type":"commit","sha":"3d9c172","subject":"R2: movement and walls","files":{"src/kernel/move.js":286,"data/map.json":154,"test/kernel/move.test.js":88},"add":528,"del":0},{"t":6060,"type":"commit","sha":"1738f7d","subject":"R2: shots, hits, knockback","files":{"src/kernel/combat.js":344,"test/kernel/combat.test.js":112},"add":456,"del":0},{"t":6720,"type":"commit","sha":"9d116ec","subject":"R2: beacons and the capture timer","files":{"src/kernel/beacon.js":176,"test/kernel/beacon.test.js":74},"add":250,"del":0},{"t":7260,"type":"commit","sha":"7cad4a2","subject":"R2: line of sight and fog","files":{"src/kernel/sight.js":238,"test/kernel/sight.test.js":66},"add":304,"del":0},{"t":7740,"type":"commit","sha":"d3ac94a","subject":"R2: the computer player; step() ties it together","files":{"src/kernel/ai.js":302,"src/kernel/step.js":128,"src/kernel/index.js":58},"add":456,"del":0},{"t":8040,"type":"commit","sha":"f28c105","subject":"R2: a switch for every level of every element; usage counts","files":{"src/kernel/levels.js":154,"data/levels.json":118,"verify/API.md":92,"src/kernel/combat.js":366,"src/kernel/move.js":304},"add":425,"del":21},{"t":8280,"type":"gate","gate":"r2","ok":false,"fails":["- boundary/elements.md: E06 has no L0 -> add the coarsest level (none) to its ladder","- test failed: test/kernel/sight.test.js (2 of 9) -> fix the kernel or the test"],"nfails":2},{"t":8340,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the gate refused the tag (2 things missing); fixing them"},{"t":8760,"type":"commit","sha":"93bd04c","subject":"R2: E06 gets L0; sight on a wall corner fixed","files":{"boundary/elements.md":150,"src/kernel/sight.js":252,"test/kernel/sight.test.js":78},"add":51,"del":21},{"t":9000,"type":"gate","gate":"r2","ok":true,"fails":[],"nfails":0},{"t":9004,"type":"tag","name":"r2"},{"t":9060,"type":"status","word":"RUNNING","ms":"r3","text":"R3: the white-box web page"},{"t":9780,"type":"commit","sha":"95e60af","subject":"R3: canvas white-box, input","files":{"src/web/main.js":236,"src/web/draw.js":318,"src/web/input.js":118},"add":672,"del":0},{"t":10680,"type":"commit","sha":"758cda1","subject":"R3: HUD, level switcher, render contract","files":{"src/web/hud.js":164,"src/web/tiers.js":92,"src/web/contract.js":76},"add":332,"del":0},{"t":11340,"type":"commit","sha":"1cb1e29","subject":"R3: single-file build; play kit for the players","files":{"dist/game.html":3412,"dist/game.manifest.json":9,"verify/play-kit/README.md":44,"verify/play-kit/start.sh":12},"add":3477,"del":0},{"t":11580,"type":"gate","gate":"r3","ok":true,"fails":[],"nfails":0},{"t":11584,"type":"tag","name":"r3"},{"t":11640,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 1 of self-verification"},{"t":11760,"type":"role_start","id":"role-0001","role":"verifier"},{"t":14040,"type":"role_end","id":"role-0001","role":"verifier","exit":0,"cost":2.94},{"t":14160,"type":"commit","sha":"1becd7b","subject":"R4: expectations from the rule cards (verifier)","files":{"verify/expectations/combat.jsonl":212,"verify/expectations/beacons.jsonl":146,"verify/expectations/movement.jsonl":118,"verify/expectations/vision.jsonl":92,"verify/expectations/win.jsonl":38},"add":606,"del":0},{"t":14400,"type":"role_start","id":"role-0002","role":"player"},{"t":14520,"type":"role_start","id":"role-0003","role":"player"},{"t":14760,"type":"role_start","id":"role-0004","role":"auditor"},{"t":17400,"type":"role_end","id":"role-0004","role":"auditor","exit":0,"cost":1.49},{"t":17760,"type":"role_end","id":"role-0003","role":"player","exit":0,"cost":0.75},{"t":18480,"type":"role_end","id":"role-0002","role":"player","exit":0,"cost":1.85},{"t":18840,"type":"commit","sha":"9227665","subject":"R4 round 1: 4 new P0/P1 (shots through wall corners, capture while dead, ...)","files":{"verify/rounds/1.json":38,"docs/VERIFY.md":28},"add":60,"del":0},{"t":18840,"type":"round","n":1,"newP0P1":4,"issues":4,"roles":4},{"t":18960,"type":"status","word":"RUNNING","ms":"r4","text":"R4: fixing round 1's 4 issues"},{"t":20160,"type":"commit","sha":"d0eda82","subject":"R4: one wall test for shots and sight (was two)","files":{"src/kernel/sight.js":188,"src/kernel/combat.js":335,"src/kernel/geom.js":58,"test/regress/r1-walls.test.js":40},"add":124,"del":121},{"t":21360,"type":"commit","sha":"3e44158","subject":"R4: the dead cannot capture; timer resets on contest","files":{"src/kernel/beacon.js":188,"test/regress/r1-capture.test.js":34},"add":56,"del":10},{"t":22560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 2: 2 players, an auditor and an adversary are checking the game"},{"t":22560,"type":"role_start","id":"role-0005","role":"player"},{"t":22680,"type":"role_start","id":"role-0006","role":"player"},{"t":22800,"type":"role_start","id":"role-0007","role":"auditor"},{"t":22920,"type":"role_start","id":"role-0008","role":"adversary"},{"t":26040,"type":"role_end","id":"role-0007","role":"auditor","exit":0,"cost":0.89},{"t":26760,"type":"role_end","id":"role-0005","role":"player","exit":0,"cost":0.67},{"t":27360,"type":"role_end","id":"role-0008","role":"adversary","exit":0,"cost":0.65},{"t":31560,"type":"role_end","id":"role-0006","role":"player","exit":"timeout","cost":1.89},{"t":31800,"type":"commit","sha":"1012f03","subject":"R4 round 2: 2 new P1 (turn rate ignores slow, units stack on a beacon)","files":{"verify/rounds/2.json":31,"docs/VERIFY.md":40},"add":45,"del":2},{"t":31800,"type":"round","n":2,"newP0P1":2,"issues":2,"roles":4},{"t":33240,"type":"commit","sha":"9e7769b","subject":"R4: movement's two collision passes become one","files":{"src/kernel/move.js":252,"src/kernel/geom.js":77,"test/regress/r2-stack.test.js":28},"add":65,"del":70},{"t":33840,"type":"commit","sha":"be2eb15","subject":"R4: slow applies to turning","files":{"src/kernel/units.js":218,"src/kernel/move.js":261},"add":36,"del":21},{"t":35160,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 3"},{"t":35160,"type":"role_start","id":"role-0009","role":"player"},{"t":35340,"type":"role_start","id":"role-0010","role":"player"},{"t":35460,"type":"role_start","id":"role-0011","role":"auditor"},{"t":38100,"type":"role_end","id":"role-0011","role":"auditor","exit":0,"cost":1.61},{"t":38640,"type":"role_end","id":"role-0009","role":"player","exit":0,"cost":1.78},{"t":39000,"type":"role_end","id":"role-0010","role":"player","exit":0,"cost":2.42},{"t":39360,"type":"commit","sha":"fc66a78","subject":"R4 round 3: clean (no new P0/P1)","files":{"verify/rounds/3.json":22},"add":22,"del":0},{"t":39360,"type":"round","n":3,"newP0P1":0,"issues":0,"roles":3},{"t":40560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 4; one clean round so far"},{"t":40560,"type":"role_start","id":"role-0012","role":"player"},{"t":40680,"type":"role_start","id":"role-0013","role":"auditor"},{"t":40800,"type":"role_start","id":"role-0014","role":"verifier"},{"t":42960,"type":"role_end","id":"role-0014","role":"verifier","exit":0,"cost":2.47},{"t":43260,"type":"role_end","id":"role-0013","role":"auditor","exit":0,"cost":1.18},{"t":43680,"type":"role_end","id":"role-0012","role":"player","exit":0,"cost":1.58},{"t":44160,"type":"commit","sha":"b2f14c9","subject":"R4 round 4: clean","files":{"verify/rounds/4.json":24,"verify/expectations/ai.jsonl":44},"add":68,"del":0},{"t":44160,"type":"round","n":4,"newP0P1":0,"issues":0,"roles":3},{"t":45060,"type":"commit","sha":"d7a2ea2","subject":"R4: freeze the kernel and data","files":{"boundary/FREEZE.json":34},"add":34,"del":0},{"t":45060,"type":"freeze"},{"t":45540,"type":"gate","gate":"r4","ok":false,"fails":["- R-AI-4, R-WIN-3 are named by no expectation -> add one, or waive it in docs/VERIFY.md"],"nfails":1},{"t":45600,"type":"status","word":"RUNNING","ms":"r4","text":"R4: the gate refused the tag (2 rules uncovered); adding expectations"},{"t":46500,"type":"commit","sha":"930d6ea","subject":"R4: expectations for R-AI-4; R-WIN-3 waived (a draw cannot happen in v1)","files":{"verify/expectations/ai.jsonl":50,"docs/VERIFY.md":45},"add":12,"del":1},{"t":46740,"type":"gate","gate":"r4","ok":true,"fails":[],"nfails":0},{"t":46744,"type":"tag","name":"r4"},{"t":50760,"type":"status","word":"RUNNING","ms":"r5","text":"R5: registering the plan before any result"},{"t":51960,"type":"commit","sha":"5cdd205","subject":"R5: probe plan registered (11 elements, 4 policies, 2 looks)","files":{"boundary/PROBE_PLAN.md":118},"add":118,"del":0},{"t":53760,"type":"commit","sha":"9673472","subject":"R5: policies: baselines and exploits; pairing matrix","files":{"boundary/policies/baseline-easy.js":64,"boundary/policies/baseline-hard.js":112,"boundary/policies/exploit-corners.js":58,"boundary/policies/exploit-beacon-dance.js":71,"boundary/policies/MATRIX.md":40},"add":345,"del":0},{"t":56160,"type":"commit","sha":"7ebff20","subject":"R5: pilot (not counted)","files":{"boundary/results/pilot/summary.md":36,"boundary/results/RUNS.md":14},"add":50,"del":0},{"t":57960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: formal experiments, look 1 of 2"},{"t":65160,"type":"commit","sha":"babced2","subject":"R5: 2 elements decided (E06, E09)","files":{"boundary/results/cells.jsonl":96,"boundary/results/RUNS.md":20,"boundary/boundary.json":56},"add":159,"del":1},{"t":65161,"type":"boundary","elements":{"E01":{"boundary":"L2","class":""},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L2","class":""},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L1","class":""},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72360,"type":"commit","sha":"faecbd3","subject":"R5: 3 elements decided (E01, E08, E03)","files":{"boundary/results/cells.jsonl":206,"boundary/results/RUNS.md":26,"boundary/boundary.json":72},"add":144,"del":12},{"t":72361,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72480,"type":"status","word":"RUNNING","ms":"r5","text":"R5: 5 of 11 elements decided; look 2 of 2 running"},{"t":79560,"type":"commit","sha":"7b0a18e","subject":"R5: 3 elements decided (E02, E04, E10)","files":{"boundary/results/cells.jsonl":330,"boundary/results/RUNS.md":32,"boundary/boundary.json":88},"add":152,"del":6},{"t":79561,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":""}}},{"t":86760,"type":"commit","sha":"feeacbe","subject":"R5: 3 elements decided (E05, E07, E11)","files":{"boundary/results/cells.jsonl":468,"boundary/results/RUNS.md":38,"boundary/boundary.json":104},"add":168,"del":8},{"t":86761,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L1","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":87960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: combined check and the adversary's search"},{"t":88260,"type":"role_start","id":"role-0015","role":"adversary"},{"t":88440,"type":"role_start","id":"role-0016","role":"adversary"},{"t":92460,"type":"role_end","id":"role-0015","role":"adversary","exit":0,"cost":1.67},{"t":93960,"type":"role_end","id":"role-0016","role":"adversary","exit":0,"cost":0.5},{"t":94560,"type":"commit","sha":"92b1d3f","subject":"R5: the adversary finds a turning exploit at L1: E05 back to L2","files":{"boundary/results/cells.jsonl":510,"boundary/results/adversary.md":58,"boundary/boundary.json":108},"add":116,"del":12},{"t":94620,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":97560,"type":"commit","sha":"da02135","subject":"R5: combined check passes; visibility and appearance checks","files":{"boundary/results/combined.md":34,"boundary/results/visibility.md":28,"boundary/results/appearance.md":22},"add":84,"del":0},{"t":99960,"type":"commit","sha":"5712424","subject":"R5: BOUNDARY.md","files":{"boundary/BOUNDARY.md":164,"boundary/boundary.json":146},"add":207,"del":5},{"t":100320,"type":"gate","gate":"r5","ok":true,"fails":[],"nfails":0},{"t":100324,"type":"tag","name":"r5"},{"t":100560,"type":"status","word":"RUNNING","ms":"r6","text":"R6: the page runs at the boundary levels by default"},{"t":102060,"type":"commit","sha":"9474031","subject":"R6: white-box defaults to the boundary levels (reference one switch away)","files":{"src/web/tiers.js":110,"src/web/draw.js":292,"dist/game.html":3371},"add":296,"del":345},{"t":103860,"type":"commit","sha":"d70820f","subject":"R6: README, retro","files":{"README.md":96,"docs/RETRO.md":124,"docs/HANDOFF.md":38},"add":233,"del":1},{"t":104280,"type":"gate","gate":"r6","ok":true,"fails":[],"nfails":0},{"t":104284,"type":"tag","name":"r6"},{"t":104400,"type":"status","word":"DONE","ms":"r6","text":"Delivered: 7 elements stay in the kernel, 3 go to diffusion, 1 is uncovered"}],"elements":[{"id":"E01","name":"unit hit shape","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","circle","capsule"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E02","name":"wall shape","dimension":"scene and terrain","levels":["L0","L1","L2","L3"],"level_names":["none","grid cells","boxes","polygons"],"reference":"L3","boundary":"L2","class":"K"},{"id":"E03","name":"beacon zone","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","square","circle"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E04","name":"shot travel","dimension":"time","levels":["L0","L1","L2"],"level_names":["instant","fixed speed","speed and drop"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E05","name":"turn rate","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["instant","capped","accelerated"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E06","name":"knockback","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["none","fixed push","impulse"],"reference":"L2","boundary":"L0","class":"D"},{"id":"E07","name":"line of sight","dimension":"sight and information","levels":["L0","L1","L2"],"level_names":["none","grid","ray cast"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E08","name":"fog edge","dimension":"sight and information","levels":["L0","L1"],"level_names":["hard","soft"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E09","name":"muzzle flash","dimension":"sight and information","levels":["L0","L1"],"level_names":["none","flash"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E10","name":"capture timer","dimension":"rule state","levels":["L0","L1"],"level_names":["1 s steps","every tick"],"reference":"L1","boundary":"L1","class":"K"},{"id":"E11","name":"bodies block shots","dimension":"scene and terrain","levels":["L0","L1"],"level_names":["no","yes"],"reference":"L1","boundary":"L1","class":"U"}],"wip":{}};</script>
+<script>window.NG_RECORD={"schema":1,"kind":"nanogame-run","illustrative":true,"live":false,"note":"A dry run: a scripted nanogame run in the reader's own format. No nanogame run produced it.","milestones":[{"id":"s01","name":"Stage 01","title":"Choose the game","weight":2},{"id":"r0","name":"R0","title":"Environment","weight":4},{"id":"r1","name":"R1","title":"Research","weight":12},{"id":"r2","name":"R2","title":"Reference kernel","weight":13},{"id":"r3","name":"R3","title":"Web white-box","weight":8},{"id":"r4","name":"R4","title":"Verify","weight":26},{"id":"r5","name":"R5","title":"Boundary","weight":30},{"id":"r6","name":"R6","title":"Deliver","weight":5}],"run":{"dir":"beacon","game":"BEACON v1, 3v3 against the computer","source":"doc","agent":"claude","model":"claude-fable-5-2","unattended":true,"phase":"done","lang":"en","freeze_globs":["src/kernel/**","data/**"],"game_html":1},"t0":1764838800,"now":104460,"events":[{"t":0,"type":"commit","sha":"52e6b43","subject":"nanogame: initialize run for BEACON v1, 3v3 against the computer (source=doc)","files":{"ENV.md":24,"spec/beacon-design.md":186,"harness/HARNESS.md":560,"harness/source-C.md":94,"harness/checklists/common.md":128,"harness/checklists/boundary.md":86,"docs/STATUS.md":1,"docs/DECISIONS.md":6,"docs/PROGRESS.md":6,"docs/SOURCES.md":6,"docs/VERIFY.md":6,"docs/HANDOFF.md":8},"add":1111,"del":0},{"t":30,"type":"status","word":"RUNNING","ms":"stage01","text":"Stage 01: reading the design document"},{"t":360,"type":"commit","sha":"b6a3a45","subject":"Stage 01: task card, clean-room rules; source C (design document), version v1, 3v3","files":{"DEV_SPEC.md":148,"docs/DECISIONS.md":20,"docs/STATUS.md":1},"add":163,"del":1},{"t":380,"type":"status","word":"RUNNING","ms":"r0","text":"R0: repository, tests and build"},{"t":720,"type":"commit","sha":"1c5c7fd","subject":"R0: skeleton, test runner, build","files":{"package.json":28,"test/run.js":64,"build.js":52,"src/kernel/index.js":14,"src/web/index.html":22,"README.md":18},"add":198,"del":0},{"t":1140,"type":"commit","sha":"5d9dc9f","subject":"R0: commands declared; headless run of an empty match","files":{"src/kernel/index.js":32,"test/kernel/smoke.test.js":26,"docs/PROGRESS.md":15},"add":53,"del":0},{"t":1260,"type":"gate","gate":"r0","ok":true,"fails":[],"nfails":0},{"t":1264,"type":"tag","name":"r0"},{"t":1320,"type":"status","word":"RUNNING","ms":"r1","text":"R1: rule cards from the design document"},{"t":1860,"type":"commit","sha":"f8e25d9","subject":"R1: rule cards for units, combat, movement","files":{"rules/units.md":84,"rules/combat.md":122,"rules/movement.md":72,"docs/SOURCES.md":24},"add":296,"del":0},{"t":2520,"type":"commit","sha":"91e74ef","subject":"R1: rule cards for beacons, vision, the win, the computer","files":{"rules/beacons.md":96,"rules/vision.md":64,"rules/win.md":34,"rules/ai.md":76,"rules/unknowns.md":22,"docs/OPEN_QUESTIONS.md":31},"add":323,"del":0},{"t":3300,"type":"commit","sha":"36f675c","subject":"R1: 11 elements and their level ladders","files":{"boundary/elements.md":146,"boundary/LEVELS.md":62},"add":208,"del":0},{"t":3780,"type":"commit","sha":"7b0d549","subject":"R1: version locked (v1 of the design document); open questions answered from the document","files":{"DEV_SPEC.md":154,"docs/OPEN_QUESTIONS.md":43,"docs/DECISIONS.md":29},"add":28,"del":1},{"t":3960,"type":"gate","gate":"r1","ok":true,"fails":[],"nfails":0},{"t":3964,"type":"tag","name":"r1"},{"t":4020,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the reference kernel, every rule at its reference level"},{"t":4680,"type":"commit","sha":"11e20b8","subject":"R2: state, seeded random, units","files":{"src/kernel/state.js":168,"src/kernel/rng.js":41,"src/kernel/units.js":212,"data/units.json":96},"add":517,"del":0},{"t":5400,"type":"commit","sha":"3d9c172","subject":"R2: movement and walls","files":{"src/kernel/move.js":286,"data/map.json":154,"test/kernel/move.test.js":88},"add":528,"del":0},{"t":6060,"type":"commit","sha":"1738f7d","subject":"R2: shots, hits, knockback","files":{"src/kernel/combat.js":344,"test/kernel/combat.test.js":112},"add":456,"del":0},{"t":6720,"type":"commit","sha":"9d116ec","subject":"R2: beacons and the capture timer","files":{"src/kernel/beacon.js":176,"test/kernel/beacon.test.js":74},"add":250,"del":0},{"t":7260,"type":"commit","sha":"7cad4a2","subject":"R2: line of sight and fog","files":{"src/kernel/sight.js":238,"test/kernel/sight.test.js":66},"add":304,"del":0},{"t":7740,"type":"commit","sha":"d3ac94a","subject":"R2: the computer player; step() ties it together","files":{"src/kernel/ai.js":302,"src/kernel/step.js":128,"src/kernel/index.js":58},"add":456,"del":0},{"t":8040,"type":"commit","sha":"f28c105","subject":"R2: a switch for every level of every element; usage counts","files":{"src/kernel/levels.js":154,"data/levels.json":118,"verify/API.md":92,"src/kernel/combat.js":366,"src/kernel/move.js":304},"add":425,"del":21},{"t":8280,"type":"gate","gate":"r2","ok":false,"fails":["- boundary/elements.md: E06 has no L0 -> add the coarsest level (none) to its ladder","- test failed: test/kernel/sight.test.js (2 of 9) -> fix the kernel or the test"],"nfails":2},{"t":8340,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the gate refused the tag (2 things missing); fixing them"},{"t":8760,"type":"commit","sha":"93bd04c","subject":"R2: E06 gets L0; sight on a wall corner fixed","files":{"boundary/elements.md":150,"src/kernel/sight.js":252,"test/kernel/sight.test.js":78},"add":51,"del":21},{"t":9000,"type":"gate","gate":"r2","ok":true,"fails":[],"nfails":0},{"t":9004,"type":"tag","name":"r2"},{"t":9060,"type":"status","word":"RUNNING","ms":"r3","text":"R3: the white-box web page"},{"t":9780,"type":"commit","sha":"95e60af","subject":"R3: canvas white-box, input","files":{"src/web/main.js":236,"src/web/draw.js":318,"src/web/input.js":118},"add":672,"del":0},{"t":10680,"type":"commit","sha":"758cda1","subject":"R3: HUD, level switcher, render contract","files":{"src/web/hud.js":164,"src/web/tiers.js":92,"src/web/contract.js":76},"add":332,"del":0},{"t":11340,"type":"commit","sha":"1cb1e29","subject":"R3: single-file build; play kit for the players","files":{"dist/game.html":3412,"dist/game.manifest.json":9,"verify/play-kit/README.md":44,"verify/play-kit/start.sh":12},"add":3477,"del":0},{"t":11580,"type":"gate","gate":"r3","ok":true,"fails":[],"nfails":0},{"t":11584,"type":"tag","name":"r3"},{"t":11640,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 1 of self-verification"},{"t":11760,"type":"role_start","id":"role-0001","role":"verifier"},{"t":14040,"type":"role_end","id":"role-0001","role":"verifier","exit":0,"cost":2.94},{"t":14160,"type":"commit","sha":"1becd7b","subject":"R4: expectations from the rule cards (verifier)","files":{"verify/expectations/combat.jsonl":212,"verify/expectations/beacons.jsonl":146,"verify/expectations/movement.jsonl":118,"verify/expectations/vision.jsonl":92,"verify/expectations/win.jsonl":38},"add":606,"del":0},{"t":14400,"type":"role_start","id":"role-0002","role":"player"},{"t":14520,"type":"role_start","id":"role-0003","role":"player"},{"t":14760,"type":"role_start","id":"role-0004","role":"auditor"},{"t":17400,"type":"role_end","id":"role-0004","role":"auditor","exit":0,"cost":1.49},{"t":17760,"type":"role_end","id":"role-0003","role":"player","exit":0,"cost":0.75},{"t":18480,"type":"role_end","id":"role-0002","role":"player","exit":0,"cost":1.85},{"t":18840,"type":"commit","sha":"9227665","subject":"R4 round 1: 4 new P0/P1 (shots through wall corners, capture while dead, ...)","files":{"verify/rounds/1.json":38,"docs/VERIFY.md":28},"add":60,"del":0},{"t":18840,"type":"round","n":1,"newP0P1":4,"issues":4,"roles":4},{"t":18960,"type":"status","word":"RUNNING","ms":"r4","text":"R4: fixing round 1's 4 issues"},{"t":20160,"type":"commit","sha":"d0eda82","subject":"R4: one wall test for shots and sight (was two)","files":{"src/kernel/sight.js":188,"src/kernel/combat.js":335,"src/kernel/geom.js":58,"test/regress/r1-walls.test.js":40},"add":124,"del":121},{"t":21360,"type":"commit","sha":"3e44158","subject":"R4: the dead cannot capture; timer resets on contest","files":{"src/kernel/beacon.js":188,"test/regress/r1-capture.test.js":34},"add":56,"del":10},{"t":22560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 2: 2 players, an auditor and an adversary are checking the game"},{"t":22560,"type":"role_start","id":"role-0005","role":"player"},{"t":22680,"type":"role_start","id":"role-0006","role":"player"},{"t":22800,"type":"role_start","id":"role-0007","role":"auditor"},{"t":22920,"type":"role_start","id":"role-0008","role":"adversary"},{"t":26040,"type":"role_end","id":"role-0007","role":"auditor","exit":0,"cost":0.89},{"t":26760,"type":"role_end","id":"role-0005","role":"player","exit":0,"cost":0.67},{"t":27360,"type":"role_end","id":"role-0008","role":"adversary","exit":0,"cost":0.65},{"t":31560,"type":"role_end","id":"role-0006","role":"player","exit":"timeout","cost":1.89},{"t":31800,"type":"commit","sha":"1012f03","subject":"R4 round 2: 2 new P1 (turn rate ignores slow, units stack on a beacon)","files":{"verify/rounds/2.json":31,"docs/VERIFY.md":40},"add":45,"del":2},{"t":31800,"type":"round","n":2,"newP0P1":2,"issues":2,"roles":4},{"t":33240,"type":"commit","sha":"9e7769b","subject":"R4: movement's two collision passes become one","files":{"src/kernel/move.js":252,"src/kernel/geom.js":77,"test/regress/r2-stack.test.js":28},"add":65,"del":70},{"t":33840,"type":"commit","sha":"be2eb15","subject":"R4: slow applies to turning","files":{"src/kernel/units.js":218,"src/kernel/move.js":261},"add":36,"del":21},{"t":35160,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 3"},{"t":35160,"type":"role_start","id":"role-0009","role":"player"},{"t":35340,"type":"role_start","id":"role-0010","role":"player"},{"t":35460,"type":"role_start","id":"role-0011","role":"auditor"},{"t":38100,"type":"role_end","id":"role-0011","role":"auditor","exit":0,"cost":1.61},{"t":38640,"type":"role_end","id":"role-0009","role":"player","exit":0,"cost":1.78},{"t":39000,"type":"role_end","id":"role-0010","role":"player","exit":0,"cost":2.42},{"t":39360,"type":"commit","sha":"fc66a78","subject":"R4 round 3: clean (no new P0/P1)","files":{"verify/rounds/3.json":22},"add":22,"del":0},{"t":39360,"type":"round","n":3,"newP0P1":0,"issues":0,"roles":3},{"t":40560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 4; one clean round so far"},{"t":40560,"type":"role_start","id":"role-0012","role":"player"},{"t":40680,"type":"role_start","id":"role-0013","role":"auditor"},{"t":40800,"type":"role_start","id":"role-0014","role":"verifier"},{"t":42960,"type":"role_end","id":"role-0014","role":"verifier","exit":0,"cost":2.47},{"t":43260,"type":"role_end","id":"role-0013","role":"auditor","exit":0,"cost":1.18},{"t":43680,"type":"role_end","id":"role-0012","role":"player","exit":0,"cost":1.58},{"t":44160,"type":"commit","sha":"b2f14c9","subject":"R4 round 4: clean","files":{"verify/rounds/4.json":24,"verify/expectations/ai.jsonl":44},"add":68,"del":0},{"t":44160,"type":"round","n":4,"newP0P1":0,"issues":0,"roles":3},{"t":45060,"type":"commit","sha":"d7a2ea2","subject":"R4: freeze the kernel and data","files":{"boundary/FREEZE.json":34},"add":34,"del":0},{"t":45060,"type":"freeze"},{"t":45540,"type":"gate","gate":"r4","ok":false,"fails":["- R-AI-4, R-WIN-3 are named by no expectation -> add one, or waive it in docs/VERIFY.md"],"nfails":1},{"t":45600,"type":"status","word":"RUNNING","ms":"r4","text":"R4: the gate refused the tag (2 rules uncovered); adding expectations"},{"t":46500,"type":"commit","sha":"930d6ea","subject":"R4: expectations for R-AI-4; R-WIN-3 waived (a draw cannot happen in v1)","files":{"verify/expectations/ai.jsonl":50,"docs/VERIFY.md":45},"add":12,"del":1},{"t":46740,"type":"gate","gate":"r4","ok":true,"fails":[],"nfails":0},{"t":46744,"type":"tag","name":"r4"},{"t":50760,"type":"status","word":"RUNNING","ms":"r5","text":"R5: registering the plan before any result"},{"t":51960,"type":"commit","sha":"5cdd205","subject":"R5: probe plan registered (11 elements, 4 policies, 2 looks)","files":{"boundary/PROBE_PLAN.md":118},"add":118,"del":0},{"t":53760,"type":"commit","sha":"9673472","subject":"R5: policies: baselines and exploits; pairing matrix","files":{"boundary/policies/baseline-easy.js":64,"boundary/policies/baseline-hard.js":112,"boundary/policies/exploit-corners.js":58,"boundary/policies/exploit-beacon-dance.js":71,"boundary/policies/MATRIX.md":40},"add":345,"del":0},{"t":56160,"type":"commit","sha":"7ebff20","subject":"R5: pilot (not counted)","files":{"boundary/results/pilot/summary.md":36,"boundary/results/RUNS.md":14},"add":50,"del":0},{"t":57960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: formal experiments, look 1 of 2"},{"t":65160,"type":"commit","sha":"babced2","subject":"R5: 2 elements decided (E06, E09)","files":{"boundary/results/cells.jsonl":96,"boundary/results/RUNS.md":20,"boundary/boundary.json":56},"add":159,"del":1},{"t":65161,"type":"boundary","elements":{"E01":{"boundary":"L2","class":""},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L2","class":""},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L1","class":""},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72360,"type":"commit","sha":"faecbd3","subject":"R5: 3 elements decided (E01, E08, E03)","files":{"boundary/results/cells.jsonl":206,"boundary/results/RUNS.md":26,"boundary/boundary.json":72},"add":144,"del":12},{"t":72361,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72480,"type":"status","word":"RUNNING","ms":"r5","text":"R5: 5 of 11 elements decided; look 2 of 2 running"},{"t":79560,"type":"commit","sha":"7b0a18e","subject":"R5: 3 elements decided (E02, E04, E10)","files":{"boundary/results/cells.jsonl":330,"boundary/results/RUNS.md":32,"boundary/boundary.json":88},"add":152,"del":6},{"t":79561,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":""}}},{"t":86760,"type":"commit","sha":"feeacbe","subject":"R5: 3 elements decided (E05, E07, E11)","files":{"boundary/results/cells.jsonl":468,"boundary/results/RUNS.md":38,"boundary/boundary.json":104},"add":168,"del":8},{"t":86761,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L1","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":87960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: combined check and the adversary's search"},{"t":88260,"type":"role_start","id":"role-0015","role":"adversary"},{"t":88440,"type":"role_start","id":"role-0016","role":"adversary"},{"t":92460,"type":"role_end","id":"role-0015","role":"adversary","exit":0,"cost":1.67},{"t":93960,"type":"role_end","id":"role-0016","role":"adversary","exit":0,"cost":0.5},{"t":94560,"type":"commit","sha":"92b1d3f","subject":"R5: the adversary finds a turning exploit at L1: E05 back to L2","files":{"boundary/results/cells.jsonl":510,"boundary/results/adversary.md":58,"boundary/boundary.json":108},"add":116,"del":12},{"t":94620,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":97560,"type":"commit","sha":"da02135","subject":"R5: combined check passes; visibility and appearance checks","files":{"boundary/results/combined.md":34,"boundary/results/visibility.md":28,"boundary/results/appearance.md":22},"add":84,"del":0},{"t":99960,"type":"commit","sha":"5712424","subject":"R5: BOUNDARY.md","files":{"boundary/BOUNDARY.md":164,"boundary/boundary.json":146},"add":207,"del":5},{"t":100320,"type":"gate","gate":"r5","ok":true,"fails":[],"nfails":0},{"t":100324,"type":"tag","name":"r5"},{"t":100560,"type":"status","word":"RUNNING","ms":"r6","text":"R6: the page runs at the boundary levels by default"},{"t":102060,"type":"commit","sha":"9474031","subject":"R6: white-box defaults to the boundary levels (reference one switch away)","files":{"src/web/tiers.js":110,"src/web/draw.js":292,"dist/game.html":3371},"add":296,"del":345},{"t":103860,"type":"commit","sha":"d70820f","subject":"R6: README, retro","files":{"README.md":96,"docs/RETRO.md":124,"docs/HANDOFF.md":38},"add":233,"del":1},{"t":104280,"type":"gate","gate":"r6","ok":true,"fails":[],"nfails":0},{"t":104284,"type":"tag","name":"r6"},{"t":104400,"type":"status","word":"DONE","ms":"r6","text":"Delivered: of 11 parts, 8 stay in the kernel (4 run simpler, 1 kept to be safe) and 3 are left to the renderer"}],"elements":[{"id":"E01","name":"unit hit shape","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","circle","capsule"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E02","name":"wall shape","dimension":"scene and terrain","levels":["L0","L1","L2","L3"],"level_names":["none","grid cells","boxes","polygons"],"reference":"L3","boundary":"L2","class":"K"},{"id":"E03","name":"beacon zone","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","square","circle"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E04","name":"shot travel","dimension":"time","levels":["L0","L1","L2"],"level_names":["instant","fixed speed","speed and drop"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E05","name":"turn rate","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["instant","capped","accelerated"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E06","name":"knockback","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["none","fixed push","impulse"],"reference":"L2","boundary":"L0","class":"D"},{"id":"E07","name":"line of sight","dimension":"sight and information","levels":["L0","L1","L2"],"level_names":["none","grid","ray cast"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E08","name":"fog edge","dimension":"sight and information","levels":["L0","L1"],"level_names":["hard","soft"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E09","name":"muzzle flash","dimension":"sight and information","levels":["L0","L1"],"level_names":["none","flash"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E10","name":"capture timer","dimension":"rule state","levels":["L0","L1"],"level_names":["1 s steps","every tick"],"reference":"L1","boundary":"L1","class":"K"},{"id":"E11","name":"bodies block shots","dimension":"scene and terrain","levels":["L0","L1"],"level_names":["no","yes"],"reference":"L1","boundary":"L1","class":"U"}],"wip":{}};</script>
 <script>
 /**
  * @license
@@ -306,29 +307,39 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
    recording of it) and a time t in seconds since the run began. Both views, the sentence and the bar read only this,
    so they never disagree.
 
-   Parts: the run's files grouped the way the run directory is laid out (DELIVERY.md section 3). They are the parts
-   inside the handheld in the Visual view, and the folders in the Files view. */
+   Layers: the five layers of the game, in the order a run makes them (the same five as the frontend proposal's
+   device): CARTRIDGE (the game chosen: task card, design document, records; sealed at delivery), 01 RULES (rule
+   cards and the checks that verify them), 02 KERNEL (the small program that plays by the rules, its tests, and the
+   boundary experiments that set how simply each part runs), 03 SCREEN (the white-box page), 04 RENDERER (the render
+   contract and the parts left to it). Every file of the run belongs to one of them. They are the layers inside the
+   handheld in the Visual view, and the columns of the Files view. */
 (function () {
   'use strict';
   const PARTS = [
-    { id: 'web', name: 'White-box', sub: 'src · dist', hint: 'the playable page, built to dist/game.html', color: '#5CF0FF' },
-    { id: 'rules', name: 'Rules', sub: 'rules/', hint: 'rule cards, each rule with its source', color: '#FFB547' },
-    { id: 'kernel', name: 'Kernel', sub: 'src/kernel · data', hint: 'the rules as code: deterministic, headless; frozen at R4', color: '#8BE234' },
-    { id: 'checks', name: 'Checks', sub: 'test · verify', hint: 'tests, expectations, the players’ kit, each round', color: '#C4F06E' },
-    { id: 'boundary', name: 'Boundary', sub: 'boundary/', hint: 'the elements, their levels, the experiments', color: '#B69CFF' },
-    { id: 'records', name: 'Records', sub: 'docs · task card', hint: 'the task card, decisions, progress, hand-offs', color: '#A9B1BE' },
-    { id: 'harness', name: 'Harness', sub: 'harness/', hint: 'the method, copied from the plugin; read only', color: '#4A5160' },
+    { id: 'cart', n: '', name: 'Cartridge', sub: 'task card · spec · docs', hint: 'the game chosen and what the run was asked; sealed at delivery as one page', color: '#C8CDD4' },
+    { id: 'rules', n: '01', name: 'Rules', sub: 'rules/ · verify/', hint: 'every rule on a card, written from its source, and the checks that verify it', color: '#8BE234' },
+    { id: 'kernel', n: '02', name: 'Kernel', sub: 'src/kernel · data · tests · boundary/', hint: 'the small program that plays the game by its rules, with no picture; frozen at R4', color: '#8BE234' },
+    { id: 'screen', n: '03', name: 'Screen', sub: 'src · dist', hint: 'the white-box: a plain picture of the kernel’s state, playable; built to dist/game.html', color: '#F2F4F7' },
+    { id: 'render', n: '04', name: 'Renderer', sub: 'render contract · parts left to it', hint: 'the program that draws the finished look; this run does not call it, it hands it the render contract and the parts left to it', color: '#B69CFF' },
   ];
   const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
+  const TESTS = /^(test|tests|spec\/tests)\//;
   function partOf(path) {
-    if (path.startsWith('harness/')) return 'harness';
-    if (path.startsWith('rules/')) return 'rules';
-    if (path.startsWith('src/kernel/') || path.startsWith('data/')) return 'kernel';
-    if (path.startsWith('boundary/')) return 'boundary';
-    if (/^(test|tests|verify|spec\/tests)\//.test(path)) return 'checks';
-    if (path.startsWith('src/') || path.startsWith('dist/') || path.startsWith('web/') || path.startsWith('public/')) return 'web';
-    return 'records';   // docs, the task card, the design document, README, build and package files
+    if (path.startsWith('rules/') || path.startsWith('verify/')) return 'rules';
+    if (path.startsWith('src/kernel/') || path.startsWith('data/') || path.startsWith('boundary/') || TESTS.test(path)) return 'kernel';
+    if (/^(render|renderer|look)\//.test(path) || /(^|\/)(render[-_]?contract|contract)[^/]*$/i.test(path)) return 'render';
+    if (/^(src|dist|web|public)\//.test(path)) return 'screen';
+    return 'cart';   // the task card, the design document, docs, README, build and package files, the harness (read only)
   }
+  /* what a file is inside its layer; a layer's line count leaves out the harness, and the kernel's counts only its code */
+  function kindOf(path) {
+    if (path.startsWith('harness/')) return 'method';
+    if (path.startsWith('verify/')) return 'checks';
+    if (path.startsWith('boundary/')) return 'boundary';
+    if (TESTS.test(path)) return 'tests';
+    return 'main';
+  }
+  const counted = (part, kind) => kind !== 'method' && (part !== 'kernel' || kind === 'main');
   const ROLE = { verifier: 'V', player: 'P', auditor: 'A', adversary: 'X' };
   const ROLE_NAME = { verifier: ['a verifier', 'verifiers'], player: ['a player', 'players'], auditor: ['an auditor', 'auditors'], adversary: ['an adversary', 'adversaries'] };
   const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
@@ -346,7 +357,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     for (const p of PARTS) { series[p.id] = [[0, 0]]; tot[p.id] = 0; }
     for (const e of ev) if (e.type === 'commit') {
       const touched = new Set();
-      for (const path in e.files) { const pt = partOf(path), v = e.files[path] == null ? 0 : e.files[path]; tot[pt] += v - (cur[path] || 0); cur[path] = v; touched.add(pt); }
+      for (const path in e.files) { const pt = partOf(path); if (!counted(pt, kindOf(path))) continue; const v = e.files[path] == null ? 0 : e.files[path]; tot[pt] += v - (cur[path] || 0); cur[path] = v; touched.add(pt); }
       touched.forEach(pt => series[pt].push([e.t, tot[pt]]));
     }
     return { rec, ev, ms, els, series, end: Math.max(rec.now || 0, ev.length ? ev[ev.length - 1].t : 0), freeze: (rec.run && rec.run.freeze_globs) || ['src/kernel/**', 'data/**'] };
@@ -354,7 +365,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
 
   function fold(P, t, live) {
     const files = new Map(), roles = new Map(), ended = [], gates = [], rounds = [];
-    let status = null, lastCommit = null, freezeT = null, boundary = null, n = 0, blockedT = null;
+    let status = null, lastCommit = null, freezeT = null, boundary = null, boundaryT = null, n = 0, blockedT = null;
     const passed = new Set(), tags = new Set();
     let since = { s01: 0 };   // when each milestone began
     let idx = -1;
@@ -365,7 +376,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
         for (const path in e.files) {
           const v = e.files[path], f = files.get(path);
           if (v == null) { if (f) { f.dead = e.t; f.d = -f.lines; f.at = e.t; f.sha = e.sha; } continue; }
-          if (!f || f.dead != null) files.set(path, { path, part: partOf(path), lines: v, born: e.t, at: e.t, d: v, sha: e.sha, subject: e.subject, hist: [[e.t, v]] });
+          if (!f || f.dead != null) files.set(path, { path, part: partOf(path), kind: kindOf(path), lines: v, born: e.t, at: e.t, d: v, sha: e.sha, subject: e.subject, hist: [[e.t, v]] });
           else { f.d = v - f.lines; f.lines = v; f.at = e.t; f.sha = e.sha; f.subject = e.subject; f.hist.push([e.t, v]); }
         }
       } else if (e.type === 'role_start') roles.set(e.id, { id: e.id, role: e.role, t: e.t });
@@ -375,7 +386,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       else if (e.type === 'status') { status = e; if (e.word === 'BLOCKED') { if (blockedT == null) blockedT = e.t; } else blockedT = null; }
       else if (e.type === 'blocked') { if (blockedT == null) blockedT = e.t; }
       else if (e.type === 'freeze') freezeT = e.t;
-      else if (e.type === 'boundary') boundary = e;
+      else if (e.type === 'boundary') { boundary = e; boundaryT = e.t; }
       else if (e.type === 'round') rounds.push(e);
     }
     // a file deleted a while ago is gone; a moment after its deletion it still shows, struck
@@ -383,7 +394,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     if (live && P.rec.wip && t >= P.end - 1) for (const p in P.rec.wip) {   // not committed yet: the lead is editing these now
       const v = P.rec.wip[p], f = files.get(p);
       if (v == null) { if (f) { f.wip = true; f.dead = t; } continue; }
-      if (!f) files.set(p, { path: p, part: partOf(p), lines: v, born: t, at: t, d: v, wip: true, hist: [[t, v]] });
+      if (!f) files.set(p, { path: p, part: partOf(p), kind: kindOf(p), lines: v, born: t, at: t, d: v, wip: true, hist: [[t, v]] });
       else if (f.lines !== v) { f.d = v - f.lines; f.lines = v; f.at = t; f.wip = true; }
     }
     // milestones: a milestone is done when its gate passed and its tag exists (as nanogame_lib.current_milestone)
@@ -413,9 +424,9 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     }) : [];
     // parts
     const parts = {};
-    for (const p of PARTS) parts[p.id] = { id: p.id, lines: 0, files: [], at: -1, d: 0 };
+    for (const p of PARTS) parts[p.id] = { id: p.id, lines: 0, files: [], at: -1, d: 0, live: 0 };
     for (const f of files.values()) {
-      const pt = parts[f.part]; pt.files.push(f); if (f.dead == null) pt.lines += f.lines;
+      const pt = parts[f.part]; pt.files.push(f); if (f.dead == null && counted(f.part, f.kind)) pt.lines += f.lines; if (f.dead == null && f.kind !== 'method') pt.live++;
       f.frozen = freezeT != null && f.at <= freezeT + 60 && glob(f.path, P.freeze) && !f.wip;
       if (f.at > pt.at) { pt.at = f.at; }
     }
@@ -435,13 +446,13 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     pct = ms === 'done' ? 100 : Math.min(99, pct / W * 100);
     const active = [...roles.values()];
     const counts = {}; active.forEach(r => { counts[r.role] = (counts[r.role] || 0) + 1; });
-    const live2 = files.size ? [...files.values()].filter(f => f.dead == null) : [];
+    const live2 = files.size ? [...files.values()].filter(f => f.dead == null && f.kind !== 'method') : [];
     return {
       t, idx, ms, msT, passed, tags, gates, refused, lastGate, fixing, status, lastCommit, commits: n,
-      roles: active, roleCounts: counts, ended, rounds, freezeT, blocked: blockedT != null && !(status && status.word === 'DONE'), blockedT,
+      roles: active, roleCounts: counts, ended, rounds, freezeT, boundaryT, blocked: blockedT != null && !(status && status.word === 'DONE'), blockedT,
       done: ms === 'done', files, parts, els, pct,
-      totals: { files: live2.length, kernel: parts.kernel.lines, rules: parts.rules.files.filter(f => f.dead == null && /\.md$/.test(f.path) && !/unknowns\.md$/.test(f.path)).length,
-        K: els.filter(e => e.cls === 'K').length, D: els.filter(e => e.cls === 'D').length, U: els.filter(e => e.cls === 'U').length, decided: els.filter(e => e.decided).length },
+      totals: { files: live2.length, kernel: parts.kernel.lines, rules: parts.rules.files.filter(f => f.dead == null && /^rules\/.*\.md$/.test(f.path) && !/unknowns\.md$/.test(f.path)).length,
+        K: els.filter(e => e.cls === 'K').length, simpler: els.filter(e => e.cls === 'K' && e.levels.indexOf(e.cur) < e.levels.indexOf(e.reference)).length, D: els.filter(e => e.cls === 'D').length, U: els.filter(e => e.cls === 'U').length, decided: els.filter(e => e.decided).length },
     };
   }
 
@@ -486,22 +497,24 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   const dur = s => { s = Math.max(0, Math.round(s)); if (s < 60) return s + ' s'; const m = Math.round(s / 60); if (m < 60) return m + ' min'; const h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60); return h + ' h ' + String(mm).padStart(2, '0') + ' min'; };
   const fmtN = n => n >= 10000 ? (n / 1000).toFixed(1) + 'k' : n.toLocaleString('en-US');
 
-  window.NGFold = { PARTS, PART, partOf, ROLE, prepare, fold, sentence, pace, dur, fmtN };
+  window.NGFold = { PARTS, PART, partOf, kindOf, ROLE, prepare, fold, sentence, pace, dur, fmtN };
 })();
 
 </script>
 <script>
-/* The Visual view: the handheld of the project page, opened, with the run's code inside as parts.
+/* The Visual view: the handheld of the project page, opened, with the run's code inside as its layers.
 
-   Layers, front to back, spread along the device's depth and turned towards the viewer:
-     front shell (the role sessions light its buttons) · screen (the white-box page) · RULES · KERNEL · CHECKS ·
-     BOUNDARY · back shell (records; the task card is the game card on top)
-   Each inner layer is a board whose chips are the part's files, each chip's area its line count. A chip lights
-   when a commit changes its file, and shrinks or grows to its new size, so the parts are seen being written,
-   fixed and made smaller. The kernel's chips lock at the freeze (R4). On the boundary board each element is a row
-   of its levels, coarse to fine; the line stands at the reference level and moves to the coarser levels the
-   experiments allow (R5): what is finer than the line is not needed, and an element whose every level is equal is
-   left to diffusion (violet).
+   The five layers of the game (fold.js), spread along the device's depth and turned towards the viewer, read left to
+   right in the order a run makes them:
+     back shell · CARTRIDGE · 01 RULES · 02 KERNEL · 03 SCREEN · 04 RENDERER · front shell (the role sessions light
+     its buttons)
+   The renderer is the layer nearest the glass: it is what would draw the finished look over the white-box.
+   Each layer is a board whose chips are its files, each chip's area its line count. A chip lights when a commit
+   changes its file, and shrinks or grows to its new size, so the layers are seen being written, checked and made
+   smaller. A layer not made yet is a dashed outline. The kernel's chips lock at the freeze (R4); under them each part
+   of the game is a row of its levels, simplest to full detail, with a line where the kernel's level stands (it moves
+   to simpler levels as the experiments of R5 allow). A part whose every level gives the same result is left to the
+   renderer and moves to its board, in violet. The screen's board carries the display behind the window.
    The device is closed with its game card going in at Stage 01, open from R0 to R5, closed and playing when
    delivered. Everything drawn comes from the state the views share (fold.js). */
 (function () {
@@ -511,11 +524,13 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   const CH = [0.07, 0.17, 0.07, 0.17];
   const LW = 0.80, LH = 0.62, SY = 0.40;
   const PW = 0.86, PH = 1.46, PCH = [0.066, 0.026, 0.066, 0.026];
-  const C = { green: 0x8BE234, lime: 0xC4F06E, violet: 0xB69CFF, red: 0xFF6B57, cyan: 0x5CF0FF, amber: 0xFFB547, blue: 0x5CC8FF };
-  const BOARDS = ['rules', 'kernel', 'checks', 'boundary'];
-  const IDS = ['front', 'screen'].concat(BOARDS, ['back']);
-  const SLOT = { front: 1.32, screen: 0.86, rules: 0.42, kernel: 0, checks: -0.42, boundary: -0.86, back: -1.32 };
-  const HOME = { front: 0, screen: DEPTH - 0.012, rules: 0.012, kernel: 0.004, checks: -0.004, boundary: -0.012, back: 0 };
+  const C = { green: 0x8BE234, lime: 0xC4F06E, violet: 0xB69CFF, red: 0xFF6B57, cyan: 0x5CF0FF, amber: 0xFFB547, blue: 0x5CC8FF, white: 0xDDE2E8 };
+  const BOARDS = ['cart', 'rules', 'kernel', 'screen', 'render'];
+  const IDS = ['front', 'render', 'screen', 'kernel', 'rules', 'cart', 'back'];
+  const SLOT = { front: 1.32, render: 0.86, screen: 0.42, kernel: 0, rules: -0.42, cart: -0.86, back: -1.32 };
+  const HOME = { front: 0, render: 0.02, screen: DEPTH - 0.012, kernel: 0.004, rules: -0.004, cart: -0.012, back: 0 };
+  const TPX = 1018 / PH;                                     // board texture pixels per unit
+  const LCD_TOP = Math.round((PH / 2 - SY - LH / 2) * TPX), LCD_BOT = Math.round((PH / 2 - SY + LH / 2) * TPX);   // the display on the screen's board, in its texture
   const ROLE_BTN = { player: 'dpad', verifier: 'A', auditor: 'B', adversary: 'start' };
   const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const F = window.NGFold;
@@ -664,17 +679,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       const wm = L.wordmark; wm.g.clearRect(0, 0, wm.c.width, wm.c.height); lockup(wm.g, wm.c.width / 2, 116, 92, '#E9EDF2', 'center'); wm.t.needsUpdate = true;
     }
 
-    /* ---------- screen: the white-box page ---------- */
     const lcd = tex(640, 512);
-    {
-      const g = new T.Group(); L.screen = g; device.add(g);
-      const board = new T.Mesh(slab((s, b) => chamf(s, 0, SY - 0.02, 0.86 - 2 * b, 0.74 - 2 * b, inset([0.03, 0.08, 0.03, 0.08], b)), 0.012, 0.002), new T.MeshStandardMaterial({ color: 0x0c0e11, roughness: 0.45, metalness: 0.3 }));
-      board.position.z = -0.016; g.add(board);
-      const frame = new T.Mesh(ringGeo(0, SY, LW + 0.03, LH + 0.03, [0.02, 0.06, 0.02, 0.06], 0.016), M.metal); frame.position.z = -0.002; g.add(frame);
-      const glowE = new T.Mesh(ringGeo(0, SY, LW + 0.05, LH + 0.05, [0.03, 0.075, 0.03, 0.075], 0.004), neon(C.cyan, 0.9)); glowE.position.z = -0.003; g.add(glowE); L.screenEdge = glowE.material;
-      L.lcdMat = new T.MeshStandardMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, emissive: 0xffffff, emissiveMap: lcd.t, emissiveIntensity: 1, toneMapped: false });
-      const p = new T.Mesh(new T.PlaneGeometry(LW, LH), L.lcdMat); p.position.set(0, SY, 0); p.userData.part = 'web'; g.add(p); pickables.push(p);
-    }
 
     /* ---------- the boards ---------- */
     const glowStrip = (() => { const t = tex(64, 256), gg = t.g, gr = gg.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.86, 'rgba(255,255,255,.55)'); gr.addColorStop(.94, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); gg.fillStyle = gr; gg.fillRect(0, 0, 64, 256); t.t.needsUpdate = true; return t.t; })();
@@ -689,19 +694,25 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       const edge = new T.Mesh(ringGeo(0, 0, PW + 0.012, PH + 0.012, inset(PCH, -0.006), 0.006), edgeM); edge.position.z = 0.001; g.add(edge);
       const scan = new T.Mesh(new T.PlaneGeometry(PW * 1.02, 0.22), new T.MeshBasicMaterial({ map: glowStrip, color: new T.Color(F.PART[id].color).multiplyScalar(2), transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }));
       scan.position.z = 0.02; scan.visible = false; g.add(scan);
-      g.userData = { id, n: i + 1, tx, plateM, codeM, edgeM, scan, rects: new Map(), anim: 0, key: '', at: -1 };
+      g.userData = { id, tx, plateM, codeM, edgeM, scan, rects: new Map(), anim: 0, key: '', at: -1 };
+      if (id === 'screen') {   // the display, where the window of the front shell is
+        const frame = new T.Mesh(ringGeo(0, SY, LW + 0.03, LH + 0.03, [0.02, 0.06, 0.02, 0.06], 0.016), M.metal); frame.position.z = 0.0016; g.add(frame);
+        const glowE = new T.Mesh(ringGeo(0, SY, LW + 0.05, LH + 0.05, [0.03, 0.075, 0.03, 0.075], 0.004), neon(C.white, 0.9)); glowE.position.z = 0.0012; g.add(glowE); L.screenEdge = glowE.material;
+        L.lcdMat = new T.MeshStandardMaterial({ color: 0x000000, roughness: 0.08, metalness: 0, emissive: 0xffffff, emissiveMap: lcd.t, emissiveIntensity: 1, toneMapped: false });
+        const lp = new T.Mesh(new T.PlaneGeometry(LW, LH), L.lcdMat); lp.position.set(0, SY, 0.002); lp.userData.part = 'screen'; g.add(lp); pickables.push(lp);
+      }
     });
 
-    /* ---------- back shell, its inner face (the records) and the game card (the task card) ---------- */
+    /* ---------- back shell and the game card (the task card goes in at Stage 01) ---------- */
     const cart = tex(512, 160);
     {
       const g = new T.Group(); L.back = g; device.add(g);
       const m = new T.Mesh(slab((s, b) => chamf(s, 0, 0, DW - 2 * b, DH - 2 * b, inset(CH, b)), DEPTH, 0.012), M.shell); m.position.z = -DEPTH; g.add(m);
       const inner = tex(600, Math.round(600 * DH / DW)); L.inner = inner;
-      const ip = new T.Mesh(new T.PlaneGeometry(DW, DH), new T.MeshStandardMaterial({ map: inner.t, transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 })); ip.position.z = 0.0009; ip.userData.part = 'records'; g.add(ip); pickables.push(ip);
-      const c = new T.Group(); g.add(c); L.cart = c;
+      const ip = new T.Mesh(new T.PlaneGeometry(DW, DH), new T.MeshStandardMaterial({ map: inner.t, transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 })); ip.position.z = 0.0009; g.add(ip);
+      const c = new T.Group(); g.add(c); L.card = c;
       const body = new T.Mesh(slab((s, b) => chamf(s, 0, 0, 0.62 - 2 * b, 0.5 - 2 * b, inset([0.02, 0.06, 0.02, 0.06], b)), 0.05, 0.006), new T.MeshPhysicalMaterial({ color: 0x0E1116, roughness: 0.25, metalness: 0.3, clearcoat: 1 })); body.position.z = -0.025; c.add(body);
-      const cl = new T.Mesh(new T.PlaneGeometry(0.56, 0.175), new T.MeshBasicMaterial({ map: cart.t, toneMapped: false })); cl.position.set(0, 0.155, 0.0255); cl.userData.part = 'records'; c.add(cl); pickables.push(cl);
+      const cl = new T.Mesh(new T.PlaneGeometry(0.56, 0.175), new T.MeshBasicMaterial({ map: cart.t, toneMapped: false })); cl.position.set(0, 0.155, 0.0255); cl.userData.part = 'cart'; c.add(cl); pickables.push(cl);
       const cb = cl.clone(); cb.rotation.y = Math.PI; cb.position.z = -0.0255; c.add(cb);
       c.position.set(0, DH / 2 - 0.25 + 0.14, -0.034);
     }
@@ -735,33 +746,59 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     /* ---------- drawing the boards ---------- */
     const FONT = (w, s) => w + ' ' + s + 'px "Geist Mono",monospace';
     const STATE_TAG = {
-      empty: ['EMPTY', '#4A5160'], write: ['WRITING', '#5CC8FF'], frozen: ['FROZEN', '#F2F4F7'], done: ['DONE', '#8BE234'], test: ['CHECKING', '#5CC8FF'], measure: ['MEASURING', '#B69CFF'],
+      empty: ['EMPTY', '#4A5160'], choose: ['CHOOSING', '#5CC8FF'], chosen: ['CHOSEN', '#C8CDD4'], sealed: ['SEALED', '#8BE234'],
+      write: ['WRITING', '#5CC8FF'], written: ['WRITTEN', '#C8CDD4'], test: ['CHECKING', '#5CC8FF'], verified: ['VERIFIED', '#8BE234'],
+      build: ['BUILDING', '#5CC8FF'], built: ['BUILT', '#C8CDD4'], frozen: ['FROZEN', '#F2F4F7'],
+      nosignal: ['NO SIGNAL', '#4A5160'], playable: ['PLAYABLE', '#8BE234'], contract: ['CONTRACT', '#C8CDD4'], parts: ['PARTS', '#B69CFF'],
     };
+    const SOURCE = { A: 'its open source code', code: 'its open source code', B: 'public material', public: 'public material', C: 'a design document', doc: 'a design document' };
+    const FOOT = { cart: 'the game chosen · sealed at delivery', rules: 'each rule with its source, then checked', kernel: 'plays by the rules, with no picture',
+      screen: 'a plain picture of the kernel, playable', render: 'draws the finished look; not called here' };
+    const EMPTY = { cart: 'the task card comes in Stage 01', rules: 'rule cards come in R1', kernel: 'the kernel is written in R2', screen: 'the white-box page comes in R3', render: 'parts left to it come in R5' };
+    const hotPart = (id, S) => { const pt = S.parts[id]; return !!(S.lastCommit && pt.at >= S.lastCommit.t - 1 && S.t - pt.at < 1800); };
+    const own = (id, S) => S.parts[id].files.filter(f => f.kind !== 'method');
+    const leftD = S => S.els.filter(e => e.cls === 'D');
+    const built = S => S.parts.screen.files.some(f => f.path === 'dist/game.html' && f.dead == null);
     function boardState(id, S) {
-      const pt = S.parts[id];
-      if (!pt.files.length) return 'empty';
-      if (id === 'kernel' && S.freezeT != null) return 'frozen';
-      if (id === 'boundary' && (S.ms === 'r5')) return 'measure';
-      if (id === 'checks' && (S.ms === 'r4' || S.roles.length)) return 'test';
-      if (S.done) return 'done';
-      return S.lastCommit && pt.at >= S.lastCommit.t - 1 ? 'write' : (S.ms === 'r6' || S.passed.has('r4')) && id !== 'boundary' ? 'done' : 'write';
+      const has = S.parts[id].live > 0;
+      if (id === 'cart') return !has ? 'empty' : S.done ? 'sealed' : S.ms === 's01' ? 'choose' : 'chosen';
+      if (id === 'rules') return !has ? 'empty' : S.done || S.passed.has('r4') ? 'verified' : S.ms === 'r4' ? 'test' : S.ms === 'r1' || hotPart(id, S) ? 'write' : 'written';
+      if (id === 'kernel') return !has ? 'empty' : S.freezeT != null ? 'frozen' : S.ms === 'r2' || hotPart(id, S) ? 'build' : 'built';
+      if (id === 'screen') return !has ? 'nosignal' : built(S) ? 'playable' : 'build';
+      return leftD(S).length ? 'parts' : has ? 'contract' : 'empty';
     }
-    function header(g, W, id, n, S, P) {
-      const meta = F.PART[id], pt = S.parts[id], st = boardState(id, S), tag = STATE_TAG[st];
-      g.fillStyle = '#7A8292'; g.font = FONT(500, 18); g.textAlign = 'left'; g.fillText('LAYER 0' + n, 34, 54);
-      g.fillStyle = '#F2F4F7'; g.font = FONT(700, 50); g.fillText(meta.name.toUpperCase(), 32, 112);
-      g.fillStyle = '#8B93A1'; g.font = FONT(400, 19); g.fillText(meta.sub, 34, 146);
+    function cartLabel(P) {   // "BEACON v1, 3v3 against the computer" -> ["BEACON V1", "3v3 against the computer"]
+      const r = P.rec.run || {}, name = r.game || '';
+      if (!name) return ['NEW GAME', 'the task card is being written'];
+      const m = name.match(/^([^,(]+)[,(]?\s*(.*?)\)?$/), from = SOURCE[r.source];
+      return [m[1].trim().toUpperCase(), [m[2], from ? 'from ' + from : ''].filter(Boolean).join(' · ')];
+    }
+    /* a layer's header, from y0: what it is, its state, its weight now and how that went */
+    function header(g, W, id, S, P, y0) {
+      const meta = F.PART[id], pt = S.parts[id], st = boardState(id, S), tag = STATE_TAG[st].slice();
+      if (st === 'parts') { const n = leftD(S).length; tag[0] = n + (n === 1 ? ' PART' : ' PARTS'); }
+      const col = id === 'cart' && st === 'sealed' ? '#8BE234' : meta.color;
       g.font = FONT(600, 17); const tw = g.measureText(tag[0]).width + 22;
-      g.strokeStyle = tag[1]; g.lineWidth = 2; g.strokeRect(W - 34 - tw, 30, tw, 32); g.fillStyle = tag[1]; g.textAlign = 'center'; g.fillText(tag[0], W - 34 - tw / 2, 52);
-      // the weight: lines now, and how it went
-      g.textAlign = 'left'; g.fillStyle = meta.color; g.font = FONT(600, 44); const num = F.fmtN(pt.lines); g.fillText(num, 32, 214);
-      const nw = g.measureText(num).width; g.fillStyle = '#7A8292'; g.font = FONT(500, 18); g.fillText('lines · ' + pt.files.filter(f => f.dead == null).length + ' files', 40 + nw, 212);
-      const ser = (P.series[id] || []).filter(p => p[0] <= S.t); ser.push([S.t, pt.lines]);
-      const mx = Math.max(1, ...((P.series[id] || []).map(p => p[1]))), x0 = 34, x1 = W - 34, y0 = 250, h = 22, tEnd = Math.max(1, P.end);
-      g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.stroke();
+      g.strokeStyle = tag[1]; g.lineWidth = 2; g.strokeRect(W - 34 - tw, y0 + 30, tw, 32); g.fillStyle = tag[1]; g.textAlign = 'center'; g.fillText(tag[0], W - 34 - tw / 2, y0 + 52);
+      g.textAlign = 'left'; g.fillStyle = '#7A8292'; g.font = FONT(500, 18); g.fillText(meta.n ? 'LAYER ' + meta.n : 'CARTRIDGE', 34, y0 + 54);
+      if (id === 'cart') {   // a label, like the game card's
+        const [title, sub] = cartLabel(P);
+        g.fillStyle = col; g.fillRect(0, y0, W, 8); g.fillRect(0, y0, 8, 150);
+        g.fillStyle = '#F2F4F7'; g.font = FONT(700, 40); g.fillText(chipText(g, title, W - 68), 32, y0 + 106);
+        g.fillStyle = '#8B93A1'; g.font = FONT(400, 18); g.fillText(chipText(g, sub, W - 68), 34, y0 + 140);
+      } else {
+        g.fillStyle = '#F2F4F7'; g.font = FONT(700, 50); g.fillText(meta.name.toUpperCase(), 32, y0 + 112);
+        g.fillStyle = '#8B93A1'; g.font = FONT(400, 19); g.fillText(meta.sub, 34, y0 + 146);
+      }
+      g.fillStyle = col; g.font = FONT(600, 44); const num = F.fmtN(pt.lines); g.fillText(num, 32, y0 + 214);
+      const nw = g.measureText(num).width; g.fillStyle = '#7A8292'; g.font = FONT(500, 18);
+      g.fillText((id === 'kernel' ? 'lines of code · ' : 'lines · ') + pt.live + (pt.live === 1 ? ' file' : ' files'), 40 + nw, y0 + 212);
+      const ser = (P.series[id] || []).filter(q => q[0] <= S.t); ser.push([S.t, pt.lines]);
+      const mx = Math.max(1, ...((P.series[id] || []).map(q => q[1]))), x0 = 34, x1 = W - 34, yb = y0 + 250, h = 22, tEnd = Math.max(1, P.end);
+      g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.stroke();
       if (ser.length > 1) {
-        g.strokeStyle = meta.color; g.lineWidth = 2; g.beginPath();
-        ser.forEach(([t, v], i) => { const x = x0 + (x1 - x0) * t / tEnd, y = y0 - h * v / mx; if (i) { g.lineTo(x, g._ly); g.lineTo(x, y); } else g.moveTo(x, y); g._ly = y; });
+        g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); let ly = 0;
+        ser.forEach(([t, v], i) => { const x = x0 + (x1 - x0) * t / tEnd, y = yb - h * v / mx; if (i) { g.lineTo(x, ly); g.lineTo(x, y); } else g.moveTo(x, y); ly = y; });
         g.stroke();
       }
       return st;
@@ -824,83 +861,139 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       }
       return moving;
     }
+    function wrap(g, text, x, y, w, lh) {   // fill text in lines no wider than w; returns the next line's baseline
+      let line = '';
+      for (const wd of text.split(' ')) { const t = line ? line + ' ' + wd : wd; if (line && g.measureText(t).width > w) { g.fillText(line, x, y); y += lh; line = wd; } else line = t; }
+      if (line) { g.fillText(line, x, y); y += lh; }
+      return y;
+    }
+    function zone(g, B, key, label, files, x, y, w, h, S, now, color, compact) {   // a labelled treemap of chips
+      if (label) { g.textAlign = 'left'; g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText(label, x + 4, y + 14); y += 22; h -= 22; }
+      if (!B.z) B.z = {};
+      const d = B.z[key] || (B.z[key] = { flash: B.flash, rects: new Map() });
+      return chips(g, d, files, x, y, w, h, S, now, color, compact);
+    }
+    function split(total, ws, min) {   // heights for stacked zones, by weight, none below min
+      const sum = ws.reduce((a, b) => a + b, 0) || 1, hs = ws.map(w => Math.max(min, total * w / sum)), k = total / hs.reduce((a, b) => a + b, 0);
+      return hs.map(h => h * k);
+    }
+    function emptyNote(g, W, y, id) {
+      g.fillStyle = '#4A5160'; g.font = FONT(500, 20); g.textAlign = 'center'; g.fillText(EMPTY[id], W / 2, y);
+      g.font = FONT(400, 16); wrap(g, F.PART[id].hint, W / 2, y + 34, W - 120, 24); g.textAlign = 'left';
+    }
     function drawBoard(id, S, P, now) {
       const B = L[id].userData, g = B.tx.g, W = 600, H = 1018, pt = S.parts[id], meta = F.PART[id];
       if (!B.flash) B.flash = {};
-      markFlash(B, pt.files, S, now);
       g.clearRect(0, 0, W, H);
-      // a faint board: traces
-      g.save(); g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 1;
-      for (let y = 290; y < H - 40; y += 34) { g.beginPath(); g.moveTo(24, y); g.lineTo(W - 24, y); g.stroke(); }
+      const y0 = id === 'screen' ? LCD_BOT + 24 : 0, top = y0 + 282, bot = H - 70, files = own(id, S);
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 1;   // a faint board: traces
+      for (let y = top + 8; y < H - 40; y += 34) { g.beginPath(); g.moveTo(24, y); g.lineTo(W - 24, y); g.stroke(); }
       g.restore();
-      const st = header(g, W, id, B.n, S, P);
+      const st = header(g, W, id, S, P, y0);
+      if (st === 'empty' || st === 'nosignal') { g.save(); g.setLineDash([12, 9]); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 2; g.strokeRect(10, 10, W - 20, H - 20); g.restore(); }
       let moving = false;
-      if (id === 'boundary') moving = drawLadders(g, W, H, S, P, now, B);
-      else if (!pt.files.length) {
-        g.fillStyle = '#4A5160'; g.font = FONT(500, 20); g.textAlign = 'center';
-        g.fillText(id === 'rules' ? 'rule cards come in R1' : id === 'kernel' ? 'the kernel is written in R2' : 'checks come in R2 to R4', W / 2, 560);
-        g.font = FONT(400, 16); g.fillText(meta.hint, W / 2, 594);
-      } else moving = chips(g, B, pt.files, 30, 282, W - 60, H - 282 - 70, S, now, meta.color);
-      // footer
+      if (id === 'cart') {
+        const sealH = S.done ? 150 : 0, method = pt.files.filter(f => f.kind === 'method' && f.dead == null), mh = method.length ? 30 : 0;
+        if (!files.length) emptyNote(g, W, top + 220, id);
+        else moving = zone(g, B, 'own', '', files, 30, top, W - 60, bot - top - sealH - mh, S, now, meta.color);
+        if (mh) { g.textAlign = 'left'; g.font = FONT(500, 15); g.fillStyle = '#4A5160'; g.fillText('harness/ · ' + method.length + ' files of the method, read only', 34, bot - sealH - 6); }
+        if (sealH) {   // sealed: the game as one page
+          const gh = S.parts.screen.files.find(f => f.path === 'dist/game.html' && f.dead == null), yy = bot - sealH + 16;
+          g.strokeStyle = '#8BE234'; g.lineWidth = 2; g.strokeRect(30, yy, W - 60, sealH - 24);
+          g.textAlign = 'left'; g.fillStyle = '#8BE234'; g.font = FONT(700, 22); g.fillText('SEALED', 50, yy + 38);
+          g.fillStyle = '#C9CED6'; g.font = FONT(500, 17); g.fillText('the game as one page: dist/game.html', 50, yy + 70);
+          g.fillStyle = '#8B93A1'; g.fillText((gh ? F.fmtN(gh.lines) + ' lines · ' : '') + 'every gate passed, R0 to R6', 50, yy + 98);
+        }
+      } else if (id === 'rules') {
+        const cards = files.filter(f => f.kind !== 'checks'), checks = files.filter(f => f.kind === 'checks');
+        const groups = [['RULE CARDS · rules/', cards], ['CHECKS · verify/', checks]].filter(q => q[1].length);
+        if (!groups.length) emptyNote(g, W, top + 220, id);
+        const wt = fs => Math.sqrt(1 + fs.reduce((a, f) => a + (f.dead == null ? f.lines : 0), 0)), hs = split(bot - top, groups.map(q => wt(q[1])), 150);
+        let y = top; groups.forEach(([lab, fs], i) => { moving = zone(g, B, lab, groups.length > 1 ? lab : '', fs, 30, y, W - 60, hs[i] - 8, S, now, meta.color, i > 0) || moving; y += hs[i]; });
+      } else if (id === 'kernel') {
+        const code = files.filter(f => f.kind === 'main' || f.kind === 'tests'), bnd = files.filter(f => f.kind === 'boundary'), els = S.els.filter(e => e.cls !== 'D');
+        const lh = els.length ? Math.min((bot - top) * 0.55, 34 + els.length * 36) : 0, bh = bnd.length ? 100 : 0, ch = bot - top - lh - bh;
+        if (!files.length) emptyNote(g, W, top + 220, id);
+        else if (!code.length) { g.fillStyle = '#4A5160'; g.font = FONT(500, 18); g.textAlign = 'center'; g.fillText(EMPTY.kernel, W / 2, top + ch / 2); g.textAlign = 'left'; }
+        else moving = zone(g, B, 'code', lh || bh ? 'CODE · src/kernel · data · tests' : '', code, 30, top, W - 60, ch - 6, S, now, meta.color);
+        if (els.length) drawLadders(g, W, els, top + ch + 4, lh - 8, S);
+        if (bh) moving = zone(g, B, 'bnd', 'BOUNDARY · the experiments that set each level', bnd, 30, bot - bh + 4, W - 60, bh - 4, S, now, '#9AA1AC', true) || moving;
+      } else if (id === 'screen') {
+        if (!files.length) emptyNote(g, W, top + 120, id);
+        else moving = zone(g, B, 'own', '', files, 30, top, W - 60, bot - top, S, now, meta.color);
+      } else moving = drawRender(g, W, top, bot, S, B, now, files);
+      // footer: the latest change to this layer, else what it is
       g.textAlign = 'left'; g.font = FONT(500, 17); g.fillStyle = '#6E7684';
       const lc = S.lastCommit && pt.at >= S.lastCommit.t - 1 ? S.lastCommit : null;
-      g.fillText(lc ? short(lc.subject, 44) : id === 'kernel' && S.freezeT != null ? 'frozen at R4: the boundary experiments run on it' : meta.hint, 34, H - 30);
-      return moving || st === 'measure';
+      g.fillText(lc ? short(lc.subject, 44) : id === 'kernel' && S.freezeT != null ? 'frozen at R4: the experiments run on it' : FOOT[id], 34, H - 30);
+      return moving;
     }
-    function drawLadders(g, W, H, S, P, now, B) {
-      const els = S.els, y0 = 290;
-      if (!els.length) {
-        g.fillStyle = '#4A5160'; g.font = FONT(500, 20); g.textAlign = 'center'; g.fillText('elements and their levels come in R1', W / 2, 560);
-        return false;
-      }
-      const n = els.length, rowH = Math.min(52, (H - y0 - 230) / n), lx = 34, cx0 = 300, cx1 = W - 70;
-      g.textAlign = 'left'; g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('coarse', cx0, y0 - 6); g.textAlign = 'right'; g.fillText('fine', cx1, y0 - 6);
+    /* each part of the game still in the kernel: its levels, simplest to full detail, and the line where the kernel's level stands */
+    function drawLadders(g, W, els, y0, h, S) {
+      const lx = 34, cx0 = 292, cx1 = W - 64, n = els.length, rowH = Math.min(36, (h - 26) / n), fs = Math.max(12, Math.min(19, rowH * 0.52));
+      g.textAlign = 'left'; g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('PARTS · ' + n + ' in the kernel', lx, y0 + 14);
+      g.fillText('simplest', cx0, y0 + 14); g.textAlign = 'right'; g.fillText('full detail', cx1, y0 + 14);
       els.forEach((e, i) => {
-        const y = y0 + 10 + i * rowH, mid = y + rowH / 2, lv = e.levels.length ? e.levels : [e.reference || 'L0'];
+        const y = y0 + 24 + i * rowH, mid = y + rowH / 2, lv = e.levels.length ? e.levels : [e.reference || 'L0'];
         const ri = Math.max(0, lv.indexOf(e.reference)), bi = Math.max(0, lv.indexOf(e.cur)), cw = (cx1 - cx0) / Math.max(1, lv.length);
-        const col = e.cls === 'D' ? '#B69CFF' : e.cls === 'U' ? '#FFB547' : e.cls === 'K' ? '#8BE234' : '#5CC8FF';
-        g.textAlign = 'left'; g.font = FONT(600, Math.min(17, rowH * 0.42)); g.fillStyle = '#C9CED6'; g.fillText(e.id, lx, mid + 6);
-        g.font = FONT(500, Math.min(16, rowH * 0.38)); g.fillStyle = '#8B93A1'; g.fillText(chipText(g, e.name, cx0 - lx - 62), lx + 50, mid + 6);
+        const col = e.cls === 'U' ? '#FFB547' : e.cls === 'K' ? '#8BE234' : '#5CC8FF';
+        g.textAlign = 'left'; g.font = FONT(500, fs); g.fillStyle = '#C9CED6'; g.fillText(chipText(g, e.name, cx0 - lx - 14), lx, mid + fs * 0.36);
         lv.forEach((l, j) => {
-          const x = cx0 + j * cw + 3, w = cw - 6, h = rowH * 0.56, yy = mid - h / 2;
-          const kept = j <= bi, beyond = j > bi && j <= ri;
-          g.fillStyle = e.cls === 'D' ? 'rgba(182,156,255,' + (kept ? 0.32 : 0.08) + ')' : kept ? (e.decided ? col + '30' : 'rgba(92,200,255,.12)') : beyond ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.015)';
-          g.fillRect(x, yy, w, h);
-          g.setLineDash(kept ? [] : [4, 4]); g.lineWidth = 1.2; g.strokeStyle = kept ? col + 'aa' : 'rgba(255,255,255,.14)'; g.strokeRect(x + 0.5, yy + 0.5, w - 1, h - 1); g.setLineDash([]);
-          if (w > 44) { g.textAlign = 'center'; g.font = FONT(500, Math.min(14, h * 0.5)); g.fillStyle = kept ? '#DDE2E8' : '#4A5160'; g.fillText(l, x + w / 2, mid + 5); }
-          if (beyond) { g.strokeStyle = 'rgba(198,245,154,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + 4, yy + h - 4); g.lineTo(x + w - 4, yy + 4); g.stroke(); }
-          if (j === ri) { g.fillStyle = '#7A8292'; g.fillRect(x + w / 2 - 1, yy + h + 2, 2, 5); }
+          const x = cx0 + j * cw + 3, w = cw - 6, hh = rowH * 0.62, yy = mid - hh / 2, kept = j <= bi, beyond = j > bi && j <= ri;
+          g.fillStyle = kept ? (e.decided ? col + '30' : 'rgba(92,200,255,.12)') : 'rgba(255,255,255,.02)';
+          g.fillRect(x, yy, w, hh);
+          g.setLineDash(kept ? [] : [4, 4]); g.lineWidth = 1.2; g.strokeStyle = kept ? col + 'aa' : 'rgba(255,255,255,.14)'; g.strokeRect(x + 0.5, yy + 0.5, w - 1, hh - 1); g.setLineDash([]);
+          if (w > 40 && hh > 14) { g.textAlign = 'center'; g.font = FONT(500, Math.min(14, hh * 0.56)); g.fillStyle = kept ? '#DDE2E8' : '#4A5160'; g.fillText(l, x + w / 2, mid + Math.min(14, hh * 0.56) * 0.36); }
+          if (beyond) { g.strokeStyle = 'rgba(198,245,154,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + 4, yy + hh - 4); g.lineTo(x + w - 4, yy + 4); g.stroke(); }
         });
-        // the line: where the kernel's level stands
-        const lxp = cx0 + (bi + 1) * cw;
-        g.fillStyle = col; g.fillRect(lxp - 2, mid - rowH * 0.4, 4, rowH * 0.8);
-        g.textAlign = 'left'; g.font = FONT(700, Math.min(16, rowH * 0.4)); g.fillStyle = col; g.fillText(e.cls || '·', cx1 + 12, mid + 6);
+        const lxp = cx0 + (bi + 1) * cw;   // the line: where the kernel's level stands
+        g.fillStyle = col; g.fillRect(lxp - 2, mid - rowH * 0.42, 4, rowH * 0.84);
+        g.textAlign = 'left'; g.font = FONT(700, fs); g.fillStyle = col; g.fillText(e.cls === 'U' ? '?' : e.decided ? '✓' : '·', cx1 + 14, mid + fs * 0.36);
       });
-      // the part's own files, small, under the ladders
-      const yf = y0 + 24 + n * rowH;
-      g.textAlign = 'left'; g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('K stays in the kernel · D to diffusion · U not covered', 34, yf);
-      return chips(g, B, S.parts.boundary.files, 30, yf + 14, W - 60, H - yf - 14 - 70, S, now, '#B69CFF', true);
+      g.textAlign = 'left';
     }
-    function drawInner(S) {   // the back shell's inner face: the records, small
+    /* 04 RENDERER: what it is, the parts left to it, the render contract it would read */
+    function drawRender(g, W, top, bot, S, B, now, files) {
+      const ds = leftD(S), fresh = S.boundaryT != null && S.t - S.boundaryT < 1500;
+      let y = top + 22;
+      g.textAlign = 'left'; g.font = FONT(500, 18); g.fillStyle = '#C9CED6';
+      y = wrap(g, 'The program that draws the finished look from the kernel’s state.', 34, y, W - 68, 26);
+      g.fillStyle = '#8B93A1'; y = wrap(g, 'This run does not call it: it hands over the render contract and the parts left to it.', 34, y + 6, W - 68, 26) + 18;
+      const fh = files.length ? 130 : 0;
+      if (!ds.length) {
+        g.fillStyle = '#4A5160'; g.font = FONT(500, 17);
+        wrap(g, S.els.length ? 'No part is left to it yet: the experiments of R5 find the parts whose every level gives the same result.' : EMPTY.render + '.', 34, y + 8, W - 68, 25);
+      } else {
+        g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('LEFT TO THE RENDERER · drawn only', 34, y); y += 14;
+        const rh = Math.max(40, Math.min(78, (bot - y - fh - 10) / ds.length));
+        ds.forEach(e => {
+          g.fillStyle = 'rgba(182,156,255,' + (fresh ? 0.2 : 0.12) + ')'; g.fillRect(30, y + 5, W - 60, rh - 10);
+          g.strokeStyle = 'rgba(182,156,255,.75)'; g.lineWidth = 1.5; g.strokeRect(30.5, y + 5.5, W - 61, rh - 11);
+          const f1 = Math.min(21, rh * 0.32);
+          g.fillStyle = '#E8E0FF'; g.font = FONT(600, f1); g.fillText(chipText(g, e.name, W - 120), 48, y + rh / 2 - (rh > 54 ? 4 : -f1 * 0.36));
+          if (rh > 54) { g.fillStyle = '#A99BD6'; g.font = FONT(500, Math.min(15, rh * 0.22)); g.fillText(chipText(g, (e.dimension ? e.dimension + ' · ' : '') + 'out of the kernel, drawn from the contract', W - 120), 48, y + rh / 2 + 18); }
+          y += rh;
+        });
+      }
+      return files.length ? zone(g, B, 'own', 'RENDER CONTRACT · what it would read', files, 30, bot - fh, W - 60, fh, S, now, '#B69CFF', true) : false;
+    }
+    function drawInner() {   // the back shell's inner face
       const I = L.inner, g = I.g, W = I.c.width, H = I.c.height;
       g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(8,10,13,.9)'; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#6E7684'; g.font = FONT(600, 22); g.textAlign = 'left'; g.fillText('RECORDS', 60, 150);
-      g.font = FONT(400, 16); g.fillStyle = '#4A5160'; g.fillText('docs · task card · README', 60, 178);
-      const B = L.back.userData; if (!B.rects) { B.rects = new Map(); B.flash = {}; }
-      chips(g, B, S.parts.records.files, 56, 200, W - 112, H - 360, S, performance.now() / 1000, '#A9B1BE', true);
-      lockup(g, W / 2, H - 110, 40, '#9AA1AC', 'center');
+      g.strokeStyle = 'rgba(139,226,52,.16)'; g.lineWidth = 2; g.strokeRect(70, 140, W - 140, H - 300);
+      lockup(g, W / 2, H / 2 + 10, 46, '#9AA1AC', 'center');
+      g.font = FONT(500, 15); g.fillStyle = '#4A5160'; g.textAlign = 'center'; g.fillText('NG-01 · THE CARTRIDGE SLOTS IN ABOVE', W / 2, H / 2 + 52);
       I.t.needsUpdate = true;
     }
     const wb = { units: Array.from({ length: 6 }, (_, i) => ({ x: 0.2 + 0.6 * ((i * 37) % 100) / 100, y: 0.2 + 0.6 * ((i * 61) % 100) / 100, a: i, team: i % 2 })) };
-    function drawLCD(S, now, state) {
-      const g = lcd.g, W = lcd.c.width, H = lcd.c.height, web = S.parts.web, built = web.files.some(f => f.path === 'dist/game.html' && f.dead == null);
+    function drawLCD(S, now, state) {   // the display on the screen's board
+      const g = lcd.g, W = lcd.c.width, H = lcd.c.height, scr = S.parts.screen;
       g.fillStyle = '#05080A'; g.fillRect(0, 0, W, H);
       if (state === 'wait') { g.fillStyle = '#4A5160'; g.font = FONT(600, 28); g.textAlign = 'center'; g.fillText('WAITING', W / 2, H / 2); return; }
-      if (!built) {
-        g.fillStyle = 'rgba(92,240,255,.06)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
-        g.fillStyle = '#5CF0FF'; g.font = FONT(700, 30); g.textAlign = 'left'; g.fillText(S.ms === 's01' ? 'STAGE 01' : 'NO SIGNAL', 28, 56);
-        g.font = FONT(500, 17); g.fillStyle = '#7A8292'; g.fillText(S.ms === 's01' ? 'the task card goes in' : 'the white-box page comes in R3', 28, 86);
-        if (web.files.length) { const B = L.screen.userData; if (!B.rects) { B.rects = new Map(); B.flash = {}; } chips(g, B, web.files, 24, 110, W - 48, H - 140, S, now, '#5CF0FF', true); }
+      if (!built(S)) {
+        g.fillStyle = 'rgba(255,255,255,.035)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
+        g.fillStyle = '#DDE2E8'; g.font = FONT(700, 30); g.textAlign = 'left'; g.fillText(S.ms === 's01' ? 'STAGE 01' : 'NO SIGNAL', 28, 56);
+        g.font = FONT(500, 17); g.fillStyle = '#7A8292'; g.fillText(S.ms === 's01' ? 'the task card goes in' : scr.live ? 'the white-box page is being written' : 'the white-box page comes in R3', 28, 86);
         return;
       }
       // a white-box at play: grey boxes for walls, rings for beacons, discs for units (an illustration, not the run's game)
@@ -915,7 +1008,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       });
       g.fillStyle = '#F2F4F7'; g.font = FONT(700, 22); g.textAlign = 'left'; g.fillText(S.done ? 'DELIVERED' : 'WHITE-BOX', 24, 44);
       g.font = FONT(500, 15); g.fillStyle = '#8B93A1'; g.textAlign = 'right';
-      const gh = web.files.find(f => f.path === 'dist/game.html');
+      const gh = scr.files.find(f => f.path === 'dist/game.html');
       g.fillText('dist/game.html · ' + F.fmtN(gh ? gh.lines : 0) + ' lines' + (S.done ? ' · boundary levels' : ''), W - 24, 44);
       g.textAlign = 'left'; g.fillStyle = '#4A5160'; g.fillText('illustration of a white-box, not the run’s game', 24, H - 18);
     }
@@ -927,19 +1020,17 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     function place(ex) {
       device.rotation.set(0.06 * V.turn, 1.0 * V.turn + V.yaw, 0); device.position.set(0, Math.sin(performance.now() / 1000 * 1.1) * 0.01, 0);
       for (const id of IDS) { const g = L[id]; g.position.set(0, 0, HOME[id] + ex * SLOT[id] * 1.75); g.rotation.set(0, -0.6 * V.fan * ex * (id === 'front' || id === 'back' ? 0.85 : 1), 0); g.scale.setScalar(1); }
-      L.cart.position.y = DH / 2 - 0.25 + 0.14 + (1 - V.cart) * 0.7;
+      L.card.position.y = DH / 2 - 0.25 + 0.14 + (1 - V.cart) * 0.7;
     }
     // pull a layer out to face the viewer, centred and tall enough to read
     const fP = new T.Vector3(), fQ = new T.Quaternion(), fS = new T.Vector3(), hP = new T.Vector3(), hQ = new T.Quaternion(), hS = new T.Vector3(), fM = new T.Matrix4(), fInv = new T.Matrix4(), fDir = new T.Vector3();
     function pullOut(id, k) {
-      const g = L[id], zf = 1.2, h = id === 'screen' ? LH * 1.25 : PH;
+      const g = L[id], zf = 1.2, h = PH;
       fDir.set(0, 0, 0.5).unproject(camera).sub(camera.position).normalize();
       fP.copy(camera.position).addScaledVector(fDir, (zf - camera.position.z) / fDir.z);
-      if (id === 'screen') fP.y -= SY * 0;
       const d = camera.position.z - zf, sc = 0.86 * 2 * d * Math.tan(camera.fov / 2 * Math.PI / 180) / h;
       fM.compose(fP, camera.quaternion, fS.set(sc, sc, sc)).premultiply(fInv.copy(device.matrixWorld).invert());
       fM.decompose(fP, fQ, fS);
-      if (id === 'screen') { tmpV.set(0, -SY, 0).multiplyScalar(sc).applyQuaternion(fQ); fP.add(tmpV); }
       hP.copy(g.position); hQ.copy(g.quaternion); hS.copy(g.scale);
       g.position.lerpVectors(hP, fP, k); g.quaternion.slerpQuaternions(hQ, fQ, k); g.scale.lerpVectors(hS, fS, k);
     }
@@ -997,7 +1088,10 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       device.updateMatrixWorld(true);
       if (V.focusShown && V.fk > 0.001) { pullOut(V.focusShown, V.fk); device.updateMatrixWorld(true); }
       // what shows
-      for (const id of BOARDS) L[id].visible = k > 0.02;
+      for (const id of BOARDS) {   // the layers fade as they slide into the shell (the screen stays: it is behind the window)
+        const f = id === 'screen' ? 1 : Math.max(ss(0.02, 0.3, k), V.focusShown === id ? V.fk : 0), B = L[id].userData;
+        L[id].visible = f > 0.01; B.plateM.opacity = (0.9 + 0.1 * (V.focusShown === id ? V.fk : 0)) * f; B.codeM.opacity = f; B.edgeM.opacity = f;
+      }
       const counts = S.roleCounts, pk = JSON.stringify(counts);
       if (pk !== printed) { printed = pk; printFront(counts); }
       for (const role in ROLE_BTN) {
@@ -1011,16 +1105,17 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       const changed = key !== lastKey; lastKey = key;
       for (const id of BOARDS) {
         const B = L[id].userData;
-        if (changed || B.anim > now) { const mv = drawBoard(id, S, P, now); if (mv) B.anim = now + 0.4; B.tx.t.needsUpdate = true; }
-        const pt = S.parts[id], hot = S.lastCommit && pt.at >= S.lastCommit.t - 1 && S.t - pt.at < 1800;
-        const flash = hot ? 0.5 + 0.5 * Math.sin(now * 6) : 0;
-        B.edgeM.color.set(F.PART[id].color).multiplyScalar(pt.files.length || (id === 'boundary' && S.els.length) ? 1.0 + 0.9 * flash : 0.35);
+        if (changed || B.moving || B.anim > now) { B.moving = drawBoard(id, S, P, now); B.tx.t.needsUpdate = true; }
+        const nD = leftD(S).length, hot = id === 'render' ? nD > 0 && S.boundaryT != null && S.t - S.boundaryT < 1500 : hotPart(id, S);
+        const flash = hot ? 0.5 + 0.5 * Math.sin(now * 6) : 0, lit = id === 'render' ? nD > 0 : S.parts[id].live > 0;
+        B.edgeM.color.set(id === 'cart' && S.done ? '#8BE234' : F.PART[id].color).multiplyScalar(lit ? 1.0 + 0.9 * flash : id === 'render' && S.parts.render.live ? 0.45 : 0.2);
         B.scan.visible = hot && k > 0.5; if (B.scan.visible) B.scan.position.y = PH / 2 - ((now * 0.5) % 1) * PH;
         if (hot && changed) B.anim = now + 2.6;
       }
-      if (changed || (L.screen.userData.anim || 0) > now || S.parts.web.files.some(f => f.path === 'dist/game.html')) { drawLCD(S, now, mode); lcd.t.needsUpdate = true; if (changed) L.screen.userData.anim = now + 1; }
-      if (changed) drawInner(S);
-      L.screenEdge.color.setHex(C.cyan).multiplyScalar(S.parts.web.files.length ? 0.9 + 0.6 * (S.lastCommit && S.parts.web.at >= S.lastCommit.t - 1 && S.t - S.parts.web.at < 1800 ? Math.abs(Math.sin(now * 6)) : 0) : 0.3);
+      const SB = L.screen.userData;
+      if (changed || (SB.lcdAnim || 0) > now || built(S)) { drawLCD(S, now, mode); lcd.t.needsUpdate = true; if (changed) SB.lcdAnim = now + 1; }
+      if (changed) drawInner();
+      L.screenEdge.color.setHex(C.white).multiplyScalar(S.parts.screen.live ? 0.9 + 0.6 * (hotPart('screen', S) ? Math.abs(Math.sin(now * 6)) : 0) : 0.3);
       shadow.position.set(0, -DH / 2 - 0.22, 0.1); shadow.scale.set(1.5 * (1 + k * 1.6), 0.8, 1);
       grid.position.set(0, -DH / 2 - 0.36, 0); grid.material.uniforms.t.value = now;
       renderer.render(scene, camera);
@@ -1034,12 +1129,12 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       return hit ? hit.object.userData.part : null;
     }
     function focus(id) {
-      if (id && !(BOARDS.includes(id) || id === 'screen')) id = null;
+      if (id && !BOARDS.includes(id)) id = null;
       if (V.focus === id) id = null;
       V.focus = id; if (id) V.focusShown = id;
     }
     function project(id, x, y) {   // a point on a layer, in canvas pixels (for the callouts)
-      const g = L[id === 'web' ? 'screen' : id === 'records' ? 'back' : id] || L.kernel;
+      const g = L[id] || L.kernel;
       tmpV.set(x, y, 0.01).applyMatrix4(g.matrixWorld).project(camera); const r = canvas.getBoundingClientRect();
       return { x: (tmpV.x + 1) / 2 * r.width, y: (1 - tmpV.y) / 2 * r.height };
     }
@@ -1056,10 +1151,11 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
 
 </script>
 <script>
-/* The Files view: the run directory as it stands at the moment shown, one column per part, every file with its size
-   and its latest change. A file the latest commit touched is lit, with what it gained or lost; the kernel's files
-   carry a lock once frozen; a deleted file stays struck for a while. Hover a file for its history; in a live run a
-   click opens it. */
+/* The Files view: the run directory as it stands at the moment shown, one column per layer of the game (cartridge,
+   rules, kernel, screen, renderer: fold.js), every file with its size and its latest change. A file the latest commit
+   touched is lit, with what it gained or lost; the kernel's files carry a lock once frozen; a deleted file stays
+   struck for a while. The harness, copied from the plugin, is folded into one line. Hover a file for its history; in
+   a live run a click opens it. */
 (function () {
   'use strict';
   const F = window.NGFold;
@@ -1068,40 +1164,59 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   window.NGFiles = function (root, opts) {
     opts = opts || {};
     const cols = {}, rows = new Map();
-    let shownIdx = null, folded = { harness: true };
+    let shownIdx = null, last = null;
+    const folded = {}, opened = new Set();
+    const FOLDABLE = { 'harness/': 'the method, copied from the plugin; read only' };
     root.innerHTML = '';
     for (const p of F.PARTS) {
       const c = document.createElement('section'); c.className = 'fcol'; c.dataset.part = p.id; c.style.setProperty('--c', p.color);
-      c.innerHTML = '<header><i></i><div><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></div><span class="n"></span><span class="st"></span></header><div class="rows"></div><p class="empty"></p>';
+      c.innerHTML = '<header><i></i><div><b>' + (p.n ? '<em>' + p.n + '</em> ' : '') + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></div><span class="n"></span><span class="st"></span></header><p class="note" hidden></p><div class="rows"></div><p class="empty"></p>';
       c.querySelector('header').addEventListener('click', () => { folded[p.id] = !folded[p.id]; c.classList.toggle('folded', !!folded[p.id]); });
       c.classList.toggle('folded', !!folded[p.id]);
-      root.appendChild(c); cols[p.id] = { el: c, rows: c.querySelector('.rows'), n: c.querySelector('.n'), st: c.querySelector('.st'), empty: c.querySelector('.empty') };
+      root.appendChild(c); cols[p.id] = { el: c, rows: c.querySelector('.rows'), n: c.querySelector('.n'), st: c.querySelector('.st'), empty: c.querySelector('.empty'), note: c.querySelector('.note') };
     }
-    const EMPTY = { web: 'the white-box page comes in R3', rules: 'rule cards come in R1', kernel: 'the kernel is written in R2', checks: 'tests from R0, expectations and rounds in R4', boundary: 'elements in R1, experiments in R5', records: 'the task card comes in Stage 01', harness: '' };
+    const EMPTY = { cart: 'the task card comes in Stage 01', rules: 'rule cards come in R1, their checks in R4', kernel: 'the kernel is written in R2; the experiments that set its levels run in R5',
+      screen: 'the white-box page comes in R3', render: 'the render contract comes in R3, the parts left to it in R5' };
 
     function update(S, P, live) {
       const key = S.idx + '|' + (live ? Object.keys(P.rec.wip || {}).length + ':' + S.t.toFixed(0) : '');
-      if (key === shownIdx) return; shownIdx = key;
+      if (key === shownIdx) return; shownIdx = key; last = [S, P, live];
       const seen = new Set();
       for (const p of F.PARTS) {
         const pt = S.parts[p.id], col = cols[p.id], mx = Math.max(1, ...pt.files.map(f => f.lines));
-        col.n.textContent = pt.files.length ? F.fmtN(pt.lines) + ' lines · ' + pt.files.filter(f => f.dead == null).length + ' files' : '';
-        const st = p.id === 'kernel' && S.freezeT != null ? 'frozen' : S.lastCommit && pt.at >= S.lastCommit.t - 1 && pt.files.length ? 'changed' : '';
+        col.n.textContent = pt.live ? F.fmtN(pt.lines) + (p.id === 'kernel' ? ' lines of code · ' : ' lines · ') + pt.live + (pt.live === 1 ? ' file' : ' files') : '';
+        const st = p.id === 'cart' && S.done ? 'sealed' : p.id === 'kernel' && S.freezeT != null ? 'frozen' : S.lastCommit && pt.at >= S.lastCommit.t - 1 && pt.files.length ? 'changed' : '';
+        if (p.id === 'render') {   // the parts left to the renderer are not files: they are named here
+          const ds = S.els.filter(e => e.cls === 'D').map(e => e.name);
+          col.note.hidden = !ds.length; col.note.textContent = ds.length ? 'Left to it, drawn only: ' + ds.join(', ') + '.' : '';
+        }
         col.st.textContent = st; col.st.className = 'st ' + st;
         col.empty.textContent = pt.files.length ? '' : EMPTY[p.id];
         col.el.classList.toggle('hot', st === 'changed');
-        const sorted = pt.files.slice().sort((a, b) => a.path < b.path ? -1 : 1);
+        // the layer's own work first (files at the top of the run directory before folders), then tests and checks, the
+        // boundary experiments, and the harness last
+        const RANK = { main: 0, tests: 1, checks: 1, boundary: 2, method: 3 }, sk = f => RANK[f.kind] + (f.path.includes('/') ? '1' + f.path : '0' + f.path);
+        const sorted = pt.files.slice().sort((a, b) => sk(a) < sk(b) ? -1 : 1);
         const dirOf = path => path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : './';
         let order = 0, lastDir = null;
         col.dirs = col.dirs || new Map();
         const usedDirs = new Set();
         sorted.forEach((f, i) => {
-          const dir = dirOf(f.path);
+          const top = f.path.includes('/') ? f.path.slice(0, f.path.indexOf('/') + 1) : '', can = FOLDABLE[top] != null, shut = can && !opened.has(top);
+          const dir = shut ? top : dirOf(f.path);
           if (dir !== lastDir) {
             lastDir = dir; usedDirs.add(dir);
-            let h = col.dirs.get(dir); if (!h) { h = document.createElement('div'); h.className = 'dir'; h.textContent = dir; col.dirs.set(dir, h); col.rows.appendChild(h); }
+            let h = col.dirs.get(dir);
+            if (!h) {
+              h = document.createElement('div'); h.className = 'dir'; col.dirs.set(dir, h); col.rows.appendChild(h);
+              if (can && dir === top) { h.classList.add('fold'); h.addEventListener('click', () => { if (opened.has(top)) opened.delete(top); else opened.add(top); shownIdx = null; if (last) update.apply(null, last); }); }
+            }
+            const n = can && dir === top ? sorted.filter(x => x.path.startsWith(top) && x.dead == null).length : 0;
+            const label = can && dir === top ? top + (shut ? '  ▸ ' + n + ' files · ' + FOLDABLE[top] : '  ▾') : dir;
+            if (h.textContent !== label) h.textContent = label;
             h.style.order = order++;
           }
+          if (shut) return;
           i = order++;
           seen.add(f.path);
           let r = rows.get(f.path);
@@ -1181,7 +1296,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   function showFile(f, open) {
     const pt = F.PART[f.part];
     side.hidden = false;
-    side.innerHTML = '<button class="x" aria-label="Close">×</button><div class="eb" style="color:' + pt.color + '">' + esc(pt.name) + '</div>' +
+    side.innerHTML = '<button class="x" aria-label="Close">×</button><div class="eb" style="color:' + pt.color + '">' + esc((pt.n ? 'Layer ' + pt.n + ' · ' : '') + pt.name) + '</div>' +
       '<h3 class="path">' + esc(f.path) + '</h3>' +
       '<div class="kv"><b>' + (f.dead != null ? 'deleted' : F.fmtN(f.lines) + ' lines') + '</b>' + (f.frozen ? '<span class="tag fr">frozen</span>' : '') + (f.wip ? '<span class="tag wip">not committed</span>' : '') + '</div>' +
       spark(f.hist, 276, 46) +
@@ -1191,18 +1306,34 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     side.querySelector('.x').onclick = () => hideSide(true);
     if (live && open) fetch('api/file?path=' + encodeURIComponent(f.path)).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { const pre = side.querySelector('.src'); if (pre) pre.textContent = t; }).catch(() => { const pre = side.querySelector('.src'); if (pre) pre.textContent = 'This file cannot be read here.'; });
   }
+  const SOURCE = { A: 'its open source code', code: 'its open source code', B: 'public material', public: 'public material', C: 'a design document', doc: 'a design document' };
   function showPart(id) {
-    const pid = id === 'screen' ? 'web' : id, meta = F.PART[pid], pt = S.parts[pid];
+    const meta = F.PART[id], pt = S.parts[id];
     if (!meta || !pt) return;
     side.hidden = false;
-    const top = pt.files.filter(f => f.dead == null).slice(0, 9);
+    const T = S.totals, r = rec.run || {}, li = s => '<li><span>' + s + '</span></li>';
+    const top = pt.files.filter(f => f.dead == null && f.kind !== 'method').slice(0, 9);
     let extra = '';
-    if (pid === 'boundary' && S.els.length) extra = '<p class="sm">' + S.totals.decided + ' of ' + S.els.length + ' elements decided · K ' + S.totals.K + ' · D ' + S.totals.D + ' · U ' + S.totals.U + '</p>';
-    if (pid === 'kernel' && S.freezeT != null) extra = '<p class="sm">Frozen ' + F.dur(S.freezeT) + ' into the run: from here the boundary experiments run on exactly this code.</p>';
-    side.innerHTML = '<button class="x" aria-label="Close">×</button><div class="eb" style="color:' + meta.color + '">' + esc(meta.sub) + '</div><h3>' + esc(meta.name) + '</h3>' +
-      '<p class="sm">' + esc(meta.hint) + '</p><div class="kv"><b>' + F.fmtN(pt.lines) + ' lines</b><span>' + pt.files.filter(f => f.dead == null).length + ' files</span></div>' +
-      spark((P.series[pid] || []).filter(p => p[0] <= S.t).concat([[S.t, pt.lines]]), 276, 46) + extra +
-      '<ul class="fl">' + top.map(f => '<li><span>' + esc(f.path) + '</span><b>' + F.fmtN(f.lines) + '</b></li>').join('') + '</ul>';
+    if (id === 'cart') extra = '<p class="sm">' + (r.game ? esc(r.game) + (SOURCE[r.source] ? ', rebuilt from ' + SOURCE[r.source] : '') + '.' : 'The task card is being written: the game, its version, what to rebuild.') +
+      (S.done ? ' <b>Sealed</b>: the game as one page, dist/game.html, every gate passed.' : '') + '</p>';
+    if (id === 'rules') extra = '<p class="sm">' + T.rules + ' rule cards' + (S.rounds.length ? ' · ' + S.rounds.length + (S.rounds.length === 1 ? ' round' : ' rounds') + ' of checks' : '') +
+      (S.passed.has('r4') ? ' · every rule has an expectation, or a written reason' : '') + '.</p>';
+    if (id === 'kernel') {
+      if (S.freezeT != null) extra += '<p class="sm">Frozen ' + F.dur(S.freezeT) + ' into the run: from here the experiments run on exactly this code.</p>';
+      const inK = S.els.filter(e => e.cls !== 'D');
+      if (inK.length) extra += '<p class="sm">' + inK.length + ' parts of the game in the kernel' + (T.decided ? ': ' + T.simpler + ' run simpler than full detail, ' + (T.K - T.simpler) + ' need full detail' + (T.U ? ', ' + T.U + ' kept to be safe' : '') : ', all at full detail until the experiments (R5)') + '.</p>';
+    }
+    if (id === 'screen') extra = '<p class="sm">' + (S.parts.screen.files.some(f => f.path === 'dist/game.html' && f.dead == null) ? 'Built: dist/game.html, one page you can play.' : 'Not built yet: the page is built to dist/game.html in R3.') + '</p>';
+    if (id === 'render') {
+      const ds = S.els.filter(e => e.cls === 'D');
+      extra = '<p class="sm">This run does not call the renderer. It hands over the render contract and the parts left to it.</p>' +
+        (ds.length ? '<div class="eb" style="color:' + meta.color + ';margin-top:12px">Left to it · drawn only</div><ul class="fl">' + ds.map(e => li(esc(e.name) + (e.dimension ? ' <em>' + esc(e.dimension) + '</em>' : ''))).join('') + '</ul>'
+          : '<p class="sm dim">No part is left to it yet: the experiments of R5 find the parts whose every level gives the same result.</p>');
+    }
+    side.innerHTML = '<button class="x" aria-label="Close">×</button><div class="eb" style="color:' + (id === 'cart' && S.done ? 'var(--green)' : meta.color) + '">' + esc(meta.n ? 'Layer ' + meta.n : 'Cartridge') + ' · ' + esc(meta.sub) + '</div><h3>' + esc(meta.name) + '</h3>' +
+      '<p class="sm">' + esc(meta.hint.replace(/^./, c => c.toUpperCase())) + '.</p><div class="kv"><b>' + F.fmtN(pt.lines) + (id === 'kernel' ? ' lines of code' : ' lines') + '</b><span>' + pt.live + ' files</span></div>' +
+      spark((P.series[id] || []).filter(q => q[0] <= S.t).concat([[S.t, pt.lines]]), 276, 46) + extra +
+      (top.length ? '<ul class="fl">' + top.map(f => '<li><span>' + esc(f.path) + '</span><b>' + F.fmtN(f.lines) + '</b></li>').join('') + '</ul>' : '');
     side.querySelector('.x').onclick = () => { if (dev) dev.focus(null); hideSide(true); };
   }
 
@@ -1237,9 +1368,9 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     const T = S.totals;
     $('#legend').innerHTML = [
       '<span><i class="c-files"></i>Files <b>' + T.files + '</b></span>',
-      '<span><i class="c-kernel"></i>Kernel <b>' + F.fmtN(T.kernel) + '</b> lines</span>',
       '<span><i class="c-rules"></i>Rule cards <b>' + T.rules + '</b></span>',
-      S.els.length ? '<span><i class="c-el"></i>Elements <b class="k">K ' + T.K + '</b> <b class="d">D ' + T.D + '</b> <b class="u">U ' + T.U + '</b>' + (T.decided < S.els.length ? ' <em>' + (S.els.length - T.decided) + ' open</em>' : '') + '</span>' : '',
+      '<span><i class="c-kernel"></i>Kernel <b>' + F.fmtN(T.kernel) + '</b> lines</span>',
+      S.els.length ? '<span><i class="c-el"></i>Parts <b class="k">' + (S.els.length - T.D) + '</b> in the kernel' + (T.simpler ? ' (' + T.simpler + ' simpler)' : '') + ' · <b class="d">' + T.D + '</b> to the renderer' + (T.U ? ' · <b class="u">' + T.U + '</b> kept to be safe' : '') + (T.decided < S.els.length ? ' <em>' + (S.els.length - T.decided) + ' open</em>' : '') + '</span>' : '',
       '<span><i class="c-roles' + (S.roles.length ? ' on' : '') + '"></i>Role sessions <b>' + S.roles.length + '</b> at work</span>',
     ].join('');
     $('#pct').textContent = Math.floor(S.pct) + '%';
@@ -1268,12 +1399,10 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     if (!dev || view !== 'visual' || !c || age > (live ? 3600 : 1500) || (dev.focused) || S.ms === 's01' || S.done) { co.style.opacity = 0; lead.style.opacity = 0; return; }
     const by = {}; for (const p in c.files) { const id = F.partOf(p); const f = S.files.get(p); by[id] = (by[id] || 0) + Math.abs(f ? f.d : 1) + 1; }
     let best = Object.keys(by).sort((a, b) => by[b] - by[a])[0];
-    const layer = best === 'web' ? 'screen' : best === 'records' || best === 'harness' ? 'back' : best;
-    const y = layer === 'screen' ? 0.4 + 0.33 : 0.73;
-    const a = dev.project(layer, 0, y), W = cv.clientWidth;
+    const a = dev.project(best, 0, 0.73), W = cv.clientWidth;
     if (co.dataset.sha !== c.sha) {
       co.dataset.sha = c.sha;
-      co.innerHTML = '<b style="color:' + F.PART[best].color + '">' + esc(F.PART[best].name) + '</b><span>' + esc(c.subject) + '</span><em>+' + c.add + ' −' + c.del + ' · ' + esc(c.sha) + '</em>';
+      co.innerHTML = '<b style="color:' + F.PART[best].color + '">' + esc((F.PART[best].n ? F.PART[best].n + ' ' : '') + F.PART[best].name) + '</b><span>' + esc(c.subject) + '</span><em>+' + c.add + ' −' + c.del + ' · ' + esc(c.sha) + '</em>';
       co.classList.remove('in'); void co.offsetWidth; co.classList.add('in');
     }
     const fade = Math.max(0, Math.min(1, 1 - (age - (live ? 3000 : 1100)) / 400));
@@ -1292,9 +1421,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     cv.addEventListener('pointerup', e => {
       if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
       const id = dev.pick(e.clientX, e.clientY);
-      const layer = id === 'web' ? 'screen' : id;
-      if (layer && ['rules', 'kernel', 'checks', 'boundary', 'screen'].includes(layer)) { dev.focus(layer); if (dev.focused) showPart(layer); else hideSide(true); }
-      else if (id === 'records') showPart('records');
+      if (id && F.PART[id]) { dev.focus(id); if (dev.focused) showPart(id); else hideSide(true); }
       else { dev.focus(null); hideSide(true); }
     });
     let hv = 0;
