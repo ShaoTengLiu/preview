@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>nanogame · run page</title>
-<meta name="description" content="A nanogame run as it happens: the game's five layers inside the handheld (cartridge, rules, kernel, screen, renderer), every file, every gate and check.">
+<meta name="description" content="A nanogame run as it happens: the game's five layers inside the handheld (cartridge, rules, kernel, screen, renderer), every file, every gate and check, and the footage the renderer paints after R6.">
 <meta name="theme-color" content="#050607">
 <style>
 /* The run page: the project page's family (the dark ground, the green, violet for what diffusion paints, Source
@@ -45,7 +45,7 @@ html.live .rbar,html.embed .rbar{display:none}
 .rb-s input{width:100%;accent-color:var(--green);height:4px;margin:0;cursor:pointer}
 .ticks{position:absolute;inset:auto 0 0 0;height:8px;pointer-events:none}
 .ticks b{position:absolute;bottom:0;width:2px;height:7px;margin-left:-1px;border-radius:1px;background:var(--green);opacity:.75}
-.ticks b.no{background:var(--red)}
+.ticks b.no{background:var(--red)}.ticks b.r{background:var(--violet)}.ticks b.r.no{background:var(--red)}
 .rb-c{font-family:var(--mono);color:var(--ink);white-space:nowrap;min-width:150px}
 .rb-sp{display:flex;align-items:center;gap:6px;color:var(--ink-3);white-space:nowrap}
 .rb-sp select{border:1px solid var(--line-3);border-radius:7px;padding:3px 6px;background:var(--panel);color:var(--ink)}
@@ -104,6 +104,9 @@ html.live .rbar,html.embed .rbar{display:none}
 .fcol .st{grid-row:1;grid-column:3;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:5px}
 .fcol .st.changed{color:#BFE6FF;border:1px solid rgba(92,200,255,.5)}
 .fcol .st.frozen{color:var(--ink);border:1px solid rgba(242,244,247,.45)}.fcol .st.sealed{color:var(--green);border:1px solid rgba(139,226,52,.5)}
+.rr{margin-top:6px;padding-bottom:6px;border-top:1px dashed color-mix(in srgb,var(--violet) 35%,transparent)}.rr-h{color:#CFC3FF}.rr-h b{font-weight:500;color:var(--ink-3);margin-left:4px}
+.rr .frow .nm em{font-style:normal;color:var(--ink-3)}.rr .frow.dlv{color:#E3DAFF}html.live .rr .frow.dlv{cursor:pointer}.rr .frow .bar i{background:color-mix(in srgb,var(--violet) 70%,transparent)}
+.side video.film{display:block;width:100%;margin:10px 0 4px;border-radius:8px;border:1px solid var(--line-3);background:#000}.side .sm a{color:#D9CFFF}
 .fcol .note{margin:0;padding:9px 13px 0;font-size:12.5px;line-height:1.45;color:#CFC3FF}
 .fcol .st:empty{display:none}
 .fcol.folded .rows,.fcol.folded .empty{display:none}
@@ -137,7 +140,7 @@ html.live .frow{cursor:pointer}
 .side .sm{font-size:12.5px;color:var(--ink-2);margin:8px 0}.side .dim{color:var(--ink-3)}
 .side .subj{font-size:13px;color:var(--ink);margin:6px 0;padding-left:10px;border-left:2px solid var(--line-3)}
 .spk{display:block;margin:6px 0}.spk polyline{fill:none;stroke:var(--green);stroke-width:1.6}
-.fl{list-style:none;margin:10px 0 0;padding:0;font:500 12px var(--mono)}.fl li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2)}.fl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl li b{color:var(--ink-3);font-weight:500}
+.fl{list-style:none;margin:10px 0 0;padding:0;font:500 12px var(--mono)}.fl li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2)}.fl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl li b{color:var(--ink-3);font-weight:500}.fl a{color:#D9CFFF;text-decoration:underline;text-decoration-color:rgba(182,156,255,.45);text-underline-offset:2px}.fl a:hover{color:#fff}
 .src{margin:10px 0 0;padding:10px;max-height:46vh;overflow:auto;background:#06080a;border:1px solid var(--line-2);border-radius:8px;font:12px/1.5 var(--mono);color:var(--ink-2);white-space:pre}
 
 /* ---------- foot: the sentence, the counts, the bar ---------- */
@@ -153,7 +156,7 @@ html.live .frow{cursor:pointer}
 .legend{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;font:500 12px var(--mono);color:var(--ink-3)}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.legend b{color:var(--ink);font-weight:600}.legend b.k{color:var(--green)}.legend b.d{color:var(--violet)}.legend b.u{color:var(--amber)}.legend em{font-style:normal;color:var(--blue)}
 .legend i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
-.legend i.c-kernel{background:var(--green)}.legend i.c-rules{background:var(--green-2)}.legend i.c-el{background:var(--violet)}.legend i.c-files{background:var(--ink-2)}.legend i.c-roles{background:var(--mute)}.legend i.c-roles.on{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.legend i.c-kernel{background:var(--green)}.legend i.c-rules{background:var(--green-2)}.legend i.c-el{background:var(--violet)}.legend i.c-files{background:var(--ink-2)}.legend i.c-roles{background:var(--mute)}.legend i.c-roles.on{background:var(--blue);box-shadow:0 0 8px var(--blue)}.legend i.c-render{background:var(--violet)}.legend i.c-render.on{box-shadow:0 0 8px var(--violet);animation:beat 1.6s ease-in-out infinite}
 .pct{font:400 30px/1 var(--serif);min-width:64px;text-align:right}
 .bar{display:flex;gap:4px}
 .bar .seg{min-width:0}
@@ -162,6 +165,9 @@ html.live .frow{cursor:pointer}
 .bar .seg.done .tr i{background:var(--green)}
 .bar .seg.on .tr i{background:var(--blue);box-shadow:0 0 12px var(--blue)}
 .bar .seg.blocked .tr i{background:var(--amber)}
+.bar .gap{flex:0 0 14px;position:relative}.bar .gap::before{content:"";position:absolute;left:6px;top:-2px;width:2px;height:9px;border-radius:1px;background:var(--line-3)}
+.bar .seg.rnd .tr i{background:color-mix(in srgb,var(--violet) 55%,transparent)}.bar .seg.rnd.done .tr i{background:var(--violet)}.bar .seg.rnd.on .tr i{background:var(--violet);box-shadow:0 0 12px var(--violet)}
+.bar .seg.rnd span{color:color-mix(in srgb,var(--violet) 55%,var(--mute))}.bar .seg.rnd.on span{color:#E3DAFF}
 .bar .tr u{position:absolute;top:0;width:3px;height:100%;background:var(--red);box-shadow:0 0 6px var(--red)}
 .bar .seg span{display:block;margin-top:7px;font:500 11.5px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .bar .seg span em{font-style:normal}
@@ -204,6 +210,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   <span class="pill wait" id="pill"><i></i><span>Waiting</span></span>
   <span class="elapsed mono" id="elapsed"></span>
   <span class="grow"></span>
+  <a class="btn" id="watch" href="#" target="_blank" rel="noopener" hidden>Watch the footage <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg></a>
   <a class="btn" id="playbuild" href="game" target="_blank" rel="noopener" hidden>Play the build <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
 </header>
 
@@ -229,7 +236,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   <div class="bar" id="bar"></div>
 </footer>
 
-<script>window.NG_RECORD={"schema":1,"kind":"nanogame-run","illustrative":true,"live":false,"note":"A dry run: a scripted nanogame run in the reader's own format. No nanogame run produced it.","milestones":[{"id":"s01","name":"Stage 01","title":"Choose the game","weight":2},{"id":"r0","name":"R0","title":"Environment","weight":4},{"id":"r1","name":"R1","title":"Research","weight":12},{"id":"r2","name":"R2","title":"Reference kernel","weight":13},{"id":"r3","name":"R3","title":"Web white-box","weight":8},{"id":"r4","name":"R4","title":"Verify","weight":26},{"id":"r5","name":"R5","title":"Boundary","weight":30},{"id":"r6","name":"R6","title":"Deliver","weight":5}],"run":{"dir":"beacon","game":"BEACON v1, 3v3 against the computer","source":"doc","agent":"claude","model":"claude-fable-5-2","unattended":true,"phase":"done","lang":"en","freeze_globs":["src/kernel/**","data/**"],"game_html":1},"t0":1764838800,"now":104460,"events":[{"t":0,"type":"commit","sha":"52e6b43","subject":"nanogame: initialize run for BEACON v1, 3v3 against the computer (source=doc)","files":{"ENV.md":24,"spec/beacon-design.md":186,"harness/HARNESS.md":560,"harness/source-C.md":94,"harness/checklists/common.md":128,"harness/checklists/boundary.md":86,"docs/STATUS.md":1,"docs/DECISIONS.md":6,"docs/PROGRESS.md":6,"docs/SOURCES.md":6,"docs/VERIFY.md":6,"docs/HANDOFF.md":8},"add":1111,"del":0},{"t":30,"type":"status","word":"RUNNING","ms":"stage01","text":"Stage 01: reading the design document"},{"t":360,"type":"commit","sha":"b6a3a45","subject":"Stage 01: task card, clean-room rules; source C (design document), version v1, 3v3","files":{"DEV_SPEC.md":148,"docs/DECISIONS.md":20,"docs/STATUS.md":1},"add":163,"del":1},{"t":380,"type":"status","word":"RUNNING","ms":"r0","text":"R0: repository, tests and build"},{"t":720,"type":"commit","sha":"1c5c7fd","subject":"R0: skeleton, test runner, build","files":{"package.json":28,"test/run.js":64,"build.js":52,"src/kernel/index.js":14,"src/web/index.html":22,"README.md":18},"add":198,"del":0},{"t":1140,"type":"commit","sha":"5d9dc9f","subject":"R0: commands declared; headless run of an empty match","files":{"src/kernel/index.js":32,"test/kernel/smoke.test.js":26,"docs/PROGRESS.md":15},"add":53,"del":0},{"t":1260,"type":"gate","gate":"r0","ok":true,"fails":[],"nfails":0},{"t":1264,"type":"tag","name":"r0"},{"t":1320,"type":"status","word":"RUNNING","ms":"r1","text":"R1: rule cards from the design document"},{"t":1860,"type":"commit","sha":"f8e25d9","subject":"R1: rule cards for units, combat, movement","files":{"rules/units.md":84,"rules/combat.md":122,"rules/movement.md":72,"docs/SOURCES.md":24},"add":296,"del":0},{"t":2520,"type":"commit","sha":"91e74ef","subject":"R1: rule cards for beacons, vision, the win, the computer","files":{"rules/beacons.md":96,"rules/vision.md":64,"rules/win.md":34,"rules/ai.md":76,"rules/unknowns.md":22,"docs/OPEN_QUESTIONS.md":31},"add":323,"del":0},{"t":3300,"type":"commit","sha":"36f675c","subject":"R1: 11 elements and their level ladders","files":{"boundary/elements.md":146,"boundary/LEVELS.md":62},"add":208,"del":0},{"t":3780,"type":"commit","sha":"7b0d549","subject":"R1: version locked (v1 of the design document); open questions answered from the document","files":{"DEV_SPEC.md":154,"docs/OPEN_QUESTIONS.md":43,"docs/DECISIONS.md":29},"add":28,"del":1},{"t":3960,"type":"gate","gate":"r1","ok":true,"fails":[],"nfails":0},{"t":3964,"type":"tag","name":"r1"},{"t":4020,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the reference kernel, every rule at its reference level"},{"t":4680,"type":"commit","sha":"11e20b8","subject":"R2: state, seeded random, units","files":{"src/kernel/state.js":168,"src/kernel/rng.js":41,"src/kernel/units.js":212,"data/units.json":96},"add":517,"del":0},{"t":5400,"type":"commit","sha":"3d9c172","subject":"R2: movement and walls","files":{"src/kernel/move.js":286,"data/map.json":154,"test/kernel/move.test.js":88},"add":528,"del":0},{"t":6060,"type":"commit","sha":"1738f7d","subject":"R2: shots, hits, knockback","files":{"src/kernel/combat.js":344,"test/kernel/combat.test.js":112},"add":456,"del":0},{"t":6720,"type":"commit","sha":"9d116ec","subject":"R2: beacons and the capture timer","files":{"src/kernel/beacon.js":176,"test/kernel/beacon.test.js":74},"add":250,"del":0},{"t":7260,"type":"commit","sha":"7cad4a2","subject":"R2: line of sight and fog","files":{"src/kernel/sight.js":238,"test/kernel/sight.test.js":66},"add":304,"del":0},{"t":7740,"type":"commit","sha":"d3ac94a","subject":"R2: the computer player; step() ties it together","files":{"src/kernel/ai.js":302,"src/kernel/step.js":128,"src/kernel/index.js":58},"add":456,"del":0},{"t":8040,"type":"commit","sha":"f28c105","subject":"R2: a switch for every level of every element; usage counts","files":{"src/kernel/levels.js":154,"data/levels.json":118,"verify/API.md":92,"src/kernel/combat.js":366,"src/kernel/move.js":304},"add":425,"del":21},{"t":8280,"type":"gate","gate":"r2","ok":false,"fails":["- boundary/elements.md: E06 has no L0 -> add the coarsest level (none) to its ladder","- test failed: test/kernel/sight.test.js (2 of 9) -> fix the kernel or the test"],"nfails":2},{"t":8340,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the gate refused the tag (2 things missing); fixing them"},{"t":8760,"type":"commit","sha":"93bd04c","subject":"R2: E06 gets L0; sight on a wall corner fixed","files":{"boundary/elements.md":150,"src/kernel/sight.js":252,"test/kernel/sight.test.js":78},"add":51,"del":21},{"t":9000,"type":"gate","gate":"r2","ok":true,"fails":[],"nfails":0},{"t":9004,"type":"tag","name":"r2"},{"t":9060,"type":"status","word":"RUNNING","ms":"r3","text":"R3: the white-box web page"},{"t":9780,"type":"commit","sha":"95e60af","subject":"R3: canvas white-box, input","files":{"src/web/main.js":236,"src/web/draw.js":318,"src/web/input.js":118},"add":672,"del":0},{"t":10680,"type":"commit","sha":"758cda1","subject":"R3: HUD, level switcher, render contract","files":{"src/web/hud.js":164,"src/web/tiers.js":92,"src/web/contract.js":76},"add":332,"del":0},{"t":11340,"type":"commit","sha":"1cb1e29","subject":"R3: single-file build; play kit for the players","files":{"dist/game.html":3412,"dist/game.manifest.json":9,"verify/play-kit/README.md":44,"verify/play-kit/start.sh":12},"add":3477,"del":0},{"t":11580,"type":"gate","gate":"r3","ok":true,"fails":[],"nfails":0},{"t":11584,"type":"tag","name":"r3"},{"t":11640,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 1 of self-verification"},{"t":11760,"type":"role_start","id":"role-0001","role":"verifier"},{"t":14040,"type":"role_end","id":"role-0001","role":"verifier","exit":0,"cost":2.94},{"t":14160,"type":"commit","sha":"1becd7b","subject":"R4: expectations from the rule cards (verifier)","files":{"verify/expectations/combat.jsonl":212,"verify/expectations/beacons.jsonl":146,"verify/expectations/movement.jsonl":118,"verify/expectations/vision.jsonl":92,"verify/expectations/win.jsonl":38},"add":606,"del":0},{"t":14400,"type":"role_start","id":"role-0002","role":"player"},{"t":14520,"type":"role_start","id":"role-0003","role":"player"},{"t":14760,"type":"role_start","id":"role-0004","role":"auditor"},{"t":17400,"type":"role_end","id":"role-0004","role":"auditor","exit":0,"cost":1.49},{"t":17760,"type":"role_end","id":"role-0003","role":"player","exit":0,"cost":0.75},{"t":18480,"type":"role_end","id":"role-0002","role":"player","exit":0,"cost":1.85},{"t":18840,"type":"commit","sha":"9227665","subject":"R4 round 1: 4 new P0/P1 (shots through wall corners, capture while dead, ...)","files":{"verify/rounds/1.json":38,"docs/VERIFY.md":28},"add":60,"del":0},{"t":18840,"type":"round","n":1,"newP0P1":4,"issues":4,"roles":4},{"t":18960,"type":"status","word":"RUNNING","ms":"r4","text":"R4: fixing round 1's 4 issues"},{"t":20160,"type":"commit","sha":"d0eda82","subject":"R4: one wall test for shots and sight (was two)","files":{"src/kernel/sight.js":188,"src/kernel/combat.js":335,"src/kernel/geom.js":58,"test/regress/r1-walls.test.js":40},"add":124,"del":121},{"t":21360,"type":"commit","sha":"3e44158","subject":"R4: the dead cannot capture; timer resets on contest","files":{"src/kernel/beacon.js":188,"test/regress/r1-capture.test.js":34},"add":56,"del":10},{"t":22560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 2: 2 players, an auditor and an adversary are checking the game"},{"t":22560,"type":"role_start","id":"role-0005","role":"player"},{"t":22680,"type":"role_start","id":"role-0006","role":"player"},{"t":22800,"type":"role_start","id":"role-0007","role":"auditor"},{"t":22920,"type":"role_start","id":"role-0008","role":"adversary"},{"t":26040,"type":"role_end","id":"role-0007","role":"auditor","exit":0,"cost":0.89},{"t":26760,"type":"role_end","id":"role-0005","role":"player","exit":0,"cost":0.67},{"t":27360,"type":"role_end","id":"role-0008","role":"adversary","exit":0,"cost":0.65},{"t":31560,"type":"role_end","id":"role-0006","role":"player","exit":"timeout","cost":1.89},{"t":31800,"type":"commit","sha":"1012f03","subject":"R4 round 2: 2 new P1 (turn rate ignores slow, units stack on a beacon)","files":{"verify/rounds/2.json":31,"docs/VERIFY.md":40},"add":45,"del":2},{"t":31800,"type":"round","n":2,"newP0P1":2,"issues":2,"roles":4},{"t":33240,"type":"commit","sha":"9e7769b","subject":"R4: movement's two collision passes become one","files":{"src/kernel/move.js":252,"src/kernel/geom.js":77,"test/regress/r2-stack.test.js":28},"add":65,"del":70},{"t":33840,"type":"commit","sha":"be2eb15","subject":"R4: slow applies to turning","files":{"src/kernel/units.js":218,"src/kernel/move.js":261},"add":36,"del":21},{"t":35160,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 3"},{"t":35160,"type":"role_start","id":"role-0009","role":"player"},{"t":35340,"type":"role_start","id":"role-0010","role":"player"},{"t":35460,"type":"role_start","id":"role-0011","role":"auditor"},{"t":38100,"type":"role_end","id":"role-0011","role":"auditor","exit":0,"cost":1.61},{"t":38640,"type":"role_end","id":"role-0009","role":"player","exit":0,"cost":1.78},{"t":39000,"type":"role_end","id":"role-0010","role":"player","exit":0,"cost":2.42},{"t":39360,"type":"commit","sha":"fc66a78","subject":"R4 round 3: clean (no new P0/P1)","files":{"verify/rounds/3.json":22},"add":22,"del":0},{"t":39360,"type":"round","n":3,"newP0P1":0,"issues":0,"roles":3},{"t":40560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 4; one clean round so far"},{"t":40560,"type":"role_start","id":"role-0012","role":"player"},{"t":40680,"type":"role_start","id":"role-0013","role":"auditor"},{"t":40800,"type":"role_start","id":"role-0014","role":"verifier"},{"t":42960,"type":"role_end","id":"role-0014","role":"verifier","exit":0,"cost":2.47},{"t":43260,"type":"role_end","id":"role-0013","role":"auditor","exit":0,"cost":1.18},{"t":43680,"type":"role_end","id":"role-0012","role":"player","exit":0,"cost":1.58},{"t":44160,"type":"commit","sha":"b2f14c9","subject":"R4 round 4: clean","files":{"verify/rounds/4.json":24,"verify/expectations/ai.jsonl":44},"add":68,"del":0},{"t":44160,"type":"round","n":4,"newP0P1":0,"issues":0,"roles":3},{"t":45060,"type":"commit","sha":"d7a2ea2","subject":"R4: freeze the kernel and data","files":{"boundary/FREEZE.json":34},"add":34,"del":0},{"t":45060,"type":"freeze"},{"t":45540,"type":"gate","gate":"r4","ok":false,"fails":["- R-AI-4, R-WIN-3 are named by no expectation -> add one, or waive it in docs/VERIFY.md"],"nfails":1},{"t":45600,"type":"status","word":"RUNNING","ms":"r4","text":"R4: the gate refused the tag (2 rules uncovered); adding expectations"},{"t":46500,"type":"commit","sha":"930d6ea","subject":"R4: expectations for R-AI-4; R-WIN-3 waived (a draw cannot happen in v1)","files":{"verify/expectations/ai.jsonl":50,"docs/VERIFY.md":45},"add":12,"del":1},{"t":46740,"type":"gate","gate":"r4","ok":true,"fails":[],"nfails":0},{"t":46744,"type":"tag","name":"r4"},{"t":50760,"type":"status","word":"RUNNING","ms":"r5","text":"R5: registering the plan before any result"},{"t":51960,"type":"commit","sha":"5cdd205","subject":"R5: probe plan registered (11 elements, 4 policies, 2 looks)","files":{"boundary/PROBE_PLAN.md":118},"add":118,"del":0},{"t":53760,"type":"commit","sha":"9673472","subject":"R5: policies: baselines and exploits; pairing matrix","files":{"boundary/policies/baseline-easy.js":64,"boundary/policies/baseline-hard.js":112,"boundary/policies/exploit-corners.js":58,"boundary/policies/exploit-beacon-dance.js":71,"boundary/policies/MATRIX.md":40},"add":345,"del":0},{"t":56160,"type":"commit","sha":"7ebff20","subject":"R5: pilot (not counted)","files":{"boundary/results/pilot/summary.md":36,"boundary/results/RUNS.md":14},"add":50,"del":0},{"t":57960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: formal experiments, look 1 of 2"},{"t":65160,"type":"commit","sha":"babced2","subject":"R5: 2 elements decided (E06, E09)","files":{"boundary/results/cells.jsonl":96,"boundary/results/RUNS.md":20,"boundary/boundary.json":56},"add":159,"del":1},{"t":65161,"type":"boundary","elements":{"E01":{"boundary":"L2","class":""},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L2","class":""},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L1","class":""},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72360,"type":"commit","sha":"faecbd3","subject":"R5: 3 elements decided (E01, E08, E03)","files":{"boundary/results/cells.jsonl":206,"boundary/results/RUNS.md":26,"boundary/boundary.json":72},"add":144,"del":12},{"t":72361,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72480,"type":"status","word":"RUNNING","ms":"r5","text":"R5: 5 of 11 elements decided; look 2 of 2 running"},{"t":79560,"type":"commit","sha":"7b0a18e","subject":"R5: 3 elements decided (E02, E04, E10)","files":{"boundary/results/cells.jsonl":330,"boundary/results/RUNS.md":32,"boundary/boundary.json":88},"add":152,"del":6},{"t":79561,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":""}}},{"t":86760,"type":"commit","sha":"feeacbe","subject":"R5: 3 elements decided (E05, E07, E11)","files":{"boundary/results/cells.jsonl":468,"boundary/results/RUNS.md":38,"boundary/boundary.json":104},"add":168,"del":8},{"t":86761,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L1","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":87960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: combined check and the adversary's search"},{"t":88260,"type":"role_start","id":"role-0015","role":"adversary"},{"t":88440,"type":"role_start","id":"role-0016","role":"adversary"},{"t":92460,"type":"role_end","id":"role-0015","role":"adversary","exit":0,"cost":1.67},{"t":93960,"type":"role_end","id":"role-0016","role":"adversary","exit":0,"cost":0.5},{"t":94560,"type":"commit","sha":"92b1d3f","subject":"R5: the adversary finds a turning exploit at L1: E05 back to L2","files":{"boundary/results/cells.jsonl":510,"boundary/results/adversary.md":58,"boundary/boundary.json":108},"add":116,"del":12},{"t":94620,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":97560,"type":"commit","sha":"da02135","subject":"R5: combined check passes; visibility and appearance checks","files":{"boundary/results/combined.md":34,"boundary/results/visibility.md":28,"boundary/results/appearance.md":22},"add":84,"del":0},{"t":99960,"type":"commit","sha":"5712424","subject":"R5: BOUNDARY.md","files":{"boundary/BOUNDARY.md":164,"boundary/boundary.json":146},"add":207,"del":5},{"t":100320,"type":"gate","gate":"r5","ok":true,"fails":[],"nfails":0},{"t":100324,"type":"tag","name":"r5"},{"t":100560,"type":"status","word":"RUNNING","ms":"r6","text":"R6: the page runs at the boundary levels by default"},{"t":102060,"type":"commit","sha":"9474031","subject":"R6: white-box defaults to the boundary levels (reference one switch away)","files":{"src/web/tiers.js":110,"src/web/draw.js":292,"dist/game.html":3371},"add":296,"del":345},{"t":103860,"type":"commit","sha":"d70820f","subject":"R6: README, retro","files":{"README.md":96,"docs/RETRO.md":124,"docs/HANDOFF.md":38},"add":233,"del":1},{"t":104280,"type":"gate","gate":"r6","ok":true,"fails":[],"nfails":0},{"t":104284,"type":"tag","name":"r6"},{"t":104400,"type":"status","word":"DONE","ms":"r6","text":"Delivered: of 11 parts, 8 stay in the kernel (4 run simpler, 1 kept to be safe) and 3 are left to the renderer"}],"elements":[{"id":"E01","name":"unit hit shape","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","circle","capsule"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E02","name":"wall shape","dimension":"scene and terrain","levels":["L0","L1","L2","L3"],"level_names":["none","grid cells","boxes","polygons"],"reference":"L3","boundary":"L2","class":"K"},{"id":"E03","name":"beacon zone","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","square","circle"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E04","name":"shot travel","dimension":"time","levels":["L0","L1","L2"],"level_names":["instant","fixed speed","speed and drop"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E05","name":"turn rate","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["instant","capped","accelerated"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E06","name":"knockback","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["none","fixed push","impulse"],"reference":"L2","boundary":"L0","class":"D"},{"id":"E07","name":"line of sight","dimension":"sight and information","levels":["L0","L1","L2"],"level_names":["none","grid","ray cast"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E08","name":"fog edge","dimension":"sight and information","levels":["L0","L1"],"level_names":["hard","soft"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E09","name":"muzzle flash","dimension":"sight and information","levels":["L0","L1"],"level_names":["none","flash"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E10","name":"capture timer","dimension":"rule state","levels":["L0","L1"],"level_names":["1 s steps","every tick"],"reference":"L1","boundary":"L1","class":"K"},{"id":"E11","name":"bodies block shots","dimension":"scene and terrain","levels":["L0","L1"],"level_names":["no","yes"],"reference":"L1","boundary":"L1","class":"U"}],"wip":{}};</script>
+<script>window.NG_RECORD={"schema":1,"kind":"nanogame-run","illustrative":true,"live":false,"note":"A dry run: a scripted nanogame run in the reader's own format. No nanogame run produced it.","milestones":[{"id":"s01","name":"Stage 01","title":"Choose the game","weight":2},{"id":"r0","name":"R0","title":"Environment","weight":4},{"id":"r1","name":"R1","title":"Research","weight":12},{"id":"r2","name":"R2","title":"Reference kernel","weight":13},{"id":"r3","name":"R3","title":"Web white-box","weight":8},{"id":"r4","name":"R4","title":"Verify","weight":26},{"id":"r5","name":"R5","title":"Boundary","weight":30},{"id":"r6","name":"R6","title":"Deliver","weight":5}],"run":{"dir":"beacon","game":"BEACON v1, 3v3 against the computer","source":"doc","agent":"claude","model":"claude-fable-5-2","unattended":true,"phase":"done","lang":"en","freeze_globs":["src/kernel/**","data/**"],"game_html":1},"t0":1764838800,"now":114703,"events":[{"t":0,"type":"commit","sha":"52e6b43","subject":"nanogame: initialize run for BEACON v1, 3v3 against the computer (source=doc)","files":{"ENV.md":24,"spec/beacon-design.md":186,"harness/HARNESS.md":560,"harness/source-C.md":94,"harness/checklists/common.md":128,"harness/checklists/boundary.md":86,"docs/STATUS.md":1,"docs/DECISIONS.md":6,"docs/PROGRESS.md":6,"docs/SOURCES.md":6,"docs/VERIFY.md":6,"docs/HANDOFF.md":8},"add":1111,"del":0},{"t":30,"type":"status","word":"RUNNING","ms":"stage01","text":"Stage 01: reading the design document"},{"t":360,"type":"commit","sha":"b6a3a45","subject":"Stage 01: task card, clean-room rules; source C (design document), version v1, 3v3","files":{"DEV_SPEC.md":148,"docs/DECISIONS.md":20,"docs/STATUS.md":1},"add":163,"del":1},{"t":380,"type":"status","word":"RUNNING","ms":"r0","text":"R0: repository, tests and build"},{"t":720,"type":"commit","sha":"1c5c7fd","subject":"R0: skeleton, test runner, build","files":{"package.json":28,"test/run.js":64,"build.js":52,"src/kernel/index.js":14,"src/web/index.html":22,"README.md":18},"add":198,"del":0},{"t":1140,"type":"commit","sha":"5d9dc9f","subject":"R0: commands declared; headless run of an empty match","files":{"src/kernel/index.js":32,"test/kernel/smoke.test.js":26,"docs/PROGRESS.md":15},"add":53,"del":0},{"t":1260,"type":"gate","gate":"r0","ok":true,"fails":[],"nfails":0},{"t":1264,"type":"tag","name":"r0"},{"t":1320,"type":"status","word":"RUNNING","ms":"r1","text":"R1: rule cards from the design document"},{"t":1860,"type":"commit","sha":"f8e25d9","subject":"R1: rule cards for units, combat, movement","files":{"rules/units.md":84,"rules/combat.md":122,"rules/movement.md":72,"docs/SOURCES.md":24},"add":296,"del":0},{"t":2520,"type":"commit","sha":"91e74ef","subject":"R1: rule cards for beacons, vision, the win, the computer","files":{"rules/beacons.md":96,"rules/vision.md":64,"rules/win.md":34,"rules/ai.md":76,"rules/unknowns.md":22,"docs/OPEN_QUESTIONS.md":31},"add":323,"del":0},{"t":3300,"type":"commit","sha":"36f675c","subject":"R1: 11 elements and their level ladders","files":{"boundary/elements.md":146,"boundary/LEVELS.md":62},"add":208,"del":0},{"t":3780,"type":"commit","sha":"7b0d549","subject":"R1: version locked (v1 of the design document); open questions answered from the document","files":{"DEV_SPEC.md":154,"docs/OPEN_QUESTIONS.md":43,"docs/DECISIONS.md":29},"add":28,"del":1},{"t":3960,"type":"gate","gate":"r1","ok":true,"fails":[],"nfails":0},{"t":3964,"type":"tag","name":"r1"},{"t":4020,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the reference kernel, every rule at its reference level"},{"t":4680,"type":"commit","sha":"11e20b8","subject":"R2: state, seeded random, units","files":{"src/kernel/state.js":168,"src/kernel/rng.js":41,"src/kernel/units.js":212,"data/units.json":96},"add":517,"del":0},{"t":5400,"type":"commit","sha":"3d9c172","subject":"R2: movement and walls","files":{"src/kernel/move.js":286,"data/map.json":154,"test/kernel/move.test.js":88},"add":528,"del":0},{"t":6060,"type":"commit","sha":"1738f7d","subject":"R2: shots, hits, knockback","files":{"src/kernel/combat.js":344,"test/kernel/combat.test.js":112},"add":456,"del":0},{"t":6720,"type":"commit","sha":"9d116ec","subject":"R2: beacons and the capture timer","files":{"src/kernel/beacon.js":176,"test/kernel/beacon.test.js":74},"add":250,"del":0},{"t":7260,"type":"commit","sha":"7cad4a2","subject":"R2: line of sight and fog","files":{"src/kernel/sight.js":238,"test/kernel/sight.test.js":66},"add":304,"del":0},{"t":7740,"type":"commit","sha":"d3ac94a","subject":"R2: the computer player; step() ties it together","files":{"src/kernel/ai.js":302,"src/kernel/step.js":128,"src/kernel/index.js":58},"add":456,"del":0},{"t":8040,"type":"commit","sha":"f28c105","subject":"R2: a switch for every level of every element; usage counts","files":{"src/kernel/levels.js":154,"data/levels.json":118,"verify/API.md":92,"src/kernel/combat.js":366,"src/kernel/move.js":304},"add":425,"del":21},{"t":8280,"type":"gate","gate":"r2","ok":false,"fails":["- boundary/elements.md: E06 has no L0 -> add the coarsest level (none) to its ladder","- test failed: test/kernel/sight.test.js (2 of 9) -> fix the kernel or the test"],"nfails":2},{"t":8340,"type":"status","word":"RUNNING","ms":"r2","text":"R2: the gate refused the tag (2 things missing); fixing them"},{"t":8760,"type":"commit","sha":"93bd04c","subject":"R2: E06 gets L0; sight on a wall corner fixed","files":{"boundary/elements.md":150,"src/kernel/sight.js":252,"test/kernel/sight.test.js":78},"add":51,"del":21},{"t":9000,"type":"gate","gate":"r2","ok":true,"fails":[],"nfails":0},{"t":9004,"type":"tag","name":"r2"},{"t":9060,"type":"status","word":"RUNNING","ms":"r3","text":"R3: the white-box web page"},{"t":9780,"type":"commit","sha":"95e60af","subject":"R3: canvas white-box, input","files":{"src/web/main.js":236,"src/web/draw.js":318,"src/web/input.js":118},"add":672,"del":0},{"t":10680,"type":"commit","sha":"758cda1","subject":"R3: HUD, level switcher, render contract","files":{"src/web/hud.js":164,"src/web/tiers.js":92,"src/web/contract.js":76},"add":332,"del":0},{"t":11340,"type":"commit","sha":"1cb1e29","subject":"R3: single-file build; play kit for the players","files":{"dist/game.html":3412,"dist/game.manifest.json":9,"verify/play-kit/README.md":44,"verify/play-kit/start.sh":12},"add":3477,"del":0},{"t":11580,"type":"gate","gate":"r3","ok":true,"fails":[],"nfails":0},{"t":11584,"type":"tag","name":"r3"},{"t":11640,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 1 of self-verification"},{"t":11760,"type":"role_start","id":"role-0001","role":"verifier"},{"t":14040,"type":"role_end","id":"role-0001","role":"verifier","exit":0,"cost":2.94},{"t":14160,"type":"commit","sha":"1becd7b","subject":"R4: expectations from the rule cards (verifier)","files":{"verify/expectations/combat.jsonl":212,"verify/expectations/beacons.jsonl":146,"verify/expectations/movement.jsonl":118,"verify/expectations/vision.jsonl":92,"verify/expectations/win.jsonl":38},"add":606,"del":0},{"t":14400,"type":"role_start","id":"role-0002","role":"player"},{"t":14520,"type":"role_start","id":"role-0003","role":"player"},{"t":14760,"type":"role_start","id":"role-0004","role":"auditor"},{"t":17400,"type":"role_end","id":"role-0004","role":"auditor","exit":0,"cost":1.49},{"t":17760,"type":"role_end","id":"role-0003","role":"player","exit":0,"cost":0.75},{"t":18480,"type":"role_end","id":"role-0002","role":"player","exit":0,"cost":1.85},{"t":18840,"type":"commit","sha":"9227665","subject":"R4 round 1: 4 new P0/P1 (shots through wall corners, capture while dead, ...)","files":{"verify/rounds/1.json":38,"docs/VERIFY.md":28},"add":60,"del":0},{"t":18840,"type":"round","n":1,"newP0P1":4,"issues":4,"roles":4},{"t":18960,"type":"status","word":"RUNNING","ms":"r4","text":"R4: fixing round 1's 4 issues"},{"t":20160,"type":"commit","sha":"d0eda82","subject":"R4: one wall test for shots and sight (was two)","files":{"src/kernel/sight.js":188,"src/kernel/combat.js":335,"src/kernel/geom.js":58,"test/regress/r1-walls.test.js":40},"add":124,"del":121},{"t":21360,"type":"commit","sha":"3e44158","subject":"R4: the dead cannot capture; timer resets on contest","files":{"src/kernel/beacon.js":188,"test/regress/r1-capture.test.js":34},"add":56,"del":10},{"t":22560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 2: 2 players, an auditor and an adversary are checking the game"},{"t":22560,"type":"role_start","id":"role-0005","role":"player"},{"t":22680,"type":"role_start","id":"role-0006","role":"player"},{"t":22800,"type":"role_start","id":"role-0007","role":"auditor"},{"t":22920,"type":"role_start","id":"role-0008","role":"adversary"},{"t":26040,"type":"role_end","id":"role-0007","role":"auditor","exit":0,"cost":0.89},{"t":26760,"type":"role_end","id":"role-0005","role":"player","exit":0,"cost":0.67},{"t":27360,"type":"role_end","id":"role-0008","role":"adversary","exit":0,"cost":0.65},{"t":31560,"type":"role_end","id":"role-0006","role":"player","exit":"timeout","cost":1.89},{"t":31800,"type":"commit","sha":"1012f03","subject":"R4 round 2: 2 new P1 (turn rate ignores slow, units stack on a beacon)","files":{"verify/rounds/2.json":31,"docs/VERIFY.md":40},"add":45,"del":2},{"t":31800,"type":"round","n":2,"newP0P1":2,"issues":2,"roles":4},{"t":33240,"type":"commit","sha":"9e7769b","subject":"R4: movement's two collision passes become one","files":{"src/kernel/move.js":252,"src/kernel/geom.js":77,"test/regress/r2-stack.test.js":28},"add":65,"del":70},{"t":33840,"type":"commit","sha":"be2eb15","subject":"R4: slow applies to turning","files":{"src/kernel/units.js":218,"src/kernel/move.js":261},"add":36,"del":21},{"t":35160,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 3"},{"t":35160,"type":"role_start","id":"role-0009","role":"player"},{"t":35340,"type":"role_start","id":"role-0010","role":"player"},{"t":35460,"type":"role_start","id":"role-0011","role":"auditor"},{"t":38100,"type":"role_end","id":"role-0011","role":"auditor","exit":0,"cost":1.61},{"t":38640,"type":"role_end","id":"role-0009","role":"player","exit":0,"cost":1.78},{"t":39000,"type":"role_end","id":"role-0010","role":"player","exit":0,"cost":2.42},{"t":39360,"type":"commit","sha":"fc66a78","subject":"R4 round 3: clean (no new P0/P1)","files":{"verify/rounds/3.json":22},"add":22,"del":0},{"t":39360,"type":"round","n":3,"newP0P1":0,"issues":0,"roles":3},{"t":40560,"type":"status","word":"RUNNING","ms":"r4","text":"R4: round 4; one clean round so far"},{"t":40560,"type":"role_start","id":"role-0012","role":"player"},{"t":40680,"type":"role_start","id":"role-0013","role":"auditor"},{"t":40800,"type":"role_start","id":"role-0014","role":"verifier"},{"t":42960,"type":"role_end","id":"role-0014","role":"verifier","exit":0,"cost":2.47},{"t":43260,"type":"role_end","id":"role-0013","role":"auditor","exit":0,"cost":1.18},{"t":43680,"type":"role_end","id":"role-0012","role":"player","exit":0,"cost":1.58},{"t":44160,"type":"commit","sha":"b2f14c9","subject":"R4 round 4: clean","files":{"verify/rounds/4.json":24,"verify/expectations/ai.jsonl":44},"add":68,"del":0},{"t":44160,"type":"round","n":4,"newP0P1":0,"issues":0,"roles":3},{"t":45060,"type":"commit","sha":"d7a2ea2","subject":"R4: freeze the kernel and data","files":{"boundary/FREEZE.json":34},"add":34,"del":0},{"t":45060,"type":"freeze"},{"t":45540,"type":"gate","gate":"r4","ok":false,"fails":["- R-AI-4, R-WIN-3 are named by no expectation -> add one, or waive it in docs/VERIFY.md"],"nfails":1},{"t":45600,"type":"status","word":"RUNNING","ms":"r4","text":"R4: the gate refused the tag (2 rules uncovered); adding expectations"},{"t":46500,"type":"commit","sha":"930d6ea","subject":"R4: expectations for R-AI-4; R-WIN-3 waived (a draw cannot happen in v1)","files":{"verify/expectations/ai.jsonl":50,"docs/VERIFY.md":45},"add":12,"del":1},{"t":46740,"type":"gate","gate":"r4","ok":true,"fails":[],"nfails":0},{"t":46744,"type":"tag","name":"r4"},{"t":50760,"type":"status","word":"RUNNING","ms":"r5","text":"R5: registering the plan before any result"},{"t":51960,"type":"commit","sha":"5cdd205","subject":"R5: probe plan registered (11 elements, 4 policies, 2 looks)","files":{"boundary/PROBE_PLAN.md":118},"add":118,"del":0},{"t":53760,"type":"commit","sha":"9673472","subject":"R5: policies: baselines and exploits; pairing matrix","files":{"boundary/policies/baseline-easy.js":64,"boundary/policies/baseline-hard.js":112,"boundary/policies/exploit-corners.js":58,"boundary/policies/exploit-beacon-dance.js":71,"boundary/policies/MATRIX.md":40},"add":345,"del":0},{"t":56160,"type":"commit","sha":"7ebff20","subject":"R5: pilot (not counted)","files":{"boundary/results/pilot/summary.md":36,"boundary/results/RUNS.md":14},"add":50,"del":0},{"t":57960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: formal experiments, look 1 of 2"},{"t":65160,"type":"commit","sha":"babced2","subject":"R5: 2 elements decided (E06, E09)","files":{"boundary/results/cells.jsonl":96,"boundary/results/RUNS.md":20,"boundary/boundary.json":56},"add":159,"del":1},{"t":65161,"type":"boundary","elements":{"E01":{"boundary":"L2","class":""},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L2","class":""},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L1","class":""},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72360,"type":"commit","sha":"faecbd3","subject":"R5: 3 elements decided (E01, E08, E03)","files":{"boundary/results/cells.jsonl":206,"boundary/results/RUNS.md":26,"boundary/boundary.json":72},"add":144,"del":12},{"t":72361,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L3","class":""},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L2","class":""},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":""},"E11":{"boundary":"L1","class":""}}},{"t":72480,"type":"status","word":"RUNNING","ms":"r5","text":"R5: 5 of 11 elements decided; look 2 of 2 running"},{"t":79560,"type":"commit","sha":"7b0a18e","subject":"R5: 3 elements decided (E02, E04, E10)","files":{"boundary/results/cells.jsonl":330,"boundary/results/RUNS.md":32,"boundary/boundary.json":88},"add":152,"del":6},{"t":79561,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":""},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":""},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":""}}},{"t":86760,"type":"commit","sha":"feeacbe","subject":"R5: 3 elements decided (E05, E07, E11)","files":{"boundary/results/cells.jsonl":468,"boundary/results/RUNS.md":38,"boundary/boundary.json":104},"add":168,"del":8},{"t":86761,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L1","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":87960,"type":"status","word":"RUNNING","ms":"r5","text":"R5: combined check and the adversary's search"},{"t":88260,"type":"role_start","id":"role-0015","role":"adversary"},{"t":88440,"type":"role_start","id":"role-0016","role":"adversary"},{"t":92460,"type":"role_end","id":"role-0015","role":"adversary","exit":0,"cost":1.67},{"t":93960,"type":"role_end","id":"role-0016","role":"adversary","exit":0,"cost":0.5},{"t":94560,"type":"commit","sha":"92b1d3f","subject":"R5: the adversary finds a turning exploit at L1: E05 back to L2","files":{"boundary/results/cells.jsonl":510,"boundary/results/adversary.md":58,"boundary/boundary.json":108},"add":116,"del":12},{"t":94620,"type":"boundary","elements":{"E01":{"boundary":"L1","class":"K"},"E02":{"boundary":"L2","class":"K"},"E03":{"boundary":"L1","class":"K"},"E04":{"boundary":"L1","class":"K"},"E05":{"boundary":"L2","class":"K"},"E06":{"boundary":"L0","class":"D"},"E07":{"boundary":"L2","class":"K"},"E08":{"boundary":"L0","class":"D"},"E09":{"boundary":"L0","class":"D"},"E10":{"boundary":"L1","class":"K"},"E11":{"boundary":"L1","class":"U"}}},{"t":97560,"type":"commit","sha":"da02135","subject":"R5: combined check passes; visibility and appearance checks","files":{"boundary/results/combined.md":34,"boundary/results/visibility.md":28,"boundary/results/appearance.md":22},"add":84,"del":0},{"t":99960,"type":"commit","sha":"5712424","subject":"R5: BOUNDARY.md","files":{"boundary/BOUNDARY.md":164,"boundary/boundary.json":146},"add":207,"del":5},{"t":100320,"type":"gate","gate":"r5","ok":true,"fails":[],"nfails":0},{"t":100324,"type":"tag","name":"r5"},{"t":100560,"type":"status","word":"RUNNING","ms":"r6","text":"R6: the page runs at the boundary levels by default"},{"t":102060,"type":"commit","sha":"9474031","subject":"R6: white-box defaults to the boundary levels (reference one switch away)","files":{"src/web/tiers.js":110,"src/web/draw.js":292,"dist/game.html":3371},"add":296,"del":345},{"t":103860,"type":"commit","sha":"d70820f","subject":"R6: README, retro","files":{"README.md":96,"docs/RETRO.md":124,"docs/HANDOFF.md":38},"add":233,"del":1},{"t":104280,"type":"gate","gate":"r6","ok":true,"fails":[],"nfails":0},{"t":104284,"type":"tag","name":"r6"},{"t":104400,"type":"status","word":"DONE","ms":"r6","text":"Delivered: of 11 parts, 8 stay in the kernel (4 run simpler, 1 kept to be safe) and 3 are left to the renderer"},{"t":104760,"type":"rinit"},{"t":104780,"type":"rstatus","word":"RUNNING","ms":"v0","text":"V0: checking the cluster settings and the white-box's render contract"},{"t":105300,"type":"rgate","gate":"v0","ok":false,"fails":["wb/contract.json: ui_free_mode is false -> the page cannot draw a frame without its HUD"],"nfails":1},{"t":105360,"type":"rstatus","word":"RUNNING","ms":"v0","text":"V0: a HUD switch for the recording copy (rec/game_rec.html); the rules are untouched"},{"t":106020,"type":"rgate","gate":"v0","ok":true,"fails":[],"nfails":0},{"t":106080,"type":"rstatus","word":"RUNNING","ms":"v1","text":"V1: the computer plays both sides; picking the busiest 60 s window"},{"t":107040,"type":"rgate","gate":"v1","ok":true,"fails":[],"nfails":0},{"t":107100,"type":"rstatus","word":"RUNNING","ms":"v2","text":"V2: an empty arena and each kind of thing, painted by the image model"},{"t":107220,"type":"rjob","job":"4410217","kind":"paint","tag":null,"preset":null,"est":0.17},{"t":108540,"type":"rgate","gate":"v2","ok":true,"fails":[],"nfails":0},{"t":108600,"type":"rstatus","word":"RUNNING","ms":"v3","text":"V3: smoke test, the first three segments at 4 steps"},{"t":108720,"type":"rjob","job":"4410388","kind":"chain","tag":"smoke","preset":"ll4","est":1.0},{"t":109231,"type":"rseg","tag":"smoke","k":0},{"t":109342,"type":"rseg","tag":"smoke","k":1},{"t":109453,"type":"rseg","tag":"smoke","k":2},{"t":109800,"type":"rgate","gate":"v3","ok":false,"fails":["docs/SMOKE.md needs a line `VERDICT: pass`"],"nfails":1},{"t":109860,"type":"rstatus","word":"RUNNING","ms":"v3","text":"V3: frames 30-60 checked: kinds and places match the white-box; seam 1 holds"},{"t":110280,"type":"rgate","gate":"v3","ok":true,"fails":[],"nfails":0},{"t":110340,"type":"rstatus","word":"RUNNING","ms":"v4","text":"V4: the ll4 chain, 12 segments in one job"},{"t":110460,"type":"rjob","job":"4410561","kind":"chain","tag":"beacon_ll4","preset":"ll4","est":2.4},{"t":110971,"type":"rseg","tag":"beacon_ll4","k":0},{"t":111082,"type":"rseg","tag":"beacon_ll4","k":1},{"t":111193,"type":"rseg","tag":"beacon_ll4","k":2},{"t":111304,"type":"rseg","tag":"beacon_ll4","k":3},{"t":111415,"type":"rseg","tag":"beacon_ll4","k":4},{"t":111526,"type":"rseg","tag":"beacon_ll4","k":5},{"t":111637,"type":"rseg","tag":"beacon_ll4","k":6},{"t":111748,"type":"rseg","tag":"beacon_ll4","k":7},{"t":111859,"type":"rseg","tag":"beacon_ll4","k":8},{"t":111970,"type":"rseg","tag":"beacon_ll4","k":9},{"t":112081,"type":"rseg","tag":"beacon_ll4","k":10},{"t":112192,"type":"rseg","tag":"beacon_ll4","k":11},{"t":112303,"type":"rgate","gate":"v4","ok":true,"fails":[],"nfails":0},{"t":112363,"type":"rstatus","word":"RUNNING","ms":"v5","text":"V5: stitching at frame 17, the HUD laid back on; looking at every seam"},{"t":112843,"type":"rstitch","tag":"beacon_ll4"},{"t":113863,"type":"rgate","gate":"v5","ok":true,"fails":[],"nfails":0},{"t":113923,"type":"rstatus","word":"RUNNING","ms":"v6","text":"V6: the footage and its notes"},{"t":114163,"type":"rdeliver","file":"wb_60s.mp4","bytes":6100000},{"t":114183,"type":"rdeliver","file":"beacon_ll4_60s.mp4","bytes":21400000},{"t":114203,"type":"rdeliver","file":"beacon_ll4_60s_raw.mp4","bytes":20900000},{"t":114223,"type":"rdeliver","file":"README.txt","bytes":4200},{"t":114583,"type":"rgate","gate":"v6","ok":true,"fails":[],"nfails":0},{"t":114643,"type":"rstatus","word":"DONE","ms":"v6","text":"Rendered: 60 s of footage at 4 steps, 12 segments; one seam jump at 41 s, noted in deliver/README.txt"}],"elements":[{"id":"E01","name":"unit hit shape","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","circle","capsule"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E02","name":"wall shape","dimension":"scene and terrain","levels":["L0","L1","L2","L3"],"level_names":["none","grid cells","boxes","polygons"],"reference":"L3","boundary":"L2","class":"K"},{"id":"E03","name":"beacon zone","dimension":"geometry","levels":["L0","L1","L2"],"level_names":["point","square","circle"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E04","name":"shot travel","dimension":"time","levels":["L0","L1","L2"],"level_names":["instant","fixed speed","speed and drop"],"reference":"L2","boundary":"L1","class":"K"},{"id":"E05","name":"turn rate","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["instant","capped","accelerated"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E06","name":"knockback","dimension":"motion and physics","levels":["L0","L1","L2"],"level_names":["none","fixed push","impulse"],"reference":"L2","boundary":"L0","class":"D"},{"id":"E07","name":"line of sight","dimension":"sight and information","levels":["L0","L1","L2"],"level_names":["none","grid","ray cast"],"reference":"L2","boundary":"L2","class":"K"},{"id":"E08","name":"fog edge","dimension":"sight and information","levels":["L0","L1"],"level_names":["hard","soft"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E09","name":"muzzle flash","dimension":"sight and information","levels":["L0","L1"],"level_names":["none","flash"],"reference":"L1","boundary":"L0","class":"D"},{"id":"E10","name":"capture timer","dimension":"rule state","levels":["L0","L1"],"level_names":["1 s steps","every tick"],"reference":"L1","boundary":"L1","class":"K"},{"id":"E11","name":"bodies block shots","dimension":"scene and terrain","levels":["L0","L1"],"level_names":["no","yes"],"reference":"L1","boundary":"L1","class":"U"}],"wip":{},"render":{"dir":"beacon","name":"beacon","seconds":60,"fps":24,"frames":1440,"presets":["ll4"],"gpu_cap_h":6,"unattended":true,"stages":[{"id":"v0","name":"V0","title":"Preflight","weight":1},{"id":"v1","name":"V1","title":"Record","weight":2},{"id":"v2","name":"V2","title":"References","weight":2},{"id":"v3","name":"V3","title":"Smoke test","weight":3},{"id":"v4","name":"V4","title":"Render","weight":8},{"id":"v5","name":"V5","title":"Stitch","weight":2},{"id":"v6","name":"V6","title":"Deliver","weight":1}],"camera":"fixed","size":[896,768],"style":"a clean top-down arena, matte painted, soft rim light","chains":[{"tag":"smoke","preset":null,"smoke":true,"total":3},{"tag":"beacon_ll4","preset":"ll4","smoke":false,"total":12}],"status":"","contract":{"deterministic":true,"entities_have_ids":true,"ui_free_mode":true},"entities":[{"kind":"unit_red","name":"red rover","wb":"red discs","look":"a small red armoured rover seen from above"},{"kind":"unit_blue","name":"blue rover","wb":"blue discs","look":"a small blue armoured rover seen from above"},{"kind":"beacon","name":"beacon","wb":"white rings","look":"a glowing pylon on a round pad"},{"kind":"wall","name":"barrier","wb":"grey boxes","look":"a low concrete barrier"}],"ledger":{"gpu_h":3.59,"updated":null,"jobs":{"4410217":{"gpu_h":0.16,"seconds":576,"state":"COMPLETED"},"4410388":{"gpu_h":1.02,"seconds":735,"state":"COMPLETED"},"4410561":{"gpu_h":2.41,"seconds":1735,"state":"COMPLETED"}}}}};</script>
 <script>
 /**
  * @license
@@ -312,7 +319,11 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
    cards and the checks that verify them), 02 KERNEL (the small program that plays by the rules, its tests, and the
    boundary experiments that set how simply each part runs), 03 SCREEN (the white-box page), 04 RENDERER (the render
    contract and the parts left to it). Every file of the run belongs to one of them. They are the layers inside the
-   handheld in the Visual view, and the columns of the Files view. */
+   handheld in the Visual view, and the columns of the Files view.
+
+   After R6 the renderer may run for real: nanogame-render, in a directory of its own, records the white-box and
+   paints it segment by segment into footage, through seven gates V0..V6. When the record carries that run
+   (rec.render), its events fold into S.render, which the renderer layer, the sentence and the bar read. */
 (function () {
   'use strict';
   const PARTS = [
@@ -320,7 +331,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     { id: 'rules', n: '01', name: 'Rules', sub: 'rules/ · verify/', hint: 'every rule on a card, written from its source, and the checks that verify it', color: '#8BE234' },
     { id: 'kernel', n: '02', name: 'Kernel', sub: 'src/kernel · data · tests · boundary/', hint: 'the small program that plays the game by its rules, with no picture; frozen at R4', color: '#8BE234' },
     { id: 'screen', n: '03', name: 'Screen', sub: 'src · dist', hint: 'the white-box: a plain picture of the kernel’s state, playable; built to dist/game.html', color: '#F2F4F7' },
-    { id: 'render', n: '04', name: 'Renderer', sub: 'render contract · parts left to it', hint: 'the program that draws the finished look; this run does not call it, it hands it the render contract and the parts left to it', color: '#B69CFF' },
+    { id: 'render', n: '04', name: 'Renderer', sub: 'render contract · parts left to it · footage', hint: 'what draws the finished look: the run hands it the render contract and the parts left to it; after R6, nanogame-render paints the white-box into footage with a video model', color: '#B69CFF' },
   ];
   const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
   const TESTS = /^(test|tests|spec\/tests)\//;
@@ -360,14 +371,48 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       for (const path in e.files) { const pt = partOf(path); if (!counted(pt, kindOf(path))) continue; const v = e.files[path] == null ? 0 : e.files[path]; tot[pt] += v - (cur[path] || 0); cur[path] = v; touched.add(pt); }
       touched.forEach(pt => series[pt].push([e.t, tot[pt]]));
     }
-    return { rec, ev, ms, els, series, end: Math.max(rec.now || 0, ev.length ? ev[ev.length - 1].t : 0), freeze: (rec.run && rec.run.freeze_globs) || ['src/kernel/**', 'data/**'] };
+    const render = rec.render || null;
+    return { rec, ev, ms, els, series, render, rs: render ? render.stages || [] : [], end: Math.max(rec.now || 0, ev.length ? ev[ev.length - 1].t : 0), freeze: (rec.run && rec.run.freeze_globs) || ['src/kernel/**', 'data/**'] };
+  }
+
+  /* the render run at t: its gates, chains of segments, GPU hours and deliveries (null before it starts, or if none) */
+  function foldRender(P, t, E) {
+    if (!P.render || E.t0 == null) return null;
+    const ids = P.rs.map(s => s.id), passed = new Set(E.gates.filter(g => g.ok).map(g => g.gate));
+    let stage = 'done'; for (const id of ids) if (!passed.has(id)) { stage = id; break; }
+    const last = E.gates.length ? E.gates[E.gates.length - 1] : null;
+    const prev = stage === 'done' ? null : ids[ids.indexOf(stage) - 1];
+    const pg = prev ? E.gates.filter(g => g.ok && g.gate === prev).pop() : null, stageT = pg ? pg.t : E.t0;
+    const chains = (P.render.chains || []).map(c => Object.assign({}, c, { done: E.segs[c.tag] ? E.segs[c.tag].size : 0, stitched: E.stitched.has(c.tag) }));
+    const main = chains.filter(c => !c.smoke), smoke = chains.find(c => c.smoke);
+    // GPU hours by t: each job's hours from the ledger (else its estimate), spread over its run from submission
+    const led = (P.render.ledger && P.render.ledger.jobs) || {};
+    let gpu = 0;
+    for (const j of E.jobs) { const l = led[j.job] || {}, h = typeof l.gpu_h === 'number' ? l.gpu_h : j.est || 0, d = l.seconds || Math.max(600, h * 3600 / 5); gpu += h * Math.max(0, Math.min(1, (t - j.t) / d)); }
+    const st = E.status, blocked = !!(st && st.word === 'BLOCKED' && (!last || st.t >= last.t)) || !!(E.budget && (!last || E.budget.t >= last.t) && stage !== 'done');
+    const seconds = P.render.seconds || 60, frac = c => c.total ? Math.min(1, c.done / c.total) : 0;
+    const footage = main.length ? Math.max(...main.map(frac)) * seconds : 0;
+    // the bar's part: stages passed, and the current one by its segments (V3, V4) or a little with time
+    const W = P.rs.reduce((a, s) => a + s.weight, 0) || 1;
+    let pct = 0;
+    for (const s of P.rs) {
+      if (stage === 'done' || passed.has(s.id)) { pct += s.weight; continue; }
+      if (s.id === stage) {
+        const part = stage === 'v3' && smoke ? frac(smoke) : stage === 'v4' && main.length ? main.reduce((a, c) => a + frac(c), 0) / main.length : 1 - Math.exp(-(t - stageT) / 1200);
+        pct += s.weight * 0.92 * part;
+      }
+      break;
+    }
+    return { stage, passed, gates: E.gates, refused: E.gates.filter(g => !g.ok), last, fixing: last && !last.ok && last.gate === stage ? last : null, stageT,
+      chains, main, smoke, gpu, cap: P.render.gpu_cap_h, jobs: E.jobs, deliver: E.deliver, status: st, budget: E.budget, blocked: blocked && stage !== 'done',
+      done: stage === 'done', footage, seconds, lastSeg: E.lastSeg, t0: E.t0, lastT: E.lastT, pct: stage === 'done' ? 100 : Math.min(99, pct / W * 100) };
   }
 
   function fold(P, t, live) {
     const files = new Map(), roles = new Map(), ended = [], gates = [], rounds = [];
     let status = null, lastCommit = null, freezeT = null, boundary = null, boundaryT = null, n = 0, blockedT = null;
     const passed = new Set(), tags = new Set();
-    let since = { s01: 0 };   // when each milestone began
+    const RE = { t0: null, gates: [], jobs: [], segs: {}, stitched: new Set(), deliver: [], status: null, budget: null, lastSeg: null, lastT: null };   // the render run's events
     let idx = -1;
     for (let i = 0; i < P.ev.length; i++) {
       const e = P.ev[i]; if (e.t > t) break; idx = i;
@@ -388,6 +433,17 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       else if (e.type === 'freeze') freezeT = e.t;
       else if (e.type === 'boundary') { boundary = e; boundaryT = e.t; }
       else if (e.type === 'round') rounds.push(e);
+      else if (e.type[0] === 'r' && P.render && /^r(init|gate|job|seg|stitch|deliver|status|budget)$/.test(e.type)) {
+        if (RE.t0 == null) RE.t0 = e.t;
+        RE.lastT = e.t;
+        if (e.type === 'rgate') RE.gates.push(e);
+        else if (e.type === 'rjob') RE.jobs.push(e);
+        else if (e.type === 'rseg') { (RE.segs[e.tag] || (RE.segs[e.tag] = new Set())).add(e.k); RE.lastSeg = e; }
+        else if (e.type === 'rstitch') RE.stitched.add(e.tag);
+        else if (e.type === 'rdeliver') RE.deliver.push(e);
+        else if (e.type === 'rstatus') RE.status = e;
+        else if (e.type === 'rbudget') RE.budget = e;
+      }
     }
     // a file deleted a while ago is gone; a moment after its deletion it still shows, struck
     for (const [p, f] of files) if (f.dead != null && t - f.dead > 1800) files.delete(p);
@@ -448,6 +504,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     const counts = {}; active.forEach(r => { counts[r.role] = (counts[r.role] || 0) + 1; });
     const live2 = files.size ? [...files.values()].filter(f => f.dead == null && f.kind !== 'method') : [];
     return {
+      render: foldRender(P, t, RE),
       t, idx, ms, msT, passed, tags, gates, refused, lastGate, fixing, status, lastCommit, commits: n,
       roles: active, roleCounts: counts, ended, rounds, freezeT, boundaryT, blocked: blockedT != null && !(status && status.word === 'DONE'), blockedT,
       done: ms === 'done', files, parts, els, pct,
@@ -461,6 +518,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   function sentence(S, P) {
     const msName = id => (P.ms.find(m => m.id === id) || {}).name || id;
     if (S.ms === 'wait') return { text: 'Waiting for the run to start.', since: null, kind: 'wait' };
+    if (S.done && S.render) return renderSentence(S.render, P);
     if (S.done) return { text: S.status && S.status.word === 'DONE' && S.status.text ? S.status.text : 'Delivered.', since: S.status ? S.status.t : null, kind: 'done' };
     if (S.blocked) return { text: 'Blocked at ' + msName(S.ms) + ': ' + ((S.status && S.status.word === 'BLOCKED' && S.status.text) || 'the lead needs a person') + '. Waiting for you.', since: S.blockedT, kind: 'blocked' };
     if (S.roles.length) {
@@ -479,6 +537,22 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       return { text: 'The ' + S.lastGate.gate + ' gate passed; ' + msName(S.ms) + ' begins.', since: S.lastGate.t, kind: 'passed' };
     if (S.status && S.status.text) return { text: S.status.text, since: S.status.t, kind: 'lead' };
     return { text: 'The lead is at work on ' + msName(S.ms) + '.', since: S.msT, kind: 'lead' };
+  }
+
+  function renderSentence(R, P) {
+    const nm = id => { const s = P.rs.find(x => x.id === id); return s ? s.name + ' ' + s.title : id; };
+    if (R.done) return { text: R.status && R.status.word === 'DONE' && R.status.text ? R.status.text : 'Rendered: ' + R.seconds + ' s of footage, in deliver/.', since: R.status && R.status.word === 'DONE' ? R.status.t : R.last && R.last.t, kind: 'done' };
+    if (R.blocked) {
+      const why = R.status && R.status.word === 'BLOCKED' && R.status.text ? R.status.text : R.budget ? 'a GPU job would pass the budget (' + R.budget.text + ')' : 'the lead needs a person';
+      return { text: 'The render is blocked at ' + nm(R.stage) + ': ' + why + '. Waiting for you.', since: (R.status && R.status.t) || (R.budget && R.budget.t), kind: 'blocked' };
+    }
+    const seg = R.lastSeg && (!R.fixing || R.lastSeg.t > R.fixing.t) ? R.lastSeg : null;
+    if (R.fixing && !seg) { const k = R.fixing.nfails || R.fixing.fails.length; return { text: 'The ' + R.fixing.gate + ' gate refused (' + k + (k === 1 ? ' thing' : ' things') + ' missing); the render lead is fixing ' + (k === 1 ? 'it.' : 'them.'), since: R.fixing.t, kind: 'refused' }; }
+    const c = seg && R.chains.find(x => x.tag === seg.tag);
+    if (c && (R.stage === 'v3' || R.stage === 'v4') && c.done < c.total) return { text: (c.smoke ? 'Smoke test' : 'Rendering the ' + c.preset + ' chain') + ': ' + c.done + ' of ' + c.total + ' segments painted' + (c.smoke ? ', watched frame by frame before the full render.' : ', 6.6 s each.'), since: seg.t, kind: 'lead' };
+    if (R.last && R.last.ok && (!R.status || R.last.t >= R.status.t)) return { text: 'The ' + R.last.gate + ' gate passed; ' + nm(R.stage) + ' begins.', since: R.last.t, kind: 'passed' };
+    if (R.status && R.status.text) return { text: R.status.text, since: R.status.t, kind: 'lead' };
+    return { text: 'The renderer is at work on ' + nm(R.stage) + '.', since: R.stageT, kind: 'lead' };
   }
 
   /* replay pacing: a long quiet stretch of the run takes at most a couple of seconds, a burst of work is spread out */
@@ -750,10 +824,11 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       write: ['WRITING', '#5CC8FF'], written: ['WRITTEN', '#C8CDD4'], test: ['CHECKING', '#5CC8FF'], verified: ['VERIFIED', '#8BE234'],
       build: ['BUILDING', '#5CC8FF'], built: ['BUILT', '#C8CDD4'], frozen: ['FROZEN', '#F2F4F7'],
       nosignal: ['NO SIGNAL', '#4A5160'], playable: ['PLAYABLE', '#8BE234'], contract: ['CONTRACT', '#C8CDD4'], parts: ['PARTS', '#B69CFF'],
+      preparing: ['PREPARING', '#5CC8FF'], rendering: ['RENDERING', '#5CC8FF'], stitching: ['STITCHING', '#5CC8FF'], rendered: ['RENDERED', '#B69CFF'], rblocked: ['BLOCKED', '#FFB547'],
     };
     const SOURCE = { A: 'its open source code', code: 'its open source code', B: 'public material', public: 'public material', C: 'a design document', doc: 'a design document' };
     const FOOT = { cart: 'the game chosen · sealed at delivery', rules: 'each rule with its source, then checked', kernel: 'plays by the rules, with no picture',
-      screen: 'a plain picture of the kernel, playable', render: 'draws the finished look; not called here' };
+      screen: 'a plain picture of the kernel, playable', render: 'draws the finished look, after R6' };
     const EMPTY = { cart: 'the task card comes in Stage 01', rules: 'rule cards come in R1', kernel: 'the kernel is written in R2', screen: 'the white-box page comes in R3', render: 'parts left to it come in R5' };
     const hotPart = (id, S) => { const pt = S.parts[id]; return !!(S.lastCommit && pt.at >= S.lastCommit.t - 1 && S.t - pt.at < 1800); };
     const own = (id, S) => S.parts[id].files.filter(f => f.kind !== 'method');
@@ -765,6 +840,8 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       if (id === 'rules') return !has ? 'empty' : S.done || S.passed.has('r4') ? 'verified' : S.ms === 'r4' ? 'test' : S.ms === 'r1' || hotPart(id, S) ? 'write' : 'written';
       if (id === 'kernel') return !has ? 'empty' : S.freezeT != null ? 'frozen' : S.ms === 'r2' || hotPart(id, S) ? 'build' : 'built';
       if (id === 'screen') return !has ? 'nosignal' : built(S) ? 'playable' : 'build';
+      const R = S.done && S.render;
+      if (R) return R.blocked ? 'rblocked' : R.done ? 'rendered' : R.stage === 'v4' ? 'rendering' : R.stage === 'v5' ? 'stitching' : 'preparing';
       return leftD(S).length ? 'parts' : has ? 'contract' : 'empty';
     }
     function cartLabel(P) {   // "BEACON v1, 3v3 against the computer" -> ["BEACON V1", "3v3 against the computer"]
@@ -790,9 +867,10 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
         g.fillStyle = '#F2F4F7'; g.font = FONT(700, 50); g.fillText(meta.name.toUpperCase(), 32, y0 + 112);
         g.fillStyle = '#8B93A1'; g.font = FONT(400, 19); g.fillText(meta.sub, 34, y0 + 146);
       }
-      g.fillStyle = col; g.font = FONT(600, 44); const num = F.fmtN(pt.lines); g.fillText(num, 32, y0 + 214);
+      const R = id === 'render' && S.done && S.render;   // the renderer at work: its weight is the footage painted
+      g.fillStyle = col; g.font = FONT(600, 44); const num = R ? Math.round(R.footage) + ' s' : F.fmtN(pt.lines); g.fillText(num, 32, y0 + 214);
       const nw = g.measureText(num).width; g.fillStyle = '#7A8292'; g.font = FONT(500, 18);
-      g.fillText((id === 'kernel' ? 'lines of code · ' : 'lines · ') + pt.live + (pt.live === 1 ? ' file' : ' files'), 40 + nw, y0 + 212);
+      g.fillText(R ? 'of ' + R.seconds + ' s footage · ' + (Math.round(R.gpu * 10) / 10).toFixed(1) + ' GPU·h' : (id === 'kernel' ? 'lines of code · ' : 'lines · ') + pt.live + (pt.live === 1 ? ' file' : ' files'), 40 + nw, y0 + 212);
       const ser = (P.series[id] || []).filter(q => q[0] <= S.t); ser.push([S.t, pt.lines]);
       const mx = Math.max(1, ...((P.series[id] || []).map(q => q[1]))), x0 = 34, x1 = W - 34, yb = y0 + 250, h = 22, tEnd = Math.max(1, P.end);
       g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.stroke();
@@ -952,13 +1030,14 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       });
       g.textAlign = 'left';
     }
-    /* 04 RENDERER: what it is, the parts left to it, the render contract it would read */
+    /* 04 RENDERER: what it is, the parts left to it, the render contract it reads; after R6, the render run at work */
     function drawRender(g, W, top, bot, S, B, now, files) {
-      const ds = leftD(S), fresh = S.boundaryT != null && S.t - S.boundaryT < 1500;
+      const ds = leftD(S), fresh = S.boundaryT != null && S.t - S.boundaryT < 1500, R = S.done && S.render;
       let y = top + 22;
       g.textAlign = 'left'; g.font = FONT(500, 18); g.fillStyle = '#C9CED6';
-      y = wrap(g, 'The program that draws the finished look from the kernel’s state.', 34, y, W - 68, 26);
-      g.fillStyle = '#8B93A1'; y = wrap(g, 'This run does not call it: it hands over the render contract and the parts left to it.', 34, y + 6, W - 68, 26) + 18;
+      if (R) return drawRenderRun(g, W, y, bot, S, B, now, files, R, ds);
+      y = wrap(g, 'What draws the finished look from the kernel’s state.', 34, y, W - 68, 26);
+      g.fillStyle = '#8B93A1'; y = wrap(g, S.render === null && P.render ? 'After R6, nanogame-render paints the white-box into footage, V0 to V6.' : 'The run hands it the render contract and the parts left to it; after R6, nanogame-render can paint the footage.', 34, y + 6, W - 68, 26) + 18;
       const fh = files.length ? 130 : 0;
       if (!ds.length) {
         g.fillStyle = '#4A5160'; g.font = FONT(500, 17);
@@ -975,7 +1054,66 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
           y += rh;
         });
       }
-      return files.length ? zone(g, B, 'own', 'RENDER CONTRACT · what it would read', files, 30, bot - fh, W - 60, fh, S, now, '#B69CFF', true) : false;
+      return files.length ? zone(g, B, 'own', 'RENDER CONTRACT · what it reads', files, 30, bot - fh, W - 60, fh, S, now, '#B69CFF', true) : false;
+    }
+    /* the render run: its seven gates, each chain's segments as they land, the GPU hours against the cap, and what the
+       white-box's shapes become; the parts left to it and the contract below */
+    function drawRenderRun(g, W, y, bot, S, B, now, files, R, ds) {
+      const VI = '#B69CFF', BL = '#5CC8FF', pulse = 0.5 + 0.5 * Math.sin(now * 5), x0 = 30, x1 = W - 30;
+      g.fillStyle = '#C9CED6'; y = wrap(g, 'nanogame-render: the white-box, recorded, painted by a video model 6.6 s at a time.', 34, y, W - 68, 25) + 12;
+      // the gates
+      g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('GATES · V0 to V6', 34, y); y += 10;
+      const cw = (x1 - x0) / P.rs.length;
+      P.rs.forEach((st, i) => {
+        const x = x0 + i * cw + 3, w = cw - 6, h = 50, ok = R.passed.has(st.id), on = !R.done && st.id === R.stage, no = R.refused.filter(q => q.gate === st.id).length;
+        g.fillStyle = ok ? 'rgba(182,156,255,.30)' : on ? 'rgba(92,200,255,' + (0.08 + 0.14 * pulse).toFixed(3) + ')' : 'rgba(255,255,255,.025)'; g.fillRect(x, y, w, h);
+        g.lineWidth = on ? 2 : 1.2; g.strokeStyle = ok ? VI : on ? BL : 'rgba(255,255,255,.14)'; g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+        g.textAlign = 'center'; g.font = FONT(700, 19); g.fillStyle = ok ? '#EDE7FF' : on ? '#DDF4FF' : '#4A5160'; g.fillText(st.name, x + w / 2, y + 23);
+        g.font = FONT(500, 11); g.fillStyle = ok ? '#B7A9E6' : on ? '#9FCDEB' : '#4A5160'; g.fillText(chipText(g, st.title.toLowerCase(), w - 6), x + w / 2, y + 41);
+        if (no) { g.fillStyle = '#FF6B57'; for (let k = 0; k < Math.min(no, 4); k++) g.fillRect(x + w - 8 - k * 6, y + 4, 3, 9); }
+      });
+      y += 50 + 26; g.textAlign = 'left';
+      // the chains: one cell per segment
+      for (const c of R.chains) {
+        if (c.smoke && R.stage !== 'v3' && !R.passed.has('v3')) continue;
+        g.font = FONT(500, 15); g.fillStyle = '#6E7684';
+        g.fillText((c.smoke ? 'SMOKE TEST · first ' + c.total + ' segments' : String(c.preset).toUpperCase() + ' · ' + ({ ll4: '4 steps', acc8: '8 steps', full: '25 steps' }[c.preset] || '') + ' · ' + c.total + ' segments') + (c.stitched ? ' · stitched' : ''), 34, y);
+        g.textAlign = 'right'; g.fillStyle = c.done >= c.total && c.total ? VI : '#8B93A1'; g.fillText(c.done + ' / ' + c.total, x1 - 4, y); g.textAlign = 'left';
+        y += 10;
+        const n = Math.max(1, c.total), gw = (x1 - x0) / n, hh = c.smoke ? 26 : 38;
+        for (let k = 0; k < n; k++) {
+          const x = x0 + k * gw + 2, w = gw - 4, done = k < c.done, nxt = k === c.done && (R.stage === (c.smoke ? 'v3' : 'v4')) && !R.blocked;
+          const lit = done && R.lastSeg && R.lastSeg.tag === c.tag && R.lastSeg.k === k && S.t - R.lastSeg.t < 400;
+          g.fillStyle = done ? (lit ? 'rgba(220,208,255,.75)' : 'rgba(182,156,255,.42)') : nxt ? 'rgba(92,200,255,' + (0.06 + 0.16 * pulse).toFixed(3) + ')' : 'rgba(255,255,255,.03)';
+          g.fillRect(x, y, w, hh);
+          g.lineWidth = 1.2; g.strokeStyle = done ? VI : nxt ? BL : 'rgba(255,255,255,.12)'; g.strokeRect(x + 0.5, y + 0.5, w - 1, hh - 1);
+          if (done && w > 14) { g.fillStyle = 'rgba(255,255,255,.22)'; for (let q = 0; q < 3; q++) g.fillRect(x + 4, y + 6 + q * (hh - 12) / 3, w - 8, 2); }   // frames, like a film strip
+        }
+        y += hh + 28;
+      }
+      // GPU hours against the cap
+      const cap = +R.cap || 0, used = R.gpu;
+      g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('GPU · ' + (Math.round(used * 10) / 10).toFixed(1) + ' of ' + (cap || '?') + ' GPU·h, checked by ngr submit', 34, y); y += 10;
+      g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(x0, y, x1 - x0, 12);
+      if (cap) { g.fillStyle = used > cap ? '#FF6B57' : VI; g.fillRect(x0, y, (x1 - x0) * Math.min(1, used / cap), 12); }
+      y += 12 + 30;
+      // white-box shapes and what they become
+      const ents = (P.render.entities || []).slice(0, 4), fh = files.length ? 92 : 0;
+      if (ents.length && bot - fh - y > 60) {
+        g.font = FONT(500, 15); g.fillStyle = '#6E7684'; g.fillText('WHITE-BOX → FINISHED LOOK', 34, y); y += 8;
+        const rh = Math.min(34, (bot - fh - y - (ds.length ? 46 : 8)) / ents.length);
+        if (rh >= 20) for (const e of ents) {
+          g.font = FONT(500, Math.min(17, rh * 0.55)); g.fillStyle = '#8B93A1'; g.fillText(chipText(g, e.wb, 200), 34, y + rh * 0.72);
+          g.fillStyle = VI; g.fillText('→', 246, y + rh * 0.72); g.fillStyle = '#E8E0FF'; g.fillText(chipText(g, e.name, W - 310), 274, y + rh * 0.72);
+          y += rh;
+        }
+        y += 12;
+      }
+      if (ds.length && bot - fh - y > 30) {
+        g.font = FONT(500, 15); g.fillStyle = '#A99BD6'; wrap(g, 'Left to it, drawn only: ' + ds.map(e => e.name).join(' · '), 34, y + 16, W - 68, 21);
+      }
+      const anim = !R.done && !R.blocked;   // the current gate and the next segment pulse
+      return (files.length ? zone(g, B, 'own', 'RENDER CONTRACT · what it reads', files, 30, bot - fh, W - 60, fh, S, now, VI, true) : false) || anim;
     }
     function drawInner() {   // the back shell's inner face
       const I = L.inner, g = I.g, W = I.c.width, H = I.c.height;
@@ -1006,10 +1144,11 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
         const x = ox + mw * (0.5 + 0.36 * Math.sin(t * (0.5 + i * 0.07) + u.a)), y = oy + mh * (0.5 + 0.32 * Math.cos(t * (0.4 + i * 0.05) + u.a * 1.7));
         g.fillStyle = u.team ? '#5CC8FF' : '#FF6B57'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
       });
-      g.fillStyle = '#F2F4F7'; g.font = FONT(700, 22); g.textAlign = 'left'; g.fillText(S.done ? 'DELIVERED' : 'WHITE-BOX', 24, 44);
+      const RD = S.done && S.render && S.render.done;
+      g.fillStyle = RD ? '#D9CFFF' : '#F2F4F7'; g.font = FONT(700, 22); g.textAlign = 'left'; g.fillText(RD ? 'RENDERED' : S.done ? 'DELIVERED' : 'WHITE-BOX', 24, 44);
       g.font = FONT(500, 15); g.fillStyle = '#8B93A1'; g.textAlign = 'right';
       const gh = scr.files.find(f => f.path === 'dist/game.html');
-      g.fillText('dist/game.html · ' + F.fmtN(gh ? gh.lines : 0) + ' lines' + (S.done ? ' · boundary levels' : ''), W - 24, 44);
+      g.fillText(RD ? 'dist/game.html · and ' + S.render.seconds + ' s of footage in deliver/' : 'dist/game.html · ' + F.fmtN(gh ? gh.lines : 0) + ' lines' + (S.done ? ' · boundary levels' : ''), W - 24, 44);
       g.textAlign = 'left'; g.fillStyle = '#4A5160'; g.fillText('illustration of a white-box, not the run’s game', 24, H - 18);
     }
 
@@ -1017,9 +1156,25 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     const V = { open: 0, cart: 0, fan: 1, turn: 1, focus: null, fk: 0, yaw: 0, drag: 0 };
     let S = null, P = null, mode = 'wait', lastKey = '';
     const tmpV = new T.Vector3();
+    /* opened, the layers stand side by side in the order a run makes them, cartridge to renderer, each square to the
+       viewer on a shallow arc so none hides another; the two halves of the case swing open at the ends like covers.
+       On the way they first lift out of the shell, then spread. */
+    const OPEN = {};
+    {
+      const GAP = 0.045, PITCH = PW + GAP, ARC = 7.5, HINGE = 1.3, n = BOARDS.length;
+      BOARDS.forEach((id, i) => { const x = (i - (n - 1) / 2) * PITCH; OPEN[id] = { x, z: ARC - Math.sqrt(ARC * ARC - x * x), ry: -Math.asin(x / ARC) }; });
+      const edge = (n / 2) * PITCH - GAP / 2 + 0.04, hx = DW / 2 * Math.cos(HINGE), hz = DW / 2 * Math.sin(HINGE);
+      OPEN.front = { x: edge + hx, z: OPEN.render.z + hz, ry: -HINGE };
+      OPEN.back = { x: -edge - hx, z: OPEN.cart.z + hz, ry: HINGE };
+    }
     function place(ex) {
-      device.rotation.set(0.06 * V.turn, 1.0 * V.turn + V.yaw, 0); device.position.set(0, Math.sin(performance.now() / 1000 * 1.1) * 0.01, 0);
-      for (const id of IDS) { const g = L[id]; g.position.set(0, 0, HOME[id] + ex * SLOT[id] * 1.75); g.rotation.set(0, -0.6 * V.fan * ex * (id === 'front' || id === 'back' ? 0.85 : 1), 0); g.scale.setScalar(1); }
+      device.rotation.set(0.06 * V.turn, 0.25 - 0.22 * ex + V.yaw, 0); device.position.set(0, Math.sin(performance.now() / 1000 * 1.1) * 0.01, 0);
+      const lift = ss(0, 0.45, ex), side = ss(0.12, 1, ex);
+      for (const id of IDS) {
+        const g = L[id], o = OPEN[id];
+        g.position.set(o.x * side, 0, HOME[id] + SLOT[id] * 0.9 * lift * (1 - side) + o.z * side);
+        g.rotation.set(0, o.ry * side, 0); g.scale.setScalar(1);
+      }
       L.card.position.y = DH / 2 - 0.25 + 0.14 + (1 - V.cart) * 0.7;
     }
     // pull a layer out to face the viewer, centred and tall enough to read
@@ -1066,7 +1221,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
 
     function set(state, prep, live) {
       S = state; P = prep;
-      mode = S.ms === 'wait' ? 'wait' : S.ms === 's01' ? 'closed' : S.done ? 'done' : 'open';
+      mode = S.ms === 'wait' ? 'wait' : S.ms === 's01' ? 'closed' : S.done && !(S.render && !S.render.done) ? 'done' : 'open';   // open again while the renderer works
       printCart(P.rec.run && P.rec.run.game);
     }
     let lastT = performance.now() / 1000, anyMoving = true, printed = '';
@@ -1106,8 +1261,9 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       for (const id of BOARDS) {
         const B = L[id].userData;
         if (changed || B.moving || B.anim > now) { B.moving = drawBoard(id, S, P, now); B.tx.t.needsUpdate = true; }
-        const nD = leftD(S).length, hot = id === 'render' ? nD > 0 && S.boundaryT != null && S.t - S.boundaryT < 1500 : hotPart(id, S);
-        const flash = hot ? 0.5 + 0.5 * Math.sin(now * 6) : 0, lit = id === 'render' ? nD > 0 : S.parts[id].live > 0;
+        const nD = leftD(S).length, RR = S.done && S.render, rT = RR ? Math.max(RR.lastSeg ? RR.lastSeg.t : -1e9, RR.last ? RR.last.t : -1e9) : -1e9;
+        const hot = id === 'render' ? (RR ? !RR.done && S.t - rT < 600 : nD > 0 && S.boundaryT != null && S.t - S.boundaryT < 1500) : hotPart(id, S);
+        const flash = hot ? 0.5 + 0.5 * Math.sin(now * 6) : 0, lit = id === 'render' ? nD > 0 || !!RR : S.parts[id].live > 0;
         B.edgeM.color.set(id === 'cart' && S.done ? '#8BE234' : F.PART[id].color).multiplyScalar(lit ? 1.0 + 0.9 * flash : id === 'render' && S.parts.render.live ? 0.45 : 0.2);
         B.scan.visible = hot && k > 0.5; if (B.scan.visible) B.scan.position.y = PH / 2 - ((now * 0.5) % 1) * PH;
         if (hot && changed) B.anim = now + 2.6;
@@ -1116,7 +1272,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       if (changed || (SB.lcdAnim || 0) > now || built(S)) { drawLCD(S, now, mode); lcd.t.needsUpdate = true; if (changed) SB.lcdAnim = now + 1; }
       if (changed) drawInner();
       L.screenEdge.color.setHex(C.white).multiplyScalar(S.parts.screen.live ? 0.9 + 0.6 * (hotPart('screen', S) ? Math.abs(Math.sin(now * 6)) : 0) : 0.3);
-      shadow.position.set(0, -DH / 2 - 0.22, 0.1); shadow.scale.set(1.5 * (1 + k * 1.6), 0.8, 1);
+      shadow.position.set(0, -DH / 2 - 0.22, 0.1); shadow.scale.set(1.5 * (1 + k * 3.2), 0.8, 1);
       grid.position.set(0, -DH / 2 - 0.36, 0); grid.material.uniforms.t.value = now;
       renderer.render(scene, camera);
     }
@@ -1155,7 +1311,8 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
    rules, kernel, screen, renderer: fold.js), every file with its size and its latest change. A file the latest commit
    touched is lit, with what it gained or lost; the kernel's files carry a lock once frozen; a deleted file stays
    struck for a while. The harness, copied from the plugin, is folded into one line. Hover a file for its history; in
-   a live run a click opens it. */
+   a live run a click opens it. After R6 the renderer's column also shows the render run (nanogame-render): its
+   chains of segments and what it delivers; in a live run a click on a delivery opens it. */
 (function () {
   'use strict';
   const F = window.NGFold;
@@ -1170,16 +1327,32 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     root.innerHTML = '';
     for (const p of F.PARTS) {
       const c = document.createElement('section'); c.className = 'fcol'; c.dataset.part = p.id; c.style.setProperty('--c', p.color);
-      c.innerHTML = '<header><i></i><div><b>' + (p.n ? '<em>' + p.n + '</em> ' : '') + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></div><span class="n"></span><span class="st"></span></header><p class="note" hidden></p><div class="rows"></div><p class="empty"></p>';
+      c.innerHTML = '<header><i></i><div><b>' + (p.n ? '<em>' + p.n + '</em> ' : '') + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></div><span class="n"></span><span class="st"></span></header><p class="note" hidden></p><div class="rows"></div><div class="rr" hidden></div><p class="empty"></p>';
       c.querySelector('header').addEventListener('click', () => { folded[p.id] = !folded[p.id]; c.classList.toggle('folded', !!folded[p.id]); });
       c.classList.toggle('folded', !!folded[p.id]);
-      root.appendChild(c); cols[p.id] = { el: c, rows: c.querySelector('.rows'), n: c.querySelector('.n'), st: c.querySelector('.st'), empty: c.querySelector('.empty'), note: c.querySelector('.note') };
+      root.appendChild(c); cols[p.id] = { el: c, rows: c.querySelector('.rows'), n: c.querySelector('.n'), st: c.querySelector('.st'), empty: c.querySelector('.empty'), note: c.querySelector('.note'), rr: c.querySelector('.rr') };
     }
     const EMPTY = { cart: 'the task card comes in Stage 01', rules: 'rule cards come in R1, their checks in R4', kernel: 'the kernel is written in R2; the experiments that set its levels run in R5',
-      screen: 'the white-box page comes in R3', render: 'the render contract comes in R3, the parts left to it in R5' };
+      screen: 'the white-box page comes in R3', render: 'the render contract comes in R3, the parts left to it in R5, the footage after R6' };
+    const STEPS = { ll4: '4 steps', acc8: '8 steps', full: '25 steps' };
+    let rrKey = '';
+    function renderRun(col, S, P, live) {   // the render run, in the renderer's column
+      const R = S.done && S.render, rr = P.render;
+      col.rr.hidden = !R; if (!R) { rrKey = ''; return; }
+      const k = [R.stage, R.chains.map(c => c.done + (c.stitched ? 's' : '')).join(','), R.deliver.length, R.blocked, live].join('|');
+      if (k === rrKey) return; rrKey = k;
+      const st = P.rs.find(x => x.id === R.stage), mb = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+      const row = (nm, frac, val, cls, file) => '<div class="frow' + (cls ? ' ' + cls : '') + '"' + (file ? ' data-file="' + esc(file) + '"' : '') + '><span class="nm">' + nm + '</span><span class="bar"><i style="width:' + Math.max(2, 100 * frac).toFixed(1) + '%"></i></span><span class="ln">' + val + '</span><span class="dl"></span></div>';
+      let h = '<div class="dir rr-h">render run · renders/' + esc(rr.dir) + '/ <b>' + esc(R.done ? 'V6 passed' : R.blocked ? 'blocked at ' + st.name : st.name + ' · ' + st.title.toLowerCase()) + '</b></div>';
+      if (rr.size) h += row('render.json', 1, esc(rr.size.join('×')), '', '');
+      for (const c of R.chains) h += row('out/' + esc(c.tag) + '/ <em>' + (c.smoke ? 'smoke' : esc(STEPS[c.preset] || c.preset)) + '</em>', c.total ? c.done / c.total : 0, c.done + '/' + c.total, c.done && c.done < c.total ? 'fresh' : '', '');
+      for (const d of R.deliver) h += row('deliver/' + esc(d.file), 1, mb(d.bytes), 'dlv', live ? d.file : '');
+      col.rr.innerHTML = h;
+      if (live) col.rr.querySelectorAll('[data-file]').forEach(el => el.addEventListener('click', () => opts.openRender && opts.openRender(el.dataset.file)));
+    }
 
     function update(S, P, live) {
-      const key = S.idx + '|' + (live ? Object.keys(P.rec.wip || {}).length + ':' + S.t.toFixed(0) : '');
+      const key = S.idx + '|' + (live ? Object.keys(P.rec.wip || {}).length + ':' + S.t.toFixed(0) : '') + '|' + (S.render ? S.render.pct.toFixed(0) : '');
       if (key === shownIdx) return; shownIdx = key; last = [S, P, live];
       const seen = new Set();
       for (const p of F.PARTS) {
@@ -1190,6 +1363,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
           const ds = S.els.filter(e => e.cls === 'D').map(e => e.name);
           col.note.hidden = !ds.length; col.note.textContent = ds.length ? 'Left to it, drawn only: ' + ds.join(', ') + '.' : '';
         }
+        if (p.id === 'render') renderRun(col, S, P, live);
         col.st.textContent = st; col.st.className = 'st ' + st;
         col.empty.textContent = pt.files.length ? '' : EMPTY[p.id];
         col.el.classList.toggle('hot', st === 'changed');
@@ -1273,6 +1447,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
   const files = window.NGFiles($('#cols'), {
     hover: (f, el) => { if (f) showFile(f); else if (!pinned) hideSide(); },
     open: f => { pinned = f.path; showFile(f, true); },
+    openRender: name => { pinned = 'render:' + name; showRenderFile(name); },
   });
   let pinned = null;
   function setView(v) {
@@ -1306,6 +1481,14 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     side.querySelector('.x').onclick = () => hideSide(true);
     if (live && open) fetch('api/file?path=' + encodeURIComponent(f.path)).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { const pre = side.querySelector('.src'); if (pre) pre.textContent = t; }).catch(() => { const pre = side.querySelector('.src'); if (pre) pre.textContent = 'This file cannot be read here.'; });
   }
+  function showRenderFile(name) {   // a delivery of the render run: the footage plays here, its notes are read here
+    side.hidden = false;
+    const url = 'render/deliver/' + encodeURIComponent(name), mp4 = /\.mp4$/.test(name);
+    side.innerHTML = '<button class="x" aria-label="Close">×</button><div class="eb" style="color:var(--violet)">Layer 04 · Renderer · deliver/</div><h3 class="path">' + esc(name) + '</h3>' +
+      (mp4 ? '<video class="film" src="' + url + '" controls autoplay muted loop playsinline></video><p class="sm dim">' + (/^wb_/.test(name) ? 'The white-box as recorded: what the video model was given.' : /_raw\.mp4$/.test(name) ? 'As painted, before the HUD is laid back on.' : 'The footage, with the white-box’s HUD laid back on. A recorded match, not a playable picture.') + ' <a href="' + url + '" target="_blank" rel="noopener">Open it alone</a></p>' : '<pre class="src">loading…</pre>');
+    side.querySelector('.x').onclick = () => hideSide(true);
+    if (!mp4) fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { const pre = side.querySelector('.src'); if (pre) pre.textContent = t; }).catch(() => { const pre = side.querySelector('.src'); if (pre) pre.textContent = 'This file cannot be read here.'; });
+  }
   const SOURCE = { A: 'its open source code', code: 'its open source code', B: 'public material', public: 'public material', C: 'a design document', doc: 'a design document' };
   function showPart(id) {
     const meta = F.PART[id], pt = S.parts[id];
@@ -1325,8 +1508,8 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     }
     if (id === 'screen') extra = '<p class="sm">' + (S.parts.screen.files.some(f => f.path === 'dist/game.html' && f.dead == null) ? 'Built: dist/game.html, one page you can play.' : 'Not built yet: the page is built to dist/game.html in R3.') + '</p>';
     if (id === 'render') {
-      const ds = S.els.filter(e => e.cls === 'D');
-      extra = '<p class="sm">This run does not call the renderer. It hands over the render contract and the parts left to it.</p>' +
+      const ds = S.els.filter(e => e.cls === 'D'), R = S.render, rr = rec.render;
+      extra = (R ? renderFacts(R, rr) : '<p class="sm">' + (rr ? 'The render run, ' + esc('renders/' + rr.dir) + ', starts after R6.' : 'Not called during the run. After R6, nanogame-render can paint the white-box into footage (V0–V6), reading this contract.') + '</p>') +
         (ds.length ? '<div class="eb" style="color:' + meta.color + ';margin-top:12px">Left to it · drawn only</div><ul class="fl">' + ds.map(e => li(esc(e.name) + (e.dimension ? ' <em>' + esc(e.dimension) + '</em>' : ''))).join('') + '</ul>'
           : '<p class="sm dim">No part is left to it yet: the experiments of R5 find the parts whose every level gives the same result.</p>');
     }
@@ -1337,47 +1520,72 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     side.querySelector('.x').onclick = () => { if (dev) dev.focus(null); hideSide(true); };
   }
 
+  /* the render run in the side panel: where it stands, its chains, GPU hours, the footage */
+  const gh = h => (Math.round(h * 10) / 10).toFixed(1);
+  function renderFacts(R, rr) {
+    const st = P.rs.find(x => x.id === R.stage), li = (a, b) => '<li><span>' + a + '</span><b>' + b + '</b></li>';
+    let h = '<p class="sm">' + (R.done ? '<b>Rendered</b>: ' + R.seconds + ' s of footage, every gate passed, V0 to V6.' : R.blocked ? '<b>Blocked</b> at ' + esc(st.name + ' ' + st.title) + '.' : 'At ' + esc(st.name + ' · ' + st.title) + ', since ' + F.dur(S.t - R.stageT) + '.') +
+      ' A video model paints the white-box ' + (rr.camera === 'moving' ? '(moving camera)' : '(fixed camera)') + ', segment by segment; the HUD is laid back on after.</p>';
+    if (R.status && R.status.text && !R.done) h += '<p class="subj">' + esc(R.status.text) + '</p>';
+    h += '<div class="kv"><b>' + gh(R.gpu) + ' / ' + (R.cap || '?') + ' GPU·h</b><span>' + R.jobs.length + (R.jobs.length === 1 ? ' job' : ' jobs') + ' · ' + esc((rr.presets || []).join(', ')) + '</span></div>';
+    h += '<ul class="fl">' + P.rs.map(s => { const g = R.gates.filter(x => x.gate === s.id), ok = g.find(x => x.ok), no = g.filter(x => !x.ok).length;
+      return li(esc(s.name + ' ' + s.title), ok ? '✓ ' + F.dur(ok.t - R.t0) + (no ? ' · ' + no + '✗' : '') : s.id === R.stage && !R.done ? (no ? no + '✗ · ' : '') + 'now' : '—'); }).join('') + '</ul>';
+    h += '<ul class="fl">' + R.chains.map(c => li(esc(c.smoke ? 'smoke test' : c.preset + ' · ' + ({ ll4: '4 steps', acc8: '8 steps', full: '25 steps' }[c.preset] || '')), c.done + ' / ' + c.total + ' segments' + (c.stitched ? ' · stitched' : ''))).join('') + '</ul>';
+    if ((rr.entities || []).length) h += '<div class="eb" style="color:var(--violet);margin-top:12px">White-box → finished look</div><ul class="fl">' + rr.entities.slice(0, 6).map(e => '<li><span>' + esc(e.wb) + ' → ' + esc(e.name) + '</span></li>').join('') + '</ul>';
+    if (R.deliver.length) h += '<div class="eb" style="color:var(--violet);margin-top:12px">deliver/</div><ul class="fl">' + R.deliver.map(d => '<li><span>' + (live ? '<a href="render/deliver/' + encodeURIComponent(d.file) + '" target="_blank" rel="noopener">' + esc(d.file) + '</a>' : esc(d.file)) + '</span><b>' + (d.bytes > 1e6 ? (d.bytes / 1e6).toFixed(1) + ' MB' : Math.round(d.bytes / 1e3) + ' KB') + '</b></li>').join('') + '</ul>';
+    return h;
+  }
+
   /* ---------- header, sentence, legend, bar ---------- */
-  const STATE = { wait: ['Waiting', 'wait'], run: ['Running', 'run'], idle: ['Waiting on work', 'wait'], blocked: ['Blocked', 'blocked'], done: ['Delivered', 'done'] };
+  const STATE = { wait: ['Waiting', 'wait'], run: ['Running', 'run'], idle: ['Waiting on work', 'wait'], blocked: ['Blocked', 'blocked'], done: ['Delivered', 'done'],
+    rendering: ['Rendering', 'run'], rendered: ['Rendered', 'done'] };
+  const RW = () => 22 / (P.rs.reduce((a, m) => a + m.weight, 0) || 1);   // the render's stages take about a fifth of the bar
   function paintStatic() {
     const r = rec.run || {};
     $('#game').textContent = r.game || (r.phase === 'waiting' ? 'No run yet in ' + (r.dir || 'this directory') : (r.dir ? r.dir + ' · ' : '') + 'the game is not named yet');
-    $('#bar').innerHTML = P.ms.map(m => '<div class="seg" data-ms="' + m.id + '" style="flex:' + m.weight + '"><div class="tr"><i></i></div><span>' + esc(m.name) + '<em> · ' + esc(m.title) + '</em></span></div>').join('');
+    $('#bar').innerHTML = P.ms.map(m => '<div class="seg" data-ms="' + m.id + '" style="flex:' + m.weight + '"><div class="tr"><i></i></div><span>' + esc(m.name) + '<em> · ' + esc(m.title) + '</em></span></div>').join('') +
+      (P.rs.length ? '<div class="gap" title="then the render run"></div>' + P.rs.map(m => '<div class="seg rnd" data-ms="' + m.id + '" style="flex:' + (m.weight * RW()).toFixed(2) + '"><div class="tr"><i></i></div><span>' + esc(m.name) + '<em> · ' + esc(m.title) + '</em></span></div>').join('') : '');
     if (!live) {
       $('#dry').hidden = !rec.illustrative;
       const ticks = $('#ticks'); ticks.innerHTML = '';
-      for (const g of P.ev.filter(e => e.type === 'gate')) { const b = document.createElement('b'); b.className = g.ok ? 'ok' : 'no'; b.style.left = (pc.replayAt(g.t) / pc.D * 100) + '%'; b.title = g.gate + (g.ok ? ' passed' : ' refused'); ticks.appendChild(b); }
+      for (const g of P.ev.filter(e => e.type === 'gate' || e.type === 'rgate')) { const b = document.createElement('b'); b.className = (g.ok ? 'ok' : 'no') + (g.type === 'rgate' ? ' r' : ''); b.style.left = (pc.replayAt(g.t) / pc.D * 100) + '%'; b.title = g.gate + (g.ok ? ' passed' : ' refused'); ticks.appendChild(b); }
       $('#scrub').max = Math.round(pc.D * 1000);
     }
   }
   let lastFoot = '';
   function paint(force) {
     const sen = F.sentence(S, P), r = rec.run || {};
-    const st = S.ms === 'wait' ? 'wait' : S.done ? 'done' : S.blocked ? 'blocked' : S.status && S.status.word === 'WAITING' ? 'idle' : 'run';
+    const R = S.done ? S.render : null;
+    const st = S.ms === 'wait' ? 'wait' : R ? (R.done ? 'rendered' : R.blocked ? 'blocked' : 'rendering') : S.done ? 'done' : S.blocked ? 'blocked' : S.status && S.status.word === 'WAITING' ? 'idle' : 'run';
     const pill = $('#pill'); pill.className = 'pill ' + STATE[st][1] + (lost ? ' lost' : ''); pill.lastChild.textContent = lost ? 'Server gone' : STATE[st][0];
-    const span = S.ms === 'wait' ? '' : (S.done ? 'ran ' : 'running for ') + F.dur(S.done && S.status ? S.status.t : S.t);
+    const span = S.ms === 'wait' ? '' : R ? (R.done ? 'ran ' + F.dur(R.lastT) : 'running for ' + F.dur(S.t)) : (S.done ? 'ran ' : 'running for ') + F.dur(S.done && S.status ? S.status.t : S.t);
     $('#elapsed').textContent = span;
     const play = $('#playbuild'); play.hidden = !(live && r.game_html);
+    const film = R && R.deliver.find(d => /\.mp4$/.test(d.file) && !/^wb_|_raw\.mp4$/.test(d.file)), wf = $('#watch');
+    wf.hidden = !(live && film); if (film && wf.dataset.f !== film.file) { wf.dataset.f = film.file; wf.href = 'render/deliver/' + encodeURIComponent(film.file); }
     const msi = P.ms.findIndex(m => m.id === S.ms), mm = P.ms[msi];
-    const foot = [sen.text, sen.since == null ? '' : F.dur(S.t - sen.since), S.ms, Math.floor(S.pct), S.totals.files, S.totals.kernel, S.totals.K, S.totals.D, S.totals.U, S.roles.length].join('|');
+    const foot = [sen.text, sen.since == null ? '' : F.dur(S.t - sen.since), S.ms, Math.floor(S.pct), S.totals.files, S.totals.kernel, S.totals.K, S.totals.D, S.totals.U, S.roles.length,
+      R ? [R.stage, Math.floor(R.pct), R.footage.toFixed(0), gh(R.gpu), R.refused.length, R.blocked].join(',') : ''].join('|');
     if (foot === lastFoot && !force) return; lastFoot = foot;
     const say = $('#say'); if (say.textContent !== sen.text) { say.textContent = sen.text; say.classList.remove('in'); void say.offsetWidth; say.classList.add('in'); }
     say.className = 'say-t k-' + sen.kind + ' in';
     $('#since').textContent = sen.since == null ? '' : '· ' + F.dur(S.t - sen.since);
-    $('#msname').innerHTML = S.ms === 'wait' ? 'Not started' : S.done ? 'Delivered · R6 passed' : (msi + 1) + ' / ' + P.ms.length + ' · <b>' + esc(mm.name) + '</b> ' + esc(mm.title);
+    const ri = R ? P.rs.findIndex(m => m.id === R.stage) : -1;
+    $('#msname').innerHTML = S.ms === 'wait' ? 'Not started' : R ? (R.done ? 'Rendered · V6 passed' : 'Render ' + (ri + 1) + ' / ' + P.rs.length + ' · <b>' + esc(P.rs[ri].name) + '</b> ' + esc(P.rs[ri].title)) : S.done ? 'Delivered · R6 passed' : (msi + 1) + ' / ' + P.ms.length + ' · <b>' + esc(mm.name) + '</b> ' + esc(mm.title);
     const T = S.totals;
     $('#legend').innerHTML = [
       '<span><i class="c-files"></i>Files <b>' + T.files + '</b></span>',
       '<span><i class="c-rules"></i>Rule cards <b>' + T.rules + '</b></span>',
       '<span><i class="c-kernel"></i>Kernel <b>' + F.fmtN(T.kernel) + '</b> lines</span>',
       S.els.length ? '<span><i class="c-el"></i>Parts <b class="k">' + (S.els.length - T.D) + '</b> in the kernel' + (T.simpler ? ' (' + T.simpler + ' simpler)' : '') + ' · <b class="d">' + T.D + '</b> to the renderer' + (T.U ? ' · <b class="u">' + T.U + '</b> kept to be safe' : '') + (T.decided < S.els.length ? ' <em>' + (S.els.length - T.decided) + ' open</em>' : '') + '</span>' : '',
-      '<span><i class="c-roles' + (S.roles.length ? ' on' : '') + '"></i>Role sessions <b>' + S.roles.length + '</b> at work</span>',
+      R ? '<span><i class="c-render' + (R.done ? '' : ' on') + '"></i>Footage <b class="d">' + Math.round(R.footage) + '</b> of ' + R.seconds + ' s · <b>' + gh(R.gpu) + '</b> / ' + (R.cap || '?') + ' GPU·h</span>'
+        : '<span><i class="c-roles' + (S.roles.length ? ' on' : '') + '"></i>Role sessions <b>' + S.roles.length + '</b> at work</span>',
     ].join('');
-    $('#pct').textContent = Math.floor(S.pct) + '%';
+    $('#pct').textContent = Math.floor(R ? R.pct : S.pct) + '%';
     // the bar
     const order = P.ms.map(m => m.id), cur = order.indexOf(S.ms);
     let acc = 0; const W = P.ms.reduce((s, m) => s + m.weight, 0);
-    document.querySelectorAll('#bar .seg').forEach((seg, i) => {
+    document.querySelectorAll('#bar .seg:not(.rnd)').forEach((seg, i) => {
       const m = P.ms[i], done = S.done || i < cur, on = i === cur && !S.done;
       const fill = done ? 1 : on ? Math.max(0, Math.min(1, (S.pct / 100 * W - acc) / m.weight)) : 0;
       acc += m.weight;
@@ -1386,8 +1594,20 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
       const nref = S.refused.filter(g => g.gate === m.id).length, tr = seg.querySelector('.tr');
       if (+tr.dataset.n !== nref) { tr.dataset.n = nref; tr.querySelectorAll('u').forEach(u => u.remove()); for (let k = 0; k < nref; k++) { const u = document.createElement('u'); u.style.right = (4 + k * 7) + 'px'; u.title = m.id + ' gate refused'; tr.appendChild(u); } }
     });
+    const RS = S.render, RWt = P.rs.reduce((a, m) => a + m.weight, 0);
+    let racc = 0;
+    document.querySelectorAll('#bar .seg.rnd').forEach((seg, i) => {
+      const m = P.rs[i], done = !!RS && (RS.done || RS.passed.has(m.id)), on = !!RS && !RS.done && m.id === RS.stage;
+      const fill = done ? 1 : on ? Math.max(0, Math.min(1, (RS.pct / 100 * RWt - racc) / m.weight)) : 0;
+      racc += m.weight;
+      seg.classList.toggle('done', done); seg.classList.toggle('on', on); seg.classList.toggle('blocked', on && RS.blocked);
+      seg.querySelector('i').style.transform = 'scaleX(' + fill.toFixed(4) + ')';
+      const nref = RS ? RS.refused.filter(g => g.gate === m.id).length : 0, tr = seg.querySelector('.tr');
+      if (+tr.dataset.n !== nref) { tr.dataset.n = nref; tr.querySelectorAll('u').forEach(u => u.remove()); for (let k = 0; k < nref; k++) { const u = document.createElement('u'); u.style.right = (4 + k * 7) + 'px'; u.title = m.id + ' gate refused'; tr.appendChild(u); } }
+    });
     const ban = $('#banner');
-    if (S.blocked) { ban.hidden = false; ban.textContent = 'The run is blocked and waiting for a person: ' + ((S.status && S.status.text) || 'see docs/STATUS.md') + '. Fix what it names, then start it again (claude --continue, or the same nanogame-run command).'; }
+    if (R && R.blocked) { ban.hidden = false; ban.textContent = 'The render is blocked and waiting for a person: ' + ((R.status && R.status.word === 'BLOCKED' && R.status.text) || (R.budget ? 'a GPU job would pass the budget; only a person can raise gpu_cap_h in .ngr/config.json' : 'see docs/STATUS.md in the render run')) + '. Then run the same command again: it goes on from where it stopped.'; }
+    else if (S.blocked) { ban.hidden = false; ban.textContent = 'The run is blocked and waiting for a person: ' + ((S.status && S.status.text) || 'see docs/STATUS.md') + '. Fix what it names, then start it again (claude --continue, or the same nanogame-run command).'; }
     else ban.hidden = true;
   }
 
@@ -1465,7 +1685,7 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
     if (polling) return; polling = true;
     fetch('api/record', { cache: 'no-store' }).then(x => x.json()).then(r => {
       lost = false; polling = false;
-      const sig = r.events.length + ':' + (r.events.length ? r.events[r.events.length - 1].t : 0) + ':' + JSON.stringify(r.wip) + ':' + (r.run && r.run.status) + ':' + (r.run && r.run.game_html);
+      const sig = r.events.length + ':' + (r.events.length ? r.events[r.events.length - 1].t : 0) + ':' + JSON.stringify(r.wip) + ':' + (r.run && r.run.status) + ':' + (r.run && r.run.game_html) + ':' + JSON.stringify(r.render && [r.render.chains, r.render.ledger, r.render.status]);
       if (!rec || sig !== rec._sig) { r._sig = sig; load(r); } else { rec.now = r.now; P.end = Math.max(P.end, r.now); fetchedAt = performance.now() / 1000; }
     }).catch(() => { lost = true; polling = false; if (S) paint(true); });
   }
@@ -1481,8 +1701,8 @@ html.embed .legend{display:none}html.embed .game{max-width:60vw}html.embed .say{
         if (playing && !document.hidden) { R = Math.min(pc.D, R + dt * speed); if (R >= pc.D) { if (embed) { R = 0; } else { playing = false; paintPlay(); } } }
         t = pc.runAt(R);
         const sc = $('#scrub'); if (document.activeElement !== sc) sc.value = Math.round(R * 1000);
-        const mm = S ? P.ms.find(m => m.id === S.ms) : null;
-        $('#clock').textContent = (S && S.ms === 'done' ? 'Delivered' : mm ? mm.name : '') + ' · ' + F.dur(t);
+        const mm = S ? P.ms.find(m => m.id === S.ms) : null, rm = S && S.done && S.render ? P.rs.find(m => m.id === S.render.stage) : null;
+        $('#clock').textContent = (S && S.done && S.render ? (S.render.done ? 'Rendered' : rm.name) : S && S.ms === 'done' ? 'Delivered' : mm ? mm.name : '') + ' · ' + F.dur(t);
         paintPlay();
       }
       // fold again when an event is crossed, and twice a second for the clocks in the text

@@ -601,6 +601,41 @@ h3{font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.005em;
 .tbl tr.me td{color:var(--ink)}
 .tbl tr.me td:first-child{color:var(--green);font-weight:550}
 @media (max-width:900px){.lv2{grid-template-columns:1fr}}
+/* the render harness: the chain of segments, its gates, three cards */
+.chainx{margin-top:22px;border:1px solid rgba(182,156,255,.22);border-radius:var(--r);background:linear-gradient(180deg,rgba(182,156,255,.045),var(--bg-2) 40%);padding:20px 22px 18px}
+.chainx svg{width:100%;height:auto;display:block;overflow:visible;margin-top:12px}
+.cx-gates{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.cx-gates span{position:relative;padding:8px 9px 9px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.015);font:500 11px/1.2 var(--mono);color:var(--mute);transition:border-color .35s,background-color .35s,color .35s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cx-gates span b{display:block;font-size:13px;font-weight:600;color:var(--ink-3);margin-bottom:2px;transition:color .35s}
+.cx-gates span.ok{border-color:rgba(182,156,255,.5);background:var(--violet-dd);color:var(--violet-2)}.cx-gates span.ok b{color:var(--violet)}
+.cx-gates span.on{border-color:rgba(92,200,255,.6);background:rgba(92,200,255,.08);color:#BFE6FF}.cx-gates span.on b{color:var(--blue)}
+.cx-gates span.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--blue);transform-origin:left;animation:cxrun 1.2s linear infinite}
+@keyframes cxrun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cx-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border-top:1px solid var(--line-2)}
+.cx-cap div{padding:14px 14px 2px;border-left:1px solid var(--line-2)}.cx-cap div:first-child{border-left:0;padding-left:2px}
+.cx-cap b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}.cx-cap span{display:block;margin-top:5px;font-size:12.8px;line-height:1.5;color:var(--ink-3)}
+.lv3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:18px;margin-top:22px}
+.lv3 code,.oc code{font:400 11.5px var(--mono);color:var(--violet-2)}
+@media (max-width:1000px){.cx-gates{grid-template-columns:repeat(4,1fr)}.cx-cap{grid-template-columns:1fr 1fr}.cx-cap div:nth-child(3){border-left:0;padding-left:2px}.lv3{grid-template-columns:1fr}}
+/* one command, and the first example made with it */
+.onecmd{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:44px;align-items:stretch}
+.term{border:1px solid var(--line);border-radius:var(--r);background:#050607;padding:18px 20px 16px}
+.term pre{margin:6px 0 0;font:400 13px/1.85 var(--mono);color:var(--ink);white-space:pre;overflow-x:auto}
+.term pre b{color:var(--green);font-weight:500}.term pre i{font-style:normal;color:var(--mute)}
+.term .note{margin-top:10px}
+.oc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oc li{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-content:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);position:relative}
+.oc li em{grid-row:1/4;font:500 11px var(--mono);color:var(--green);font-style:normal;padding-top:2px}
+.oc li b{font-size:14px;font-weight:600}.oc li span{font-size:13px;color:var(--ink-2);line-height:1.45}.oc li code{margin-top:4px;color:#C9CED6}
+.oc li.v{border-color:rgba(182,156,255,.35);background:linear-gradient(180deg,rgba(182,156,255,.06),rgba(182,156,255,.01))}.oc li.v em{color:var(--violet)}.oc li.v code{color:var(--violet-2)}
+.card.ex{margin-top:18px}
+.exf{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:18px;border-top:1px solid var(--line-2)}
+.exf div{padding:14px 12px 0;border-left:1px solid var(--line-2)}.exf div:first-child{border-left:0;padding-left:2px}
+.exf b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2vw,1.85rem);letter-spacing:-.02em;line-height:1}
+.exf span{display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+@media (max-width:640px){.oc{grid-template-columns:1fr}}
+@media (max-width:1000px){.onecmd{grid-template-columns:1fr}.exf{grid-template-columns:repeat(3,1fr)}.exf div:nth-child(4){border-left:0;padding-left:2px}}
+@media (max-width:640px){.exf{grid-template-columns:1fr 1fr}.exf div:nth-child(odd){border-left:0;padding-left:2px}.exf div:nth-child(4){border-left:1px solid var(--line-2);padding-left:12px}}
 
 /* ---------- evidence ---------- */
 .ev{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:44px}
@@ -787,7 +822,7 @@ section.s.tight{padding-top:56px}
     <div class="cap cap-run" data-a="0.885" data-b="9">
       <div class="eyebrow"><span class="name">nanogame</span> · the run page</div>
       <h2>Watch the agent <span>build it.</span></h2>
-      <p>Start nanogame and this page opens by itself. The handheld opens on the game’s five layers, cartridge, rules, kernel, screen and renderer, each made of the run’s own files: written, checked and made lighter while you watch.</p>
+      <p>Start nanogame and this page opens by itself. The handheld opens on the game’s five layers, cartridge, rules, kernel, screen and renderer, each made of the run’s own files: written, checked and made lighter while you watch. After R6 the renderer layer goes on to paint the white-box into footage, gate by gate.</p>
       <a class="rc-frame" id="rc-frame" href="run/" target="_blank" rel="noopener" aria-label="Open the run page: a replay">
         <iframe id="run-frame" title="A replay of the run page" tabindex="-1" aria-hidden="true"></iframe>
         <span class="rc-badge"><i></i>Replay</span>
@@ -1006,7 +1041,39 @@ section.s.tight{padding-top:56px}
     </table>
     <p class="note rv" style="margin-top:10px">A playable page comes within two or three hours; most of the time after that goes into verification and boundary experiments. About <b>2.08 million headless matches</b> across the five runs.</p>
     <div class="gl rv">
-      <span>DotA + LoL web MOBA<small>three input levels</small></span><span>CS 1.6</span><span>CS2 de_dust2</span><span>Lost Castle</span><span>LoL ARAM</span><span>StarCraft II<small>text · text + video</small></span><span>NBA 2K</span><span>Lyra, light<small>from source</small></span>
+      <span>DotA + LoL web MOBA<small>three input levels</small></span><span>CS 1.6</span><span>CS2 de_dust2</span><span>Lost Castle</span><span>LoL ARAM</span><span>StarCraft II<small>text · text + video</small></span><span>NBA 2K</span><span>Lyra, light<small>from source</small></span><span>DOOM boss arena<small>first person · one brief</small></span>
+    </div>
+
+    <div class="onecmd">
+      <div class="term rv">
+        <div class="lblr"><span>one command · from a laptop</span><span>a Slurm cluster does the rest</span></div>
+<pre><b>$</b> nanolize-game "&lt;a game’s name&gt;"   <i># picks a version and a way to play</i>
+<b>$</b> nanolize-game brief.md            <i># or a brief in Markdown</i>
+<b>$</b> nanolize-game brief.md --render   <i># then 60 s of footage after R6</i>
+<b>$</b> nanolize-game brief --status      <i># the stage and the job</i></pre>
+        <p class="note">It hands back the run’s name, the job and where things will land, and the terminal can close. The same command again goes on from where it stopped.</p>
+      </div>
+      <ol class="oc rv" id="oc">
+        <li><em>01</em><b>A CPU job</b><span>Claude Code leads on a cluster node; independent roles play and audit.</span></li>
+        <li><em>02</em><b>R0 → R6</b><span>the white-box and the full study, behind the harness’s gates.</span><code>runs/&lt;name&gt;/dist/game.html</code></li>
+        <li class="v"><em>03</em><b>V0 → V6</b><span>with <code>--render</code>: a GPU job paints the match, inside its budget.</span><code>renders/&lt;name&gt;/deliver/</code></li>
+        <li><em>04</em><b>Resumes</b><span>after a time limit, a preemption or a node failure, from the same folder.</span></li>
+      </ol>
+    </div>
+
+    <div class="card ex rv">
+      <div class="kk">The first finished example · 2026-12-10</div>
+      <h3>A first-person boss fight after DOOM (1993), from a seven-line brief</h3>
+      <p>One original arena, one armoured boss, one weapon, three pillars to hide behind; original geometry and synthesised sound. A page that plays offline, with its source rebuildable and 31 regression tests.</p>
+      <div class="exf">
+        <div><b>18 min</b><span>to the first playable version</span></div>
+        <div><b>3 h 03</b><span>to the end of the study and delivery</span></div>
+        <div><b>6 rounds</b><span>of independent play and audit; the last two found nothing severe</span></div>
+        <div><b>56</b><span>paired replays: 7 conditions × 8 seeds, by a policy that sees only pixels</span></div>
+        <div><b>6 / 8</b><span>wins with three visual cues removed at once; 7 / 8 with the full picture</span></div>
+        <div><b>≈ $39</b><span>of model calls for the white-box and the study</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">Eight seeds show one simpler picture that can still be won, not that it is equal for every strategy. The 60 s footage passed V6 at 8 steps; it stays internal, like all MiniMax-H3 output.</p>
     </div>
   </div>
 </section>
@@ -1114,7 +1181,7 @@ section.s.tight{padding-top:56px}
   <div class="wrap">
     <div class="eyebrow rv"><b>06</b> Renderer</div>
     <h2 class="rv">From grey boxes to a finished frame, <em>faster than real time</em></h2>
-    <p class="lede rv">The whitebox video sets layout and camera; a two-sentence prompt sets the look, and the look lives in data, never in code. Native MiniMax-H3 Ref2VA edits the video with no training; LongLive-Plug brings it to four steps.</p>
+    <p class="lede rv">The whitebox video sets layout and camera; a two-sentence prompt sets the look, and the look lives in data, never in code. Native MiniMax-H3 Ref2VA edits the video with no training; LongLive-Plug brings it to four steps. nanogame-render runs a whole match this way, as a harness: twelve 6.6 s segments behind seven gates and a GPU budget.</p>
 
     <div class="pipe rv">
       <div class="node"><div class="kk">From the kernel</div><h4>Whitebox video + contract</h4><ul><li>the same state, recorded frame by frame</li><li>stable IDs, rule geometry, action labels</li><li>compact coloured proxies for discrete events</li></ul></div>
@@ -1138,6 +1205,50 @@ section.s.tight{padding-top:56px}
       <div class="rule rv"><canvas data-rule="anchor"></canvas><div><h4>Draw what the kernel has, no more</h4><p>A box in the kernel is a box in the whitebox. A hand point in the kernel is a small sphere; diffusion grows the arm.</p></div></div>
     </div>
 
+    <div class="chainx rv" id="chainx">
+      <div class="lblr"><span>nanogame-render · one 60 s match, painted 6.6 s at a time</span><span>the white-box run stays read only</span></div>
+      <div class="cx-gates" id="cx-gates"></div>
+      <svg id="cx" viewBox="0 0 1000 236" aria-label="Twelve overlapping segments of 158 frames make 60 seconds of footage; each takes over at its 17th frame, and the HUD is laid back on at the end"></svg>
+      <div class="cx-cap">
+        <div><b>158 frames a call</b><span>6.6 s, denoised whole, with the white-box as &lt;Video 1&gt; and the last 2.3 s of footage as &lt;Video 2&gt;.</span></div>
+        <div><b>Cut at frame 17</b><span>the first 17 frames are pinned from the segment before, so the seams meet; the cut is hard, no crossfade.</span></div>
+        <div><b>References, never footage</b><span>the empty scene and each kind of thing come from an image model and the white-box; no painted frame is fed back.</span></div>
+        <div><b>The HUD is never painted</b><span>the white-box is recorded without it, and its HUD is laid back on, frame by frame.</span></div>
+      </div>
+    </div>
+
+    <div class="lv3">
+      <div class="card rv">
+        <div class="kk">Three step counts · 60 s at 896×768</div>
+        <table class="tbl" style="margin-top:14px">
+          <thead><tr><th>preset</th><th>forwards</th><th>a segment</th><th>GPU·h</th></tr></thead>
+          <tbody>
+            <tr><td>full</td><td>25</td><td>≈260 s</td><td>≈5.0</td></tr>
+            <tr><td>acc8</td><td>8</td><td>≈97 s</td><td>≈2.5</td></tr>
+            <tr class="me"><td>ll4</td><td>4</td><td>≈54 s</td><td>≈2.1</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:12px">full runs the model’s own schedule; acc8 adds the Acc-8Step LoRA, ll4 LongLive-Plug. One job on five H100s: one keeps Qwen3-VL resident, four render. The LoRAs ride in bypass; merged into BF16 weights, LongLive-Plug loses 84–96% of its delta.</p>
+      </div>
+      <div class="card rv">
+        <div class="kk">Checked by a program</div>
+        <ul class="finds" style="margin-top:14px">
+          <li><b>Seven gates in order.</b> Preflight, record, references, smoke test, render, stitch, deliver: each refused until its files and readings are there.</li>
+          <li><b>A budget.</b> GPU jobs go only through <code>ngr submit</code>, refused past the cap (6 GPU·h by default); only a person raises it.</li>
+          <li><b>No names.</b> No game, character or art style is named in a prompt; the gate reads them.</li>
+          <li><b>A smoke test first.</b> Three segments, looked at frame by frame, before the whole chain.</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <div class="kk">Checked so far</div>
+        <ul class="finds" style="margin-top:14px">
+          <li><b>The packaged engine on a GPU:</b> a segment rendered again gives a median PSNR of 45 dB against the first render; the one after it 30 dB: the same layout, different strokes.</li>
+          <li><b>A second game through V6:</b> the first-person boss arena, at 8 steps, 4.36 GPU·h with re-renders. 1024×640, 1,440 frames; one visible jump, at about 54 s.</li>
+          <li><b>Not yet:</b> one command run from a name to footage end to end; the LoRA key conversion in the repository.</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="lv2">
       <div class="card rv">
         <div class="kk">Long video · Agentic LongLive</div>
@@ -1158,6 +1269,7 @@ section.s.tight{padding-top:56px}
         <h3>Fast and good per clip; long and live are open</h3>
         <ul class="finds" style="margin-top:14px">
           <li><b>Long video:</b> continuity is solved; fidelity is not stable across seeds, and a camera moving up invents cliffs at the new top edge.</li>
+          <li><b>Seams:</b> each seam still shows one jump, 4–7 times the usual frame difference. At four steps, deaths and blasts land 0.6–0.8 s late; at a fixed camera, refresh and erasure keep its grain and flashbacks down.</li>
           <li><b>What the whitebox lacks cannot be drawn:</b> discrete events need proxies; blank areas of a coarse whitebox blur. A LoRA on coarse whitebox breaks in 4.5% of frames; the same recipe on a refined whitebox, 0.1%.</li>
           <li><b>Live:</b> StreamRender-H3 runs at 20.8 FPS on 8×H100, but its style collapses after 10–15 s; it needs its own streaming distillation.</li>
         </ul>
@@ -1208,7 +1320,7 @@ section.s.tight{padding-top:56px}
     </div>
     <div>
       <h5>On this page</h5>
-      <p>BEACON is an original game made for this page. Everything on it that moves is computed in your browser by the same kernel; nothing is recorded or faked. Numbers about other games come from the project’s runs of 2026-10-22 to 12-02.</p>
+      <p>BEACON is an original game made for this page. Everything on it that moves is computed in your browser by the same kernel; nothing is recorded or faked. Numbers about other games come from the project’s runs of 2026-10-22 to 12-10.</p>
     </div>
     <div>
       <h5>Notes</h5>
@@ -5390,6 +5502,73 @@ section.s.tight{padding-top:56px}
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { grow(); o.disconnect(); } }, { threshold: .3 }).observe(s);
   }
 
+  /* the render harness (nanogame-render): the white-box recorded without its HUD, a smoke test of three segments, then
+     twelve segments of 158 frames, each taking over at its 17th frame from the one before; stitched, the HUD laid back
+     on. The seven gates light as it goes. Numbers from nanogame-render/PIPELINE.md. */
+  const RG = [['V0', 'Preflight'], ['V1', 'Record'], ['V2', 'References'], ['V3', 'Smoke test'], ['V4', 'Render'], ['V5', 'Stitch'], ['V6', 'Deliver']];
+  function chain() {
+    const s = $('#cx'), gs = $('#cx-gates'); if (!s || !gs) return;
+    gs.innerHTML = RG.map(g => '<span><b>' + g[0] + '</b>' + g[1] + '</span>').join('');
+    const gEl = [...gs.children], F = 1440, SEG = 158, PIN = 17, CTX = 56, N = 12, x0 = 150, x1 = 992, X = f => x0 + (x1 - x0) * f / F, W = f => (x1 - x0) * f / F;
+    const starts = Array.from({ length: N }, (_, k) => k < N - 1 ? k * 120 : F - SEG);
+    const VI = '#B69CFF', BL = '#5CC8FF', y = { wb: 6, lane: 40, ft: 112, hud: 156, ax: 190 }, laneY = k => y.lane + (k % 2) * 28;
+    const defs = el('defs', {}), pat = el('pattern', { id: 'cxh', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    pat.appendChild(el('rect', { width: 5, height: 5, fill: 'rgba(182,156,255,.12)' })); pat.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: VI, 'stroke-width': 2 }));
+    defs.appendChild(pat); s.appendChild(defs);
+    const label = (txt, yy, sub) => { s.appendChild(el('text', { x: 0, y: yy, fill: '#A9B1BE', 'font-family': SANS, 'font-size': 13 }, txt)); if (sub) s.appendChild(el('text', { x: 0, y: yy + 15, fill: '#5C6370', 'font-family': MONO, 'font-size': 10.5 }, sub)); };
+    label('white-box', y.wb + 13, 'no HUD · <Video 1>'); label('segments', y.lane + 22, '158 frames each'); label('footage', y.ft + 13, 'cut at frame 17'); label('HUD', y.hud + 12, 'laid back on');
+    s.appendChild(el('rect', { x: x0, y: y.wb, width: W(F), height: 18, rx: 3, fill: 'rgba(255,255,255,.03)', stroke: 'rgba(255,255,255,.08)' }));
+    const wb = el('rect', { x: x0, y: y.wb, width: 0, height: 18, rx: 3, fill: '#2A3038' }); s.appendChild(wb);
+    for (let f = 24; f < F; f += 24) s.appendChild(el('line', { x1: X(f), x2: X(f), y1: y.wb + 4, y2: y.wb + 14, stroke: 'rgba(255,255,255,.07)' }));
+    const smoke = starts.slice(0, 3).map(st => { const r = el('rect', { x: X(st), y: laneY(starts.indexOf(st)), width: 0, height: 22, rx: 3, fill: 'none', stroke: BL, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }); s.appendChild(r); return r; });
+    const segs = starts.map((st, k) => {
+      const g = el('g', {}), pin = el('rect', { x: X(st), y: laneY(k), width: 0, height: 22, fill: 'url(#cxh)' }), body = el('rect', { x: X(st + PIN), y: laneY(k), width: 0, height: 22, fill: 'rgba(182,156,255,.55)' });
+      const edge = el('rect', { x: X(st) + .5, y: laneY(k) + .5, width: 0, height: 21, rx: 3, fill: 'none', stroke: VI, 'stroke-width': 1 });
+      g.appendChild(pin); g.appendChild(body); g.appendChild(edge); s.appendChild(g); return { st, pin, body, edge };
+    });
+    const ctx = el('line', { x1: 0, x2: 0, y1: 0, y2: 0, stroke: BL, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 }); s.appendChild(ctx);
+    s.appendChild(el('rect', { x: x0, y: y.ft, width: W(F), height: 18, rx: 3, fill: 'rgba(255,255,255,.03)', stroke: 'rgba(255,255,255,.08)' }));
+    const ft = el('rect', { x: x0, y: y.ft, width: 0, height: 18, rx: 3, fill: VI }); s.appendChild(ft);
+    const seams = starts.slice(1).map(st => { const l = el('line', { x1: X(st + PIN), x2: X(st + PIN), y1: y.ft - 3, y2: y.ft + 21, stroke: '#F2F4F7', 'stroke-width': 1.5, opacity: 0 }); s.appendChild(l); return l; });
+    const hud = el('rect', { x: x0, y: y.hud, width: 0, height: 6, rx: 3, fill: '#8BE234' }); s.appendChild(hud);
+    for (let sec = 0; sec <= 60; sec += 10) { const xx = X(sec * 24); s.appendChild(el('line', { x1: xx, x2: xx, y1: y.ax - 10, y2: y.ax - 4, stroke: 'rgba(255,255,255,.2)' })); s.appendChild(el('text', { x: xx, y: y.ax + 8, fill: '#5C6370', 'font-family': MONO, 'font-size': 11, 'text-anchor': 'middle' }, sec + ' s')); }
+    const lg = [[0, 'url(#cxh)', '17 frames pinned from the segment before'], [300, 'rgba(182,156,255,.55)', '141 frames painted'], [470, null, 'context: the last 2.3 s of footage'], [750, 'dash', 'smoke test, the first three']];
+    for (const [lx, fill, txt] of lg) {
+      const gx = lx;
+      if (fill === 'dash') s.appendChild(el('rect', { x: gx, y: y.ax + 22, width: 18, height: 11, rx: 2, fill: 'none', stroke: BL, 'stroke-dasharray': '4 3' }));
+      else if (fill) s.appendChild(el('rect', { x: gx, y: y.ax + 22, width: 18, height: 11, rx: 2, fill }));
+      else s.appendChild(el('line', { x1: gx, x2: gx + 18, y1: y.ax + 27.5, y2: y.ax + 27.5, stroke: BL, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+      s.appendChild(el('text', { x: gx + 25, y: y.ax + 32, fill: '#7A8292', 'font-family': MONO, 'font-size': 11 }, txt));
+    }
+    s.setAttribute('viewBox', '0 0 1000 ' + (y.ax + 40));
+    // the timeline, in seconds of this animation
+    const SM = 1.5, SMS = 0.45, C0 = SM + 3 * SMS + 0.3, CS = 0.5, CE = C0 + N * CS, ST = CE + 1.1, HU = ST + 0.45, END = HU + 3.2;
+    const G = [0, 0.5, 1.0, SM, C0, CE, ST, HU];   // when each gate begins; it passes when the next begins
+    const cl = v => Math.max(0, Math.min(1, v));
+    function draw(t) {
+      gEl.forEach((g, i) => { g.classList.toggle('ok', t >= G[i + 1]); g.classList.toggle('on', t >= G[i] && t < G[i + 1]); });
+      wb.setAttribute('width', W(F) * cl((t - 0.5) / 0.5));
+      smoke.forEach((r, k) => { const f = cl((t - SM - k * SMS) / 0.4); r.setAttribute('width', Math.max(0, W(SEG) * f - 1)); r.setAttribute('opacity', t < C0 ? 1 : 0.28); });
+      let cur = -1;
+      segs.forEach((g, k) => {
+        const f = cl((t - C0 - k * CS) / 0.42), w = W(SEG) * f;
+        if (f > 0 && f < 1) cur = k;
+        g.pin.setAttribute('width', Math.min(W(PIN), w)); g.body.setAttribute('width', Math.max(0, w - W(PIN))); g.edge.setAttribute('width', Math.max(0, w - 1));
+      });
+      if (cur > 0) { const st = starts[cur], ly = laneY(cur - 1) + 11; ctx.setAttribute('x1', X(st - CTX)); ctx.setAttribute('x2', X(st)); ctx.setAttribute('y1', ly); ctx.setAttribute('y2', ly); ctx.setAttribute('opacity', 1); }
+      else ctx.setAttribute('opacity', 0);
+      const fk = cl((t - CE) / 1.0);
+      ft.setAttribute('width', W(F) * fk);
+      seams.forEach((l, k) => l.setAttribute('opacity', fk * F >= starts[k + 1] + PIN ? 0.85 : 0));
+      hud.setAttribute('width', W(F) * cl((t - ST - 0.1) / 0.3));
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(END); return; }
+    let vis = false, t = 0, last = performance.now();
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .25 }).observe(s);
+    const step = now => { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (vis && !document.hidden) { t += dt; if (t > END) t = 0; draw(t); } requestAnimationFrame(step); };
+    draw(0); requestAnimationFrame(step);
+  }
+
   function loopChart() {
     const s = $('#loop'); if (!s) return;
     const rows = [
@@ -5463,7 +5642,7 @@ section.s.tight{padding-top:56px}
     document.querySelectorAll('.rv').forEach(x => io.observe(x));
   }
 
-  window.Sections = function () { furniture(); milestones(); firewall(); speed(); loopChart(); rules(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(rules, 200); }); };
+  window.Sections = function () { furniture(); milestones(); firewall(); speed(); chain(); loopChart(); rules(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(rules, 200); }); };
 })();
 
 /* The user flow, step by step: ask → edit the rules → verify headless → hot deploy → diffusion paints.
